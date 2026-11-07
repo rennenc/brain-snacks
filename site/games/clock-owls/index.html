@@ -333,7 +333,7 @@ function ask(){
     cur.opts.forEach(([a,b])=>{const e=document.createElement('button');e.className='opt';e.innerHTML='<span>'+timeWords(a,b)+'</span>'+dig(a,b);e.addEventListener('click',()=>pick(e,a,b));$('#opts').appendChild(e)});
   }else{
     clock.classList.add('draggable');$('#setRow').hidden=false;
-    setSt=L.hourOnly?{h:h===12?6:12,m:0}:{h:12,m:0};if(setSt.h===h&&setSt.m===m)setSt={h:6,m:0};
+    {let s;do{s=rnd(2,11)}while(s===h||Math.abs(s-h)===6);setSt={h:s,m:0}}
     drawClock(clock,setSt,opts());
     const what=routine?'<div class="icon">'+routine.icon+'</div><div class="ask">'+routine.text+'</div>':'<div class="ask">כוונו את השעון ל<b>'+timeWords(h,m).replace(/^השעה /,'')+'</b></div>';
     $('#q').innerHTML=what+dig(h,m)+(L.hourOnly?'<div class="sub" style="font-size:14px">גררו את המחוג הקצר והכחול</div>':'<div class="sub" style="font-size:14px">גררו את המחוגים: את הארוך והכתום, ואת הקצר והכחול</div>');
@@ -380,7 +380,7 @@ function angleOf(e){const r=clock.getBoundingClientRect(),x=(e.clientX-r.left)/r
 const canDrag=()=>mode==='free'||(cur&&cur.type==='set'&&!busy&&!$('#play').hidden);
 clock.addEventListener('pointerdown',e=>{if(!canDrag())return;ac();const{a,d}=angleOf(e),L=LEVELS[LV];
   if(mode!=='free'&&L.hourOnly){drag='hour';if(d>60)say('בשלב הזה המחוג הארוך נשאר על 12. גוררים רק את המחוג הקצר והכחול.','tip')}
-  else{const ang=handAngles(setSt.h,setSt.m),dif=(x,y)=>Math.min(Math.abs(x-y),360-Math.abs(x-y));drag=d>60?'minute':d<40?'hour':(dif(a,ang.minute)<dif(a,ang.hour)?'minute':'hour')}
+  else{const ang=handAngles(setSt.h,setSt.m),off=x=>{const t=Math.min(Math.abs(a-x),360-Math.abs(a-x))*Math.PI/180;return t>Math.PI/2?d:d*Math.sin(t)};drag=d>54?'minute':off(ang.minute)<=off(ang.hour)+3?'minute':'hour'}
   clock.setPointerCapture(e.pointerId);lastA=a;move(e);e.preventDefault()});
 clock.addEventListener('pointermove',e=>{if(drag)move(e)});
 /* while dragging, the long hand follows the finger minute by minute; on letting go it settles on the nearest place this level allows */
