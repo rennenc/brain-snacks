@@ -34,7 +34,7 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 
 Wrong answers are near misses (±1, ±2, ±10, or the next multiple), so the child has to really
 calculate. No operand is ever 0. Parts-of-speech and English words were chosen to be unambiguous
-without nikud.
+without nikud (no שקט, שם, אל, אולם, קרה, פרח, חכמים, בשקט: each can also be another part of speech).
 
 ## Design
 

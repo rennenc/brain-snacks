@@ -26,5 +26,5 @@ options, the review cards and the game. Rubik for text, Fredoka for numbers. Lig
 - Sounds are synthesised with the Web Audio API (no audio files) and can be muted from the
   speaker button; the setting is remembered.
 - The unlock, the mute setting and the best score are saved in `localStorage` only.
-- Game words were chosen to be unambiguous without nikud (no אם, עם, ספר, שמחה).
+- Game words were chosen to be unambiguous without nikud (no אם, עם, ספר, שמחה, שקט, שם, אל, אולם, קרה, פרח, מורה, חכמים, בשקט).
 - Respects `prefers-reduced-motion`: no confetti or animations.
