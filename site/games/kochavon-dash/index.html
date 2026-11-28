@@ -303,7 +303,8 @@ const POS_WORDS = {
   v:['כתבנו','ישחקו','אכלתי','נלך','התגעגעו','הָלְכוּ','תלמדו','צחקתי','קָפְצָה','נשארנו','ציירתם','רָקַדְנוּ','יִבְנוּ','התלבשה','שתיתי','נסענו','תצליחו','הצטרפו','סידרתי','התקלחתי','פָּרַח'],
   adv:['מַהֵר','אתמול','היטב','לאט','מָחָר','כאן','מאוד','תמיד','עכשיו','לפעמים','כבר','היום','פתאום','כמעט','יחד','תכף','עדיין','מִיָּד','למטה','לבסוף','שָׁם'],
   prep:['עַל','מוּל','בגלל','שֶׁלִּי','עליו','לכבוד','אצלנו','בשביל','לְיַד','איתם','אַחֲרֵי','לִפְנֵי','בלי','בֵּין','אלינו','מִמֶּנּוּ','לְיָדוֹ','כמוני','בתוך','שלהם','אֶל','עֲבוּר'],
-  conj:['אבל','אַךְ','כי','לכן','או','כאשר','אֶלָּא','ולכן','כיוון ש...','מפני ש...','למרות ש...','כדי ש...','בגלל ש...','לפיכך','ואילו','אף על פי ש...']
+  conj:['אבל','אַךְ','כי','לכן','או','כאשר','אֶלָּא','ולכן','כיוון ש...','מפני ש...','למרות ש...','כדי ש...','בגלל ש...','לפיכך','ואילו','אף על פי ש...',
+       'אִם','לוּלֵא','משום ש...','מכיוון ש...','מאחר ש...','אם כי','בעוד ש...','עד ש...','לפני ש...','אחרי ש...','לאחר ש...','ברגע ש...','בתנאי ש...','כך ש...','על כן','ובכל זאת','לעומת זאת','כלומר']
 };
 const ENG = [['dog','כלב'],['cat','חתול'],['sun','שמש'],['moon','ירח'],['apple','תפוח'],['book','ספר'],['house','בית'],['tree','עץ'],['water','מים'],['fish','דג'],
   ['bird','ציפור'],['car','מכונית'],['red','אדום'],['blue','כחול'],['green','ירוק'],['big','גדול'],['small','קטן'],['happy','שמח'],['ball','כדור'],['milk','חלב'],
@@ -334,8 +335,13 @@ function makeQ(){
   if (cat === 'math') return mathQ(cfg.ops.length ? cfg.ops : ['+'], cfg.range);
   if (cat === 'times') { const q = mathQ(['x'], 100); q.label = 'לוח הכפל'; return q; }
   if (cat === 'pos') {
-    const t = pickOne(Object.keys(POS_WORDS)), w = pickOne(POS_WORDS[t]);
-    const others = shuffle(Object.keys(POS_TAGS).filter(k => k !== t)).slice(0, 2).map(k => POS_TAGS[k]);
+    /* the hard ones come up more often: conjunctions most of all */
+    const bag = ['conj','conj','conj','conj','prep','prep','prep','adv','adv','adv','adj','adj','v','n'];
+    const t = pickOne(bag), w = pickOne(POS_WORDS[t]);
+    /* one wrong answer is always the part of speech it is most often confused with */
+    const TWIN = {conj:'prep', prep:'conj', adv:'adj', adj:'adv', v:'n', n:'adj'};
+    const third = pickOne(Object.keys(POS_TAGS).filter(k => k !== t && k !== TWIN[t]));
+    const others = [POS_TAGS[TWIN[t]], POS_TAGS[third]];
     return {label:'איזה חלק דיבור?', html:'״' + w + '״', plain:'״' + w + '״', ans:POS_TAGS[t], wrong:others};
   }
   const [en, he] = pickOne(ENG);

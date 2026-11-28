@@ -37,7 +37,10 @@ calculate. No operand is ever 0. Parts-of-speech words carry nikud wherever a re
 and pairs that differ only in nikud are in the bank on purpose: פֶּרַח (noun) and פָּרַח (verb), שֶׁקֶט
 (noun) and שָׁקֵט (adjective). Words that stay ambiguous even with nikud (מורה, חכמים, קרה, טעימה,
 ענקית, מקרר, שוב, אולם) are left out, and so is גם, which textbooks classify differently. The bank has
-123 words: 20–22 per category and 16 conjunctions.
+141 words, 34 of them conjunctions. The harder parts of speech come up more often (about 29% conjunctions,
+21% prepositions, 22% adverbs, 14% adjectives, 7% nouns, 6% verbs), and one wrong answer is always the
+classic confusion: a conjunction against מילת יחס (בגלל ש... / בגלל, אחרי ש... / אחרי), a preposition
+against מילת קישור, an adverb against שם תואר.
 
 ## Design
 
