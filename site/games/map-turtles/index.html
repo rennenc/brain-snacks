@@ -118,9 +118,9 @@ button{font-family:var(--text); color:var(--ink); cursor:pointer; border:0; touc
 .lbl{font-family:var(--text); font-weight:800; fill:var(--ink); paint-order:stroke; stroke:rgba(255,255,255,.85); stroke-linejoin:round; text-anchor:middle; dominant-baseline:central; pointer-events:none}
 .hintring{fill:rgba(255,201,60,.55); stroke:#FFB800; stroke-width:3; vector-effect:non-scaling-stroke; animation:pulse 1s ease-in-out 3}
 @keyframes pulse{50%{opacity:.15}}
-.ghost{position:fixed; z-index:40; pointer-events:none; overflow:visible; filter:drop-shadow(0 8px 6px rgba(46,58,85,.3)); transition:none}
-.ghost.fly{transition:left .22s ease-out, top .22s ease-out}
-.gtag{position:fixed; z-index:41; pointer-events:none; transform:translate(-50%,-100%); background:var(--ink); color:#fff; font:700 14px var(--text); padding:4px 10px; border-radius:999px; white-space:nowrap}
+.ghost{position:fixed; left:0; top:0; z-index:40; pointer-events:none; overflow:visible; will-change:transform; transition:none}
+.ghost.fly{transition:transform .22s ease-out}
+.gtag{position:fixed; left:0; top:0; z-index:41; pointer-events:none; will-change:transform; background:var(--ink); color:#fff; font:700 14px var(--text); padding:4px 10px; border-radius:999px; white-space:nowrap}
 
 /* fact card */
 .fact{position:absolute; z-index:3; left:50%; bottom:14px; transform:translateX(-50%); width:min(440px, calc(100% - 28px)); background:#fff; border-radius:22px; box-shadow:0 7px 0 rgba(46,58,85,.18); padding:12px 16px 14px 16px; display:flex; gap:12px; align-items:flex-start; animation:factin .4s cubic-bezier(.3,1.5,.5,1)}
@@ -384,7 +384,7 @@ function renderMenu(){
     const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); c.width = r.width * d; c.height = r.height * d;
     const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0);
     const lvl = GLOBE[c.dataset.globe];
-    drawGlobe(x, {w:r.width, h:r.height, R:Math.min(r.width, r.height) * .46, rot:{lon:c.dataset.globe === 'gbig' ? 40 : 15, lat:20}, lvl, placed:new Set(lvl.pieces.map(p => p.id)), hard:false, labels:false});
+    drawGlobe(x, {dpr:d, w:r.width, h:r.height, R:Math.min(r.width, r.height) * .46, rot:{lon:c.dataset.globe === 'gbig' ? 40 : 15, lat:20}, lvl, placed:new Set(lvl.pieces.map(p => p.id)), hard:false, labels:false});
   }));
 }
 $('modeEasy').onclick = () => { mode = 'easy'; store.set('mode', mode); sfx.click(); renderMenu(); };
@@ -401,7 +401,7 @@ function start(lv){
   $('lvlName').textContent = lv.name;
   $('boardwrap').classList.toggle('mode-hard', mode === 'hard');
   $('boardwrap').classList.toggle('globe', G.globe); board.hidden = G.globe; $('globe').hidden = !G.globe;
-  if (G.globe) { globeSize(); globeLoop(); } else buildBoard();
+  if (G.globe) { globeSize(); startGlobeLoop(); } else buildBoard();
   buildTray(); progress();
   clearInterval(timerInt); timerInt = setInterval(() => { if (!G.done) $('timer').textContent = fmt((Date.now() - G.t0) / 1000); }, 500);
   $('timer').textContent = '0:00'; $('factHost').innerHTML = '';
@@ -467,24 +467,36 @@ function select(id){
   sfx.pick();
   if (G.sel) toast('עכשיו לחצו על המקום של ' + G.info[id].n + ' במפה');
 }
+function ghostSVG(p, color){
+  const [x, y, w, h] = p.bbox, k = Math.max(w, h), off = k * .03;
+  return '<svg viewBox="' + x + ' ' + y + ' ' + w + ' ' + h + '" preserveAspectRatio="none" style="overflow:visible"><path d="' + p.d + '" fill="rgba(46,58,85,.22)" transform="translate(' + off + ' ' + off * 1.6 + ')"/><path d="' + p.d + '" fill="' + color + '" stroke="#fff" stroke-width="' + (k / 50) + '" stroke-linejoin="round"/></svg>';
+}
+const placeAt = (node, x, y) => { node.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; };
 function startDrag(p, b, e){
   const k = G.globe ? G.R / 100 : ctm().a, [x, y, w, h] = p.bbox, gw = w * k, gh = h * k;
-  const g = document.createElement('div'); g.innerHTML = pieceSVG(p, colorOf(p.id), .001);
+  const g = document.createElement('div'); g.innerHTML = ghostSVG(p, colorOf(p.id));
   const s = g.firstChild; s.classList.add('ghost'); s.style.width = Math.max(gw, 6) + 'px'; s.style.height = Math.max(gh, 6) + 'px';
   document.body.appendChild(s);
   const tag = document.createElement('div'); tag.className = 'gtag'; tag.textContent = G.info[p.id].n; document.body.appendChild(tag);
-  drag = {p, b, s, tag, gw, gh, k};
-  b.classList.add('drag'); sfx.pick(); moveDrag(e);
+  drag = {p, b, s, tag, gw, gh, k, tw:tag.offsetWidth, th:tag.offsetHeight};
+  b.classList.add('drag'); sfx.pick(); applyMove(e);
   b.addEventListener('pointermove', moveDrag);
   b.addEventListener('pointerup', endDrag, {once:true});
   b.addEventListener('pointercancel', cancelDrag, {once:true});
 }
+let moveRaf = 0, lastMove = null;
 function moveDrag(e){
+  if (!drag) return;
+  lastMove = {clientX:e.clientX, clientY:e.clientY, pointerType:e.pointerType};
+  if (!moveRaf) moveRaf = requestAnimationFrame(() => { moveRaf = 0; if (lastMove) applyMove(lastMove); });
+  drag.cx = e.clientX; drag.cy = e.clientY - (e.pointerType === 'touch' ? Math.max(40, drag.gh / 2 + 24) : 0);
+}
+function applyMove(e){
   if (!drag) return;
   const lift = e.pointerType === 'touch' ? Math.max(40, drag.gh / 2 + 24) : 0;
   drag.cx = e.clientX; drag.cy = e.clientY - lift;
-  drag.s.style.left = (drag.cx - drag.gw / 2) + 'px'; drag.s.style.top = (drag.cy - drag.gh / 2) + 'px';
-  drag.tag.style.left = drag.cx + 'px'; drag.tag.style.top = (drag.cy - drag.gh / 2 - 6) + 'px';
+  placeAt(drag.s, drag.cx - drag.gw / 2, drag.cy - drag.gh / 2);
+  placeAt(drag.tag, drag.cx - drag.tw / 2, drag.cy - drag.gh / 2 - 6 - drag.th);
 }
 function endDrag(e){
   if (!drag) return;
@@ -495,7 +507,7 @@ function endDrag(e){
     const wr0 = $('boardwrap').getBoundingClientRect();
     const hit = globeHit(d.p, ox - wr0.left, oy - wr0.top) || globeHit(d.p, d.cx - wr0.left, d.cy - wr0.top, true);
     const on = d.cx > wr0.left && d.cx < wr0.right && d.cy > wr0.top && d.cy < wr0.bottom;
-    if (hit) { const [px, py] = gproj(d.p.c[0], d.p.c[1]); d.s.classList.add('fly'); d.s.style.left = (wr0.left + px - (0 - d.p.bbox[0]) * d.k) + 'px'; d.s.style.top = (wr0.top + py - (0 - d.p.bbox[1]) * d.k) + 'px'; setTimeout(() => { d.s.remove(); place(d.p.id); }, 230); }
+    if (hit) { const [px, py] = gproj(d.p.c[0], d.p.c[1]); d.s.classList.add('fly'); placeAt(d.s, wr0.left + px - (0 - d.p.bbox[0]) * d.k, wr0.top + py - (0 - d.p.bbox[1]) * d.k); setTimeout(() => { d.s.remove(); place(d.p.id); }, 230); }
     else { d.s.remove(); d.b.classList.remove('drag'); if (on) miss(d.p.id, d.cx, d.cy); }
     return;
   }
@@ -504,7 +516,7 @@ function endDrag(e){
   const wr = $('boardwrap').getBoundingClientRect();
   const onBoard = d.cx > wr.left && d.cx < wr.right && d.cy > wr.top && d.cy < wr.bottom;
   if (Math.hypot(d.cx - tx, d.cy - ty) <= tol) {
-    d.s.classList.add('fly'); d.s.style.left = (tx - d.gw / 2) + 'px'; d.s.style.top = (ty - d.gh / 2) + 'px';
+    d.s.classList.add('fly'); placeAt(d.s, tx - d.gw / 2, ty - d.gh / 2);
     setTimeout(() => { d.s.remove(); place(d.p.id); }, 230);
   } else {
     d.s.remove(); d.b.classList.remove('drag');
@@ -634,8 +646,27 @@ const D2R = Math.PI / 180, gcv = $('globe'), gx = gcv.getContext('2d');
 function globeSize(){
   if (!G || !G.globe) return;
   const r = $('boardwrap').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-  gcv.width = r.width * d; gcv.height = r.height * d; G.gw = r.width; G.gh = r.height; G.dpr = d;
-  G.R = Math.min(r.width, r.height) * .43 * G.zoom;
+  const dd = Math.min(d, Math.sqrt(1600000 / Math.max(1, r.width * r.height)));
+  gcv.width = Math.round(r.width * dd); gcv.height = Math.round(r.height * dd); G.gw = r.width; G.gh = r.height; G.dpr = dd;
+  G.R = Math.min(r.width, r.height) * .43 * G.zoom; G.layers = null; G.dirty = true;
+}
+/* the sea, the glow and the round shading never change while the globe turns: draw them once */
+function globeLayers(w, h, R, dpr){
+  const mk = () => { const c = document.createElement('canvas'); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, x]; };
+  const cx = w / 2, cy = h / 2;
+  const [under, u] = mk();
+  let g = u.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.18); g.addColorStop(0, 'rgba(120,200,255,.55)'); g.addColorStop(1, 'rgba(120,200,255,0)');
+  u.fillStyle = g; u.beginPath(); u.arc(cx, cy, R * 1.18, 0, 7); u.fill();
+  g = u.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); g.addColorStop(0, '#9FE0FF'); g.addColorStop(.6, '#4FA8E6'); g.addColorStop(1, '#2C74C0');
+  u.fillStyle = g; u.beginPath(); u.arc(cx, cy, R, 0, 7); u.fill();
+  const [over, v] = mk();
+  v.save(); v.beginPath(); v.arc(cx, cy, R, 0, 7); v.clip();
+  g = v.createRadialGradient(cx - R * .38, cy - R * .42, 0, cx - R * .38, cy - R * .42, R * .75); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  v.fillStyle = g; v.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  g = v.createRadialGradient(cx, cy, R * .72, cx, cy, R); g.addColorStop(0, 'rgba(10,30,80,0)'); g.addColorStop(1, 'rgba(10,30,80,.32)');
+  v.fillStyle = g; v.fillRect(cx - R, cy - R, 2 * R, 2 * R); v.restore();
+  v.strokeStyle = 'rgba(255,255,255,.7)'; v.lineWidth = 1.5; v.beginPath(); v.arc(cx, cy, R, 0, 7); v.stroke();
+  return {under, over};
 }
 addEventListener('resize', globeSize);
 function projWith(o, lon, lat){
@@ -681,6 +712,7 @@ function traceRings(ctx, o, rings){
     let prev = pts[pts.length - 1];
     ctx.moveTo(prev[0], prev[1]);
     for (const q of pts) {
+      if (q[2] && prev[2] && Math.abs(q[0] - prev[0]) + Math.abs(q[1] - prev[1]) < .8) continue;
       if (!q[2] && !prev[2]) {
         let a1 = Math.atan2(prev[1] - cy, prev[0] - cx), a2 = Math.atan2(q[1] - cy, q[0] - cx), da = a2 - a1;
         while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
@@ -693,11 +725,10 @@ function traceRings(ctx, o, rings){
 }
 function drawGlobe(ctx, o){
   const {w, h, R} = o, cx = w / 2, cy = h / 2;
+  if (w < 2 || h < 2 || R < 2) return;
+  const L = o.layers || globeLayers(w, h, R, o.dpr || 1);
   ctx.clearRect(0, 0, w, h);
-  let g = ctx.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.18); g.addColorStop(0, 'rgba(120,200,255,.55)'); g.addColorStop(1, 'rgba(120,200,255,0)');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, 7); ctx.fill();
-  g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); g.addColorStop(0, '#9FE0FF'); g.addColorStop(.6, '#4FA8E6'); g.addColorStop(1, '#2C74C0');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+  ctx.drawImage(L.under, 0, 0, w, h);
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
   /* lines of longitude and latitude */
   ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1;
@@ -723,17 +754,15 @@ function drawGlobe(ctx, o){
     ctx.font = '800 ' + fs + 'px Rubik, Arial Hebrew, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
     ctx.lineWidth = fs * .25; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineJoin = 'round'; ctx.strokeText(o.info[p.id].n, px, py); ctx.fillStyle = '#2E3A55'; ctx.fillText(o.info[p.id].n, px, py);
   });
-  /* light and shadow so it looks round */
-  g = ctx.createRadialGradient(cx - R * .38, cy - R * .42, 0, cx - R * .38, cy - R * .42, R * .75); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-  g = ctx.createRadialGradient(cx, cy, R * .72, cx, cy, R); g.addColorStop(0, 'rgba(10,30,80,0)'); g.addColorStop(1, 'rgba(10,30,80,.32)');
-  ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
   ctx.restore();
-  ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  /* light and shadow so it looks round (drawn once, reused every frame) */
+  ctx.drawImage(L.over, 0, 0, w, h);
 }
-let gLast = 0;
+let gLast = 0, gLoopOn = false;
+/* exactly one drawing loop, however many times a globe level is started */
+function startGlobeLoop(){ if (!gLoopOn) { gLoopOn = true; gLast = 0; requestAnimationFrame(globeLoop); } }
 function globeLoop(){
-  if (!G || !G.globe) return;
+  if (!G || !G.globe) { gLoopOn = false; return; }
   const now = performance.now(), dt = Math.min(.05, (now - (gLast || now)) / 1000); gLast = now;
   if (G.anim) {
     G.anim.t = Math.min(1, G.anim.t + dt / .7); const e = 1 - Math.pow(1 - G.anim.t, 3);
@@ -745,8 +774,13 @@ function globeLoop(){
   }
   if (G.pulse) { G.pulse.t += dt; if (G.pulse.t > 3.2) G.pulse = null; }
   if (G.pop) { G.pop.t += dt; if (G.pop.t > .6) G.pop = null; }
-  gx.setTransform(G.dpr, 0, 0, G.dpr, 0, 0);
-  drawGlobe(gx, {w:G.gw, h:G.gh, R:G.R, rot:G.rot, lvl:G.m, placed:G.placed, hard:mode === 'hard', pulse:G.pulse, pop:G.pop, labels:true, info:G.info});
+  const key = G.rot.lon.toFixed(3) + ',' + G.rot.lat.toFixed(3) + ',' + G.R + ',' + G.placed.size + ',' + mode;
+  if (G.dirty || G.anim || G.pulse || G.pop || key !== G.lastKey) {
+    if (!G.layers) G.layers = globeLayers(G.gw, G.gh, G.R, G.dpr);
+    gx.setTransform(G.dpr, 0, 0, G.dpr, 0, 0);
+    drawGlobe(gx, {w:G.gw, h:G.gh, R:G.R, rot:G.rot, lvl:G.m, placed:G.placed, hard:mode === 'hard', pulse:G.pulse, pop:G.pop, labels:true, info:G.info, layers:G.layers, dpr:G.dpr});
+    G.lastKey = key; G.dirty = false;
+  }
   requestAnimationFrame(globeLoop);
 }
 
@@ -780,12 +814,14 @@ function confetti(){ addParts(innerWidth / 2, innerHeight * .4, 160, 14); }
 function burst(x, y, n){ addParts(x, y, n, 6); }
 function addParts(x, y, n, p){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  const dw = Math.round(innerWidth * Math.min(1.5, devicePixelRatio)), dh = Math.round(innerHeight * Math.min(1.5, devicePixelRatio));
+  if (cv.width !== dw || cv.height !== dh) { cv.width = dw; cv.height = dh; }
+  n = Math.min(n, Math.max(0, 180 - parts.length));
   for (let i = 0; i < n; i++) parts.push({x, y, vx:(Math.random() - .5) * p * 1.6, vy:-Math.random() * p - 2, r:Math.random() * 6, vr:(Math.random() - .5) * .3, w:5 + Math.random() * 6, h:3 + Math.random() * 4, c:COLORS[i % COLORS.length], life:0, max:70 + Math.random() * 60});
   if (!raf) raf = requestAnimationFrame(step);
 }
 function step(){
-  const d = devicePixelRatio; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+  const d = cv.width / innerWidth; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
   parts = parts.filter(p => ++p.life < p.max);
   parts.forEach(p => { p.vy += .3; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = 1 - p.life / p.max; cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
   raf = parts.length ? requestAnimationFrame(step) : (cx.clearRect(0, 0, innerWidth, innerHeight), 0);

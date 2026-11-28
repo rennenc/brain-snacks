@@ -40,6 +40,12 @@ Placing a piece turns the globe to face it. Drops are checked in real longitude 
 (inside the country, or within a few degrees of its centre), so it is the true position that
 counts. Pieces in the tray are drawn as seen from straight above them.
 
+**Performance:** the globe is redrawn only when something changes (spinning, an animation, a
+new piece); the sea, glow and round shading are drawn once into cached layers; the canvas is
+capped at about 1.6 million pixels. Only one drawing loop ever runs, however many times a level
+is restarted. The dragged piece moves with a GPU transform and carries its shadow inside its
+own SVG (a CSS `drop-shadow` filter on a big moving piece made dragging lag on tablets).
+
 ## Data and accuracy
 
 - Israel's districts: geoBoundaries ISR ADM1 (public domain). The Golan Heights are part of
