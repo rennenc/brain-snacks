@@ -25,6 +25,7 @@ tracking.
 | 🧪 Lesson | [ניוטון: קלע למאדים · Newton: Hit Mars](https://brainsnacks.pages.dev/lessons/newton-mars/) | 12–15 | עברית | Rockets, stages, launch windows | [docs](docs/lessons/newton-lab.md) |
 | 🧪 Lesson | [מעבדת הצליל · The Sound Lab](https://brainsnacks.pages.dev/lessons/sound-lab/) | 9–13 | עברית | Waves, frequency, inverse proportion, musical ratios, speed of sound | [docs](docs/lessons/sound-lab.md) |
 | 🧪 Lesson | [כמה ארוכה שנה? · How Long Is a Year?](https://brainsnacks.pages.dev/lessons/calendars/) | 10–14 | עברית | The solar year vs. the lunar month; leap years in the Gregorian, Hebrew and Islamic calendars, calculated by hand | [docs](docs/lessons/calendars.md) |
+| 🧪 Lesson | [תרגול חלקי דיבור · Parts of Speech Practice](https://brainsnacks.pages.dev/lessons/parts-of-speech/) | 12–13 | עברית | Hebrew grammar for grade 7: the six parts of speech, definiteness, agreement, benoni forms; a perfect quiz unlocks a secret game | [docs](docs/lessons/parts-of-speech.md) |
 
 The same list, machine-readable, is in [`site/catalog.json`](site/catalog.json) (ages,
 languages, skills, microphone use). Keep it in step with the catalogue page.
@@ -65,6 +66,7 @@ site/                                   published as-is to Cloudflare Pages (no 
   lessons/newton-mars/index.html        Newton: Hit Mars
   lessons/sound-lab/index.html          The Sound Lab
   lessons/calendars/index.html          How Long Is a Year?
+  lessons/parts-of-speech/index.html    Parts of Speech Practice
   favicon.svg, favicon.ico, …           the Brain Snacks icon
   _redirects                            keeps old addresses working
 docs/

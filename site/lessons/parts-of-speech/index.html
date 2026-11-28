@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תרגול חלקי דיבור</title>
+<meta name="description" content="תרגול חלקי הדיבור לכיתה ז׳: מסמנים שם עצם, שם תואר, פועל, תואר הפועל, מילות יחס ומילות קישור במשפטים, עונים על חידון, ומי שמקבל 10 מתוך 10 פותח משחק סודי.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Suez+One&display=swap">
+<style>
+/* Layout: one right-to-left notebook column with a red margin line; every part of speech owns a highlighter color used everywhere (palette, sentence marks, quiz, game). */
+:root{
+  --bg:#EEF1F8; --paper:#FFFFFF; --paper-2:#F7F9FD; --ink:#16213A; --muted:#5A6681; --line:#DCE2EE; --rule:#E7ECF5;
+  --accent:#2B4FD8; --accent-ink:#FFFFFF; --margin:#E5484D; --ok:#1C8A50; --bad:#CF3535; --gold:#E2A410;
+  --c-n:#2F6FE4; --c-adj:#1E9457; --c-v:#D93C74; --c-adv:#D9731A; --c-prep:#8450DC; --c-conj:#0E8F9C; --c-x:#9AA3B8;
+  --shadow:0 1px 2px rgba(22,33,58,.06), 0 8px 24px -12px rgba(22,33,58,.18);
+  --font-d:'Suez One','Heebo',Arial,sans-serif;
+  --font-b:'Heebo',Arial,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1322; --paper:#172038; --paper-2:#1B2541; --ink:#E7EBF6; --muted:#9BA7C3; --line:#2B3657; --rule:#222C49;
+  --accent:#86A0FF; --accent-ink:#0E1322; --margin:#F06A6E; --ok:#4CCB86; --bad:#FF7676; --gold:#FFC93D;
+  --c-n:#6E9BFF; --c-adj:#45C987; --c-v:#FF77A4; --c-adv:#FFA552; --c-prep:#B48AFF; --c-conj:#3FC9D6; --c-x:#6B7594;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -12px rgba(0,0,0,.6);
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1322; --paper:#172038; --paper-2:#1B2541; --ink:#E7EBF6; --muted:#9BA7C3; --line:#2B3657; --rule:#222C49;
+  --accent:#86A0FF; --accent-ink:#0E1322; --margin:#F06A6E; --ok:#4CCB86; --bad:#FF7676; --gold:#FFC93D;
+  --c-n:#6E9BFF; --c-adj:#45C987; --c-v:#FF77A4; --c-adv:#FFA552; --c-prep:#B48AFF; --c-conj:#3FC9D6; --c-x:#6B7594;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -12px rgba(0,0,0,.6);
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.home{align-self:flex-start;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px}
+.home:hover{background:var(--paper-2)}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-b); font-size:16px; line-height:1.6; direction:rtl;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:28px 56px;
+  -webkit-tap-highlight-color:transparent}
+.wrap{max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:18px}
+h1,h2,h3{font-family:var(--font-d); font-weight:400; margin:0; text-wrap:balance; line-height:1.2}
+h1{font-size:2.2rem; letter-spacing:-.01em}
+h2{font-size:1.35rem}
+h3{font-size:1.12rem}
+p{margin:0}
+button{font:inherit; color:inherit; cursor:pointer; touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.n{--tc:var(--c-n)} .adj{--tc:var(--c-adj)} .v{--tc:var(--c-v)} .adv{--tc:var(--c-adv)} .prep{--tc:var(--c-prep)} .conj{--tc:var(--c-conj)}
+
+/* header */
+.top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+.title{display:flex; flex-direction:column; gap:6px}
+.stripes{display:flex; gap:4px}
+.stripes i{display:block; width:22px; height:6px; border-radius:3px; background:var(--tc)}
+.sub{color:var(--muted)}
+.iconbtn{width:42px; height:42px; flex:none; border-radius:12px; border:1px solid var(--line); background:var(--paper); display:grid; place-items:center; box-shadow:var(--shadow); transition:transform .15s}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn svg{width:22px; height:22px; stroke:var(--ink); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+
+/* tabs */
+.tabs{position:relative; display:flex; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:4px; box-shadow:var(--shadow)}
+.tabs .ind{position:absolute; top:4px; bottom:4px; border-radius:10px; background:var(--accent); transition:all .32s cubic-bezier(.3,1.4,.5,1); z-index:0}
+.tabs button{position:relative; z-index:1; flex:1 1 0; min-width:0; border:0; background:transparent; padding:10px 6px; border-radius:10px; font-weight:500; color:var(--muted); transition:color .2s; display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--accent-ink)}
+.tabs button.secret{color:var(--gold); font-weight:700}
+.tabs button.secret[aria-selected="true"]{color:var(--accent-ink)}
+.tabs svg{width:16px; height:16px; fill:currentColor; flex:none}
+
+/* notebook sheet */
+.sheet{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:22px; position:relative; display:flex; flex-direction:column; gap:16px; box-shadow:var(--shadow)}
+.sheet.ruled{padding-right:44px}
+.sheet.ruled::before{content:""; position:absolute; top:0; bottom:0; right:28px; width:2px; background:var(--margin); opacity:.5}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.spread{justify-content:space-between}
+.count{font-variant-numeric:tabular-nums; color:var(--muted); font-size:.9rem}
+.hint{font-size:.9rem; color:var(--muted)}
+.hint b{color:var(--ink)}
+
+/* palette */
+.palette{display:flex; flex-wrap:wrap; gap:8px}
+.chip{--tc:var(--c-x); border:2px solid var(--tc); background:color-mix(in srgb, var(--tc) 10%, transparent); padding:6px 14px; border-radius:999px; font-weight:500; font-size:.95rem; transition:transform .15s, background .15s, box-shadow .2s; display:inline-flex; align-items:center; gap:6px}
+.chip .key{font-size:.7rem; opacity:.6; font-variant-numeric:tabular-nums}
+.chip:hover{transform:translateY(-1px)}
+.chip:active{transform:scale(.94)}
+.chip[aria-pressed="true"]{background:var(--tc); color:var(--paper); box-shadow:0 6px 16px -6px var(--tc)}
+.chip[aria-pressed="true"] .key{opacity:.85}
+
+/* sentence */
+.sentence{font-size:1.6rem; line-height:2.7; display:flex; flex-wrap:wrap; column-gap:.45em; row-gap:4px; padding-block:4px 10px;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.7em - 1px), var(--rule) calc(2.7em - 1px), var(--rule) 2.7em)}
+.word{display:inline-flex; align-items:baseline; gap:2px}
+.tok{border:0; background:transparent; padding:0 .16em; min-width:1.4em; border-radius:7px; border-bottom:3px dashed var(--line); line-height:1.45; position:relative; font-size:inherit; transition:background .18s, border-color .18s}
+.tok:hover{background:color-mix(in srgb, var(--accent) 9%, transparent)}
+.tok[data-tag]{background:color-mix(in srgb, var(--tc) 22%, transparent); border-bottom:3px solid var(--tc)}
+.tok.ok{box-shadow:0 0 0 2px var(--ok)}
+.tok.bad{box-shadow:0 0 0 2px var(--bad)}
+.tok .fix{position:absolute; top:100%; right:50%; transform:translateX(50%); font-size:.7rem; line-height:1.2; white-space:nowrap; color:var(--bad); font-weight:700; margin-top:3px}
+.fixed{color:var(--c-x)}
+.btn{border:1px solid var(--line); background:var(--paper); padding:9px 18px; border-radius:11px; font-weight:500; transition:transform .12s, background .15s, box-shadow .2s}
+.btn:hover:not(:disabled){background:var(--paper-2)}
+.btn:active:not(:disabled){transform:scale(.96)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink); box-shadow:0 6px 16px -8px var(--accent)}
+.btn.primary:hover:not(:disabled){background:var(--accent); filter:brightness(1.08)}
+.btn.gold{background:var(--gold); border-color:var(--gold); color:#1C1400}
+.btn:disabled{opacity:.4; cursor:default}
+.result{border-radius:12px; padding:12px 16px; background:color-mix(in srgb, var(--accent) 8%, transparent); display:flex; flex-direction:column; gap:6px}
+.result.good{background:color-mix(in srgb, var(--ok) 14%, transparent)}
+.result ul{margin:0; padding-right:20px; padding-left:0; display:flex; flex-direction:column; gap:4px}
+.dots{display:flex; gap:7px; flex-wrap:wrap; justify-content:center}
+.dot{width:12px; height:12px; border-radius:50%; background:var(--line); border:0; padding:0; transition:transform .2s, background .2s}
+.dot:hover{transform:scale(1.3)}
+.dot.cur{background:var(--accent); transform:scale(1.25)}
+.dot.done{background:var(--ok)}
+.dot.done.cur{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--accent)}
+
+/* quiz */
+.qtext{font-size:1.15rem; font-weight:500}
+.qsent{font-size:1.45rem; line-height:1.8}
+.qsent mark{background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--ink); border-bottom:3px solid var(--accent); padding:0 .15em; border-radius:5px}
+.opts{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:9px}
+.opt{text-align:right; border:2px solid var(--line); background:var(--paper); padding:11px 16px; border-radius:12px; font-size:1rem; transition:transform .15s, border-color .15s, background .2s; display:flex; align-items:center; gap:10px}
+.opt.tagopt::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--tc); flex:none}
+.opt:hover:not(:disabled){border-color:var(--accent); transform:translateY(-2px)}
+.opt:active:not(:disabled){transform:scale(.97)}
+.opt.right{border-color:var(--ok); background:color-mix(in srgb, var(--ok) 15%, transparent)}
+.opt.wrong{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 12%, transparent)}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.right):not(.wrong){opacity:.55}
+.bar{height:8px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .45s cubic-bezier(.3,1.3,.5,1)}
+.streak{display:inline-flex; align-items:center; gap:4px; font-weight:700; color:var(--gold); font-size:.9rem}
+.big{font-family:var(--font-d); font-size:3rem; line-height:1; font-variant-numeric:tabular-nums}
+.teaser{display:flex; align-items:center; gap:8px; font-size:.88rem; color:var(--muted); border:1px dashed var(--line); border-radius:10px; padding:8px 12px}
+.teaser svg{width:16px; height:16px; fill:var(--gold); flex:none}
+.unlock{border-radius:14px; padding:18px; background:linear-gradient(135deg, color-mix(in srgb, var(--gold) 24%, var(--paper)), color-mix(in srgb, var(--c-v) 16%, var(--paper))); border:2px solid var(--gold); display:flex; flex-direction:column; gap:10px; align-items:flex-start}
+
+/* reference */
+.cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px}
+.card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; min-width:0; box-shadow:var(--shadow); position:relative; overflow:hidden; transition:transform .2s}
+.card::before{content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--tc)}
+.card:hover{transform:translateY(-3px)}
+.card .ask{font-size:.85rem; font-weight:700; color:var(--tc)}
+.card .ex{color:var(--muted); font-size:.95rem}
+.box{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; box-shadow:var(--shadow)}
+.box ol, .box ul{margin:0; padding-right:22px; padding-left:0; display:flex; flex-direction:column; gap:4px}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.pair > div{border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-width:0}
+.tc{color:var(--tc)}
+
+/* secret game */
+.arena{position:relative; height:clamp(300px, 52vh, 440px); border-radius:14px; overflow:hidden; border:1px solid var(--line);
+  background:var(--paper-2); background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--rule) 35px, var(--rule) 36px)}
+.arena::after{content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:var(--bad); opacity:.35}
+.falling{position:absolute; top:0; right:0; padding:8px 16px; border-radius:12px; background:var(--paper); border:2px solid var(--ink); font-size:1.5rem; font-weight:700; white-space:nowrap; box-shadow:var(--shadow); will-change:transform}
+.falling.hit{animation:burst .35s ease-out forwards}
+.falling.miss{border-color:var(--bad); animation:shake .35s}
+.hud{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-variant-numeric:tabular-nums}
+.hearts{color:var(--bad); font-size:1.4rem; letter-spacing:3px}
+.hearts .lost{opacity:.18}
+.combo{color:var(--gold); font-weight:800}
+.gbtns{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px}
+.gbtns .chip{justify-content:center; padding:12px 8px; font-size:1.05rem; border-radius:12px}
+.overlay{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:20px; background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(3px); z-index:2}
+.overlay p{max-width:36ch}
+.float{position:absolute; font-weight:800; color:var(--ok); pointer-events:none; animation:floatup .8s ease-out forwards; z-index:1; font-size:1.2rem}
+.float.neg{color:var(--bad)}
+
+/* motion */
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes rise{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+@keyframes bounce{0%{transform:translateY(0)}35%{transform:translateY(-7px)}70%{transform:translateY(1px)}100%{transform:none}}
+@keyframes burst{to{transform:var(--pos) scale(1.5); opacity:0}}
+@keyframes floatup{from{opacity:1; transform:translateY(0)}to{opacity:0; transform:translateY(-46px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--gold) 60%, transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb, var(--gold) 0%, transparent)}}
+.pop{animation:pop .3s ease-out}
+.shake{animation:shake .4s}
+.bounce{animation:bounce .45s ease-out both}
+.rise{animation:rise .35s ease-out both}
+.tabs button.secret.new{animation:glow 1.4s ease-in-out 4}
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:50; width:100%; height:100%}
+@media (max-width:540px){ .sentence{font-size:1.32rem} .pair{grid-template-columns:1fr} h1{font-size:1.75rem} .sheet{padding:18px} .sheet.ruled{padding-right:32px} .sheet.ruled::before{right:17px} .tabs button{font-size:.88rem; padding:10px 2px} .falling{font-size:1.25rem} }
+@media (prefers-reduced-motion: reduce){ *, *::before, *::after{animation:none!important; transition:none!important} }
+</style>
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="wrap">
+  <a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+  <header class="top">
+    <div class="title">
+      <div class="stripes" aria-hidden="true"><i class="n"></i><i class="adj"></i><i class="v"></i><i class="adv"></i><i class="prep"></i><i class="conj"></i></div>
+      <h1>תרגול חלקי דיבור</h1>
+      <p class="sub">עברית לכיתה ז׳ · הכנה למבחן ביום רביעי</p>
+    </div>
+    <button class="iconbtn" id="btn-sound" aria-label="השתקת צלילים" title="צלילים"></button>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <span class="ind" id="tab-ind" aria-hidden="true"></span>
+    <button id="tab-tag" role="tab" aria-selected="true" data-view="tag">סימון במשפט</button>
+    <button id="tab-quiz" role="tab" aria-selected="false" data-view="quiz">חידון</button>
+    <button id="tab-ref" role="tab" aria-selected="false" data-view="ref">תזכורת</button>
+    <button id="tab-game" role="tab" aria-selected="false" data-view="game" class="secret" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>משחק סודי</button>
+  </nav>
+
+  <!-- tagging -->
+  <section id="view-tag" class="sheet ruled">
+    <div class="row spread">
+      <h2>סמנו את חלקי הדיבור</h2>
+      <span class="count" id="tag-count"></span>
+    </div>
+    <p class="hint">בחרו צבע ולחצו על המילים במשפט. אותיות כמו <b>ב, ל, מ, ו</b> הן מילים נפרדות, אז סמנו גם אותן. ה׳ הידיעה וכינויי גוף מופיעים באפור, ואין צורך לסמן אותם. אפשר לבחור צבע גם במקשים 1 עד 6.</p>
+    <div class="palette" id="palette"></div>
+    <div class="sentence" id="sentence"></div>
+    <div class="row">
+      <button class="btn primary" id="btn-check">בדיקה</button>
+      <button class="btn" id="btn-solve">הצגת פתרון</button>
+      <button class="btn" id="btn-clear">ניקוי</button>
+    </div>
+    <div class="result" id="tag-result" hidden></div>
+    <div class="row spread">
+      <button class="btn" id="btn-prev">→ הקודם</button>
+      <div class="dots" id="dots"></div>
+      <button class="btn" id="btn-next">הבא ←</button>
+    </div>
+  </section>
+
+  <!-- quiz -->
+  <section id="view-quiz" class="sheet" hidden></section>
+
+  <!-- reference -->
+  <section id="view-ref" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="cards" id="cards"></div>
+    <div class="box">
+      <h3>ארבע דרכים ליידע שם עצם</h3>
+      <ol>
+        <li><b>ה׳ הידיעה:</b> ספר ← <b>ה</b>ספר</li>
+        <li><b>שם פרטי</b> מיודע מעצמו: דנה, ירושלים, ישראל</li>
+        <li><b>סמיכות מיודעת:</b> ה׳ הידיעה רק על המילה השנייה: בית <b>ה</b>ספר (ולא ״הבית ספר״)</li>
+        <li><b>כינוי קניין (שייכות):</b> ספר<b>י</b>, ספר<b>ה</b>, אח<b>י</b></li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>צורות הבינוני: מילה אחת, שלושה תפקידים</h3>
+      <p>הבינוני הוא צורת ההווה: כותב, כותבת, כותבים, כותבות. אותה צורה יכולה לשמש כחלקי דיבור שונים:</p>
+      <ul>
+        <li><b class="v tc">פועל:</b> הילד <u>כותב</u> מכתב. (מה הוא עושה?)</li>
+        <li><b class="n tc">שם עצם:</b> <u>הכותב</u> קיבל פרס. (מי קיבל?)</li>
+        <li><b class="adj tc">שם תואר:</b> המים <u>הרותחים</u> חמים מאוד. (אילו מים?)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>מילת יחס או מילת קישור?</h3>
+      <div class="pair">
+        <div><b class="prep tc">מילת יחס</b> באה לפני שם עצם או כינוי:<br>לא יצאנו <u>בגלל</u> הגשם.<br>יש לה נטייה: לי, עליו, איתנו, שלה.</div>
+        <div><b class="conj tc">מילת קישור</b> מחברת מילים או משפטים:<br>לא יצאנו <u>כי</u> ירד גשם.<br>ו, אבל, אך, כי, לכן, אם, למרות ש...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- secret game -->
+  <section id="view-game" class="sheet" hidden>
+    <div class="hud">
+      <h2>מטר מילים</h2>
+      <span id="g-score">ניקוד: 0</span>
+      <span class="combo" id="g-combo"></span>
+      <span class="hearts" id="g-hearts" aria-label="לבבות"></span>
+    </div>
+    <div class="arena" id="arena">
+      <div class="overlay" id="g-overlay"></div>
+    </div>
+    <div class="gbtns" id="g-btns"></div>
+  </section>
+</div>
+
+<script>
+/* ---------- storage (optional) ---------- */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('pos-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('pos-' + k, JSON.stringify(v)); } catch(e){} }
+};
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sound ---------- */
+let AC = null, muted = store.get('muted', false);
+function ac(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, d, o = {}){
+  if (muted) return; const c = ac(); if (!c) return;
+  const t = c.currentTime + (o.at || 0), g = c.createGain(), osc = c.createOscillator();
+  osc.type = o.type || 'sine'; osc.frequency.setValueAtTime(f, t);
+  if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + d);
+  const v = o.vol ?? .12;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  osc.connect(g).connect(c.destination); osc.start(t); osc.stop(t + d + .02);
+}
+const NOTES = [523.3, 587.3, 659.3, 784, 880, 1046.5];
+const sfx = {
+  tick(){ tone(1400, .04, {type:'triangle', vol:.05}); },
+  paint(i){ tone(NOTES[i] || 700, .14, {type:'triangle', vol:.11}); tone((NOTES[i] || 700) * 2, .08, {vol:.03}); },
+  erase(){ tone(500, .1, {type:'sine', to:300, vol:.07}); },
+  good(step = 0){ const b = 1 + Math.min(step, 6) * .06; tone(659 * b, .12, {type:'triangle'}); tone(988 * b, .22, {type:'triangle', at:.08}); },
+  bad(){ tone(220, .22, {type:'square', to:150, vol:.05}); },
+  whoosh(){ tone(300, .18, {type:'sine', to:900, vol:.05}); },
+  done(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, {type:'triangle', at:i * .09, vol:.1})); },
+  fanfare(){ [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i === 6 ? .6 : .18, {type:'triangle', at:i * .11, vol:.12})); tone(130, 1, {type:'sine', at:.66, vol:.08}); },
+  over(){ [392, 330, 262].forEach((f, i) => tone(f, .3, {type:'triangle', at:i * .16, vol:.1})); }
+};
+const SPK_ON = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const SPK_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const sndBtn = document.getElementById('btn-sound');
+function paintSnd(){ sndBtn.innerHTML = muted ? SPK_OFF : SPK_ON; sndBtn.setAttribute('aria-label', muted ? 'הפעלת צלילים' : 'השתקת צלילים'); }
+sndBtn.onclick = () => { muted = !muted; store.set('muted', muted); paintSnd(); if (!muted) sfx.good(); };
+paintSnd();
+
+/* ---------- confetti ---------- */
+const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+let parts = [], confRaf = 0;
+function confetti(n = 120){
+  if (reduceMotion) return;
+  const cs = getComputedStyle(document.documentElement);
+  const cols = ['--c-n','--c-adj','--c-v','--c-adv','--c-prep','--c-conj','--gold'].map(k => cs.getPropertyValue(k).trim());
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  for (let i = 0; i < n; i++) parts.push({x: innerWidth * (.2 + Math.random() * .6), y: innerHeight * .35, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: cols[i % cols.length], life: 0});
+  if (!confRaf) confRaf = requestAnimationFrame(confStep);
+}
+function confStep(){
+  const d = devicePixelRatio; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life < 160 && p.y < innerHeight + 30);
+  parts.forEach(p => { p.life++; p.vy += .32; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.globalAlpha = Math.max(0, 1 - p.life / 160); cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
+  confRaf = parts.length ? requestAnimationFrame(confStep) : (cx.clearRect(0, 0, innerWidth, innerHeight), 0);
+}
+function anim(el, cls){ if (!el || reduceMotion) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* ---------- data ---------- */
+const TAGS = {
+  n:{name:'שם עצם', ask:'מי? מה?', def:'שם של אדם, חפץ, מקום, בעל חיים, רגש או רעיון. יש לו מין ומספר.', ex:'ילדה, ירושלים, שולחן, שמחה'},
+  adj:{name:'שם תואר', ask:'איזה? איזו? אילו?', def:'מתאר שם עצם ומתאים לו במין, במספר וביידוע.', ex:'הילדה החכמה, ספרים חדשים'},
+  v:{name:'פועל', ask:'מה עושה? מה קרה?', def:'פעולה או מצב. יש לו זמן (עבר, הווה, עתיד), גוף ושורש.', ex:'כתבה, רץ, נשחק, התגעגעו'},
+  adv:{name:'תואר הפועל', ask:'איך? מתי? איפה? כמה?', def:'מתאר את הפעולה. צורתו לא משתנה.', ex:'מהר, אתמול, היום, שם, היטב, מאוד'},
+  prep:{name:'מילת יחס', ask:'מקשרת לשם עצם', def:'מראה יחס בין מילים במשפט. יכולה לקבל נטייה.', ex:'ב, ל, מ, על, עם, את, של, אל, בגלל'},
+  conj:{name:'מילת קישור', ask:'מחברת', def:'מחברת בין מילים או בין חלקי משפט ומראה את הקשר ביניהם.', ex:'ו, אבל, אך, כי, לכן, אם'}
+};
+const ORDER = ['n','adj','v','adv','prep','conj'];
+
+/* sentences: words split by spaces, attached parts by +, each part text:tag (x = not marked, p = punctuation) */
+const SENTENCES = [
+  {s:'ה:x+ילדה:n ה:x+חכמה:adj כתבה:v אתמול:adv מכתב:n ארוך:adj ל:prep+חברה:n שלה:prep+,:p כי:conj היא:x התגעגעה:v+.:p',
+   notes:['״אתמול״ עונה על השאלה ״מתי?״ ולכן היא תואר הפועל.','״שלה״ = של + היא. זו מילת יחס בנטייה.','״כי״ מחברת בין המשפטים ומסבירה סיבה: מילת קישור.']},
+  {s:'ה:x+תלמידים:n הגיעו:v מוקדם:adv ל:prep+בית:n ה:x+ספר:n+,:p אבל:conj ה:x+מורה:n איחרה:v מאוד:adv+.:p',
+   notes:['״בית הספר״ הוא צירוף סמיכות של שני שמות עצם. ה׳ הידיעה באה רק לפני המילה השנייה.','״מורה״ היא במקור צורת בינוני, וכאן היא משמשת כשם עצם.','״מאוד״ מתאר עד כמה איחרה: תואר הפועל.']},
+  {s:'בגלל:prep ה:x+גשם:n ה:x+חזק:adj+,:p נשארנו:v ב:prep+בית:n ו:conj+שיחקנו:v ב:prep+משחק:n חדש:adj+.:p',
+   notes:['״בגלל״ לפני שם עצם (הגשם) היא מילת יחס. ״בגלל ש...״ לפני משפט היא מילת קישור.','ו׳ החיבור מחברת בין שני חלקי המשפט: מילת קישור.']},
+  {s:'דני:n רץ:v מהר:adv אל:prep ה:x+מגרש:n ה:x+גדול:adj+,:p אך:conj ה:x+כדור:n כבר:adv נעלם:v+.:p',
+   notes:['שם פרטי הוא שם עצם, והוא מיודע מעצמו.','״רץ״ היא צורת בינוני, וכאן היא פועל: מה דני עושה?','״אך״ היא מילת קישור של ניגוד, כמו ״אבל״.']},
+  {s:'סבתא:n שלי:prep אופה:v עוגות:n טעימות:adj לכבוד:prep ה:x+חג:n+.:p',
+   notes:['״שלי״ = של + אני. מילת יחס בנטייה.','״אופה״ היא צורת בינוני בתפקיד פועל.','״טעימות״ מתאר את העוגות ומתאים להן: נקבה, רבות.']},
+  {s:'אם:conj תלמדו:v היטב:adv+,:p תצליחו:v ב:prep+מבחן:n ה:x+קרוב:adj+.:p',
+   notes:['״אם״ פותחת תנאי: מילת קישור.','״היטב״ עונה על השאלה ״איך?״: תואר הפועל.']},
+  {s:'ה:x+כלב:n ה:x+קטן:adj נבח:v היום:adv על:prep ה:x+שכנים:n ה:x+חדשים:adj+.:p',
+   notes:['״היום״ עונה על השאלה ״מתי?״ ולכן היא תואר הפועל. כאן לא מפרידים את הה׳.']},
+  {s:'ה:x+קוראים:n אהבו:v את:prep ה:x+ספר:n+,:p אבל:conj ה:x+סוף:n היה:v עצוב:adj+.:p',
+   notes:['״הקוראים״ היא צורת בינוני בתפקיד שם עצם: האנשים שקוראים.','״את״ לפני מושא מיודע היא מילת יחס.','״עצוב״ מתאר את הסוף: שם תואר.']},
+  {s:'ה:x+שחקנים:n ה:x+מצטיינים:adj קיבלו:v פרס:n יפה:adj מ:prep+ה:x+מאמן:n+.:p',
+   notes:['״המצטיינים״ היא צורת בינוני בתפקיד שם תואר: אילו שחקנים? המצטיינים.']},
+  {s:'אחי:n ו:conj+אני:x הלכנו:v ל:prep+ים:n ו:conj+שחינו:v שם:adv+.:p',
+   notes:['״אחי״ = האח שלי. שם עצם עם כינוי קניין, ולכן הוא מיודע.','״לים״ = ל + הים. הה׳ ״נבלעה״ בתוך הל׳.','״שם״ עונה על השאלה ״איפה?״: תואר הפועל.']}
+].map(o => {
+  const words = o.s.split(' ').map(w => w.split('+').map(p => { const k = p.lastIndexOf(':'); return {t:p.slice(0, k), tag:p.slice(k + 1)}; }));
+  const correct = words.flat().filter(p => p.tag !== 'x' && p.tag !== 'p').map(p => p.tag);
+  return {...o, words, correct};
+});
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('#tabs button')];
+const ind = document.getElementById('tab-ind');
+function moveInd(){ const b = tabs.find(t => t.getAttribute('aria-selected') === 'true'); if (!b) return; ind.style.width = b.offsetWidth + 'px'; ind.style.left = b.offsetLeft + 'px'; }
+function show(view, silent){
+  tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.view === view));
+  ['tag','quiz','ref','game'].forEach(k => document.getElementById('view-' + k).hidden = k !== view);
+  if (view === 'quiz' && !quiz) newRound();
+  if (view !== 'game') game.stop(); else game.idle();
+  moveInd(); if (!silent) sfx.tick();
+}
+tabs.forEach(b => b.addEventListener('click', () => { b.classList.remove('new'); show(b.dataset.view); }));
+addEventListener('resize', moveInd);
+if (document.fonts) document.fonts.ready.then(moveInd);
+
+/* ---------- tagging ---------- */
+let brush = 'n', cur = 0, lastPainted = -1;
+const answers = SENTENCES.map(() => ({}));
+const doneSet = new Set();
+const pal = document.getElementById('palette');
+function chip(k, label, key){ const b = document.createElement('button'); b.className = 'chip ' + k; b.innerHTML = label + (key ? '<span class="key">' + key + '</span>' : ''); b.dataset.k = k; return b; }
+ORDER.forEach((k, i) => { const b = chip(k, TAGS[k].name, i + 1); b.id = 'brush-' + k; b.onclick = () => setBrush(k); pal.appendChild(b); });
+const er = chip('', 'מחק'); er.id = 'brush-erase'; er.onclick = () => setBrush(''); pal.appendChild(er);
+function setBrush(k){
+  brush = k; let el;
+  pal.querySelectorAll('.chip').forEach(c => { const on = c.dataset.k === k; c.setAttribute('aria-pressed', on); if (on) el = c; });
+  anim(el, 'pop'); sfx.tick();
+}
+pal.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === brush));
+
+function renderSentence(){
+  const S = SENTENCES[cur], box = document.getElementById('sentence');
+  box.innerHTML = '';
+  let idx = 0;
+  S.words.forEach(w => {
+    const span = document.createElement('span'); span.className = 'word';
+    w.forEach(p => {
+      if (p.tag === 'x' || p.tag === 'p') { const s = document.createElement('span'); s.className = p.tag === 'x' ? 'fixed' : ''; s.textContent = p.t; span.appendChild(s); return; }
+      const i = idx++, b = document.createElement('button');
+      b.className = 'tok'; b.textContent = p.t; b.dataset.i = i;
+      const a = answers[cur][i];
+      if (a) { b.dataset.tag = a; b.classList.add(a); b.title = TAGS[a].name; }
+      if (i === lastPainted) anim(b, 'pop');
+      b.onclick = () => {
+        const prev = answers[cur][i];
+        if (!brush || prev === brush) { delete answers[cur][i]; if (prev) sfx.erase(); }
+        else { answers[cur][i] = brush; sfx.paint(ORDER.indexOf(brush)); }
+        lastPainted = i; renderSentence(); lastPainted = -1;
+        document.getElementById('tag-result').hidden = true;
+      };
+      span.appendChild(b);
+    });
+    box.appendChild(span);
+  });
+  document.getElementById('tag-count').textContent = 'משפט ' + (cur + 1) + ' מתוך ' + SENTENCES.length + ' · ' + doneSet.size + ' הושלמו';
+  document.getElementById('btn-prev').disabled = cur === 0;
+  document.getElementById('btn-next').disabled = cur === SENTENCES.length - 1;
+  const dots = document.getElementById('dots'); dots.innerHTML = '';
+  SENTENCES.forEach((_, j) => { const d = document.createElement('button'); d.className = 'dot' + (j === cur ? ' cur' : '') + (doneSet.has(j) ? ' done' : ''); d.setAttribute('aria-label', 'משפט ' + (j + 1)); d.onclick = () => go(j); dots.appendChild(d); });
+}
+function go(j){ if (j < 0 || j >= SENTENCES.length) return; cur = j; document.getElementById('tag-result').hidden = true; renderSentence(); anim(document.getElementById('sentence'), 'rise'); sfx.whoosh(); }
+
+function check(showAll){
+  const S = SENTENCES[cur], res = document.getElementById('tag-result');
+  if (showAll) S.correct.forEach((t, i) => answers[cur][i] = t);
+  renderSentence();
+  let ok = 0, empty = 0, n = 0;
+  document.querySelectorAll('#sentence .tok').forEach(b => {
+    const i = +b.dataset.i, want = S.correct[i], got = answers[cur][i];
+    if (!got) { empty++; b.classList.add('bad'); return; }
+    if (got === want) { ok++; b.classList.add('ok'); if (!reduceMotion) { b.style.animationDelay = (n++ * 40) + 'ms'; b.classList.add('bounce'); } }
+    else { b.classList.add('bad'); anim(b, 'shake'); const f = document.createElement('span'); f.className = 'fix'; f.textContent = TAGS[want].name; b.appendChild(f); }
+  });
+  const total = S.correct.length;
+  res.hidden = false; res.className = 'result rise' + (ok === total ? ' good' : '');
+  let head;
+  if (showAll) { head = '<b>זה הפתרון המלא.</b> נסו את המשפט הבא בעצמכם.'; sfx.tick(); }
+  else if (ok === total) {
+    const first = !doneSet.has(cur); doneSet.add(cur); renderDots();
+    head = '<b>מעולה! כל ' + total + ' המילים מסומנות נכון.</b>';
+    if (doneSet.size === SENTENCES.length && first) { head += ' השלמתם את כל המשפטים!'; sfx.fanfare(); confetti(160); }
+    else { sfx.done(); confetti(50); }
+  }
+  else { head = '<b>' + ok + ' מתוך ' + total + ' נכון.</b> ' + (empty ? 'יש ' + empty + ' מילים שעוד לא סימנתם. ' : '') + 'מתחת למילים האדומות מופיעה התשובה הנכונה.'; sfx.bad(); }
+  res.innerHTML = head + (S.notes.length ? '<b>שימו לב:</b><ul>' + S.notes.map(t => '<li>' + t + '</li>').join('') + '</ul>' : '');
+}
+function renderDots(){ document.querySelectorAll('#dots .dot').forEach((d, j) => d.className = 'dot' + (j === cur ? ' cur' : '') + (doneSet.has(j) ? ' done' : '')); document.getElementById('tag-count').textContent = 'משפט ' + (cur + 1) + ' מתוך ' + SENTENCES.length + ' · ' + doneSet.size + ' הושלמו'; }
+
+document.getElementById('btn-check').onclick = () => check(false);
+document.getElementById('btn-solve').onclick = () => check(true);
+document.getElementById('btn-clear').onclick = () => { answers[cur] = {}; document.getElementById('tag-result').hidden = true; renderSentence(); sfx.erase(); };
+document.getElementById('btn-prev').onclick = () => go(cur - 1);
+document.getElementById('btn-next').onclick = () => go(cur + 1);
+renderSentence();
+
+/* ---------- quiz ---------- */
+const TQ = 'מה חלק הדיבור של המילה המסומנת?';
+const BANK = [
+  {s:'החתול [[השחור]] ישן על הספה.', a:'adj', e:'״השחור״ מתאר את החתול (איזה חתול?) ומתאים לו במין, במספר וביידוע.'},
+  {s:'התלמידה סיימה את המבחן [[מהר]].', a:'adv', e:'״מהר״ עונה על השאלה ״איך סיימה?״: תואר הפועל.'},
+  {s:'יצאנו לטיול [[למרות]] הקור.', a:'prep', e:'״למרות״ באה לפני שם עצם (הקור), ולכן היא מילת יחס. ״למרות ש...״ לפני משפט היא מילת קישור.'},
+  {s:'רציתי לבוא, [[אבל]] הייתי חולה.', a:'conj', e:'״אבל״ מחברת בין שני משפטים ומראה ניגוד: מילת קישור.'},
+  {s:'[[הכותב]] קיבל פרס על ספרו.', a:'n', e:'״הכותב״ היא צורת בינוני בתפקיד שם עצם: מי קיבל פרס? הכותב.'},
+  {s:'הילד [[כותב]] מכתב לסבא.', a:'v', e:'כאן ״כותב״ היא צורת בינוני בתפקיד פועל: מה הילד עושה?'},
+  {s:'המים [[הרותחים]] חמים מאוד.', a:'adj', e:'״הרותחים״ היא צורת בינוני בתפקיד שם תואר: אילו מים? הרותחים.'},
+  {s:'הספר מונח [[על]] השולחן.', a:'prep', e:'״על״ מראה את היחס בין הספר לשולחן: מילת יחס.'},
+  {s:'[[השמחה]] מילאה את הכיתה.', a:'n', e:'שם עצם יכול להיות גם רגש או רעיון, כמו שמחה, פחד או חופש.'},
+  {s:'נפגשנו [[אתמול]] בפארק.', a:'adv', e:'״אתמול״ עונה על השאלה ״מתי?״: תואר הפועל.'},
+  {s:'הלכתי הביתה [[כי]] הייתי עייף.', a:'conj', e:'״כי״ מחברת בין המשפטים ומציגה סיבה: מילת קישור.'},
+  {s:'הילדים [[ישחקו]] בחצר.', a:'v', e:'״ישחקו״ הוא פועל בזמן עתיד, גוף שלישי רבים.'},
+  {q:'איזה צירוף כתוב נכון?', o:['בית הספר','הבית ספר','הבית הספר'], a:0, e:'בסמיכות ה׳ הידיעה באה רק לפני המילה השנייה: בית הספר, חדר המורים.'},
+  {q:'איזה שם עצם אינו מיודע?', o:['מחברת','המחברת','ירושלים','מחברתי'], a:0, e:'״המחברת״ מיודעת בה׳ הידיעה, ״ירושלים״ היא שם פרטי, ו״מחברתי״ מיודעת בכינוי קניין.'},
+  {q:'באיזו דרך מיודע השם ״ספרי״?', o:['כינוי קניין (שייכות)','ה׳ הידיעה','שם פרטי','סמיכות'], a:0, e:'״ספרי״ = הספר שלי. הסיומת י׳ היא כינוי קניין, והיא מיידעת את השם.'},
+  {q:'באיזו דרך מיודע הצירוף ״חדר המורים״?', o:['סמיכות מיודעת','שם פרטי','כינוי קניין (שייכות)'], a:0, e:'״חדר המורים״ הוא צירוף סמיכות. הה׳ על המילה השנייה מיידעת את כל הצירוף.'},
+  {q:'השלימו: הבנות ______ ניצחו במשחק.', o:['החזקות','חזקות','החזקה','החזקים'], a:0, e:'שם התואר מתאים לשם העצם במין (נקבה), במספר (רבות) וביידוע (״הבנות״ מיודע, ולכן גם ״החזקות״).'},
+  {q:'איזה צירוף שגוי?', o:['הילדים הקטנה','המכונית האדומה','ספרים חדשים','עוגה טעימה'], a:0, e:'״הילדים״ הוא זכר רבים, ולכן צריך ״הילדים הקטנים״.'},
+  {q:'באיזה זמן הפועל ״שיחקנו״?', o:['עבר','הווה','עתיד'], a:0, e:'״שיחקנו״ = אנחנו שיחקנו, בזמן עבר.'},
+  {q:'באיזה גוף הפועל ״תכתבו״?', o:['גוף שני רבים (אתם/אתן)','גוף ראשון רבים (אנחנו)','גוף שלישי רבים (הם/הן)','גוף שני יחיד (אתה)'], a:0, e:'״אתם תכתבו״: גוף שני רבים, זמן עתיד.'},
+  {q:'מהו השורש של הפועל ״כתבנו״?', o:['כ-ת-ב','כ-ת-נ','ת-ב-נ'], a:0, e:'הסיומת ״נו״ מציינת את הגוף (אנחנו). השורש הוא כ-ת-ב.'},
+  {q:'באיזה משפט המילה ״שומר״ היא שם עצם?', o:['השומר עמד ליד השער.','הכלב שומר על הבית.','אני שומר את המחברת בתיק.'], a:0, e:'במשפט הראשון ״השומר״ הוא האדם (מי עמד?). בשני המשפטים האחרים ״שומר״ הוא פועל.'},
+  {q:'מה התפקיד של ״המצטיינים״ במשפט: ״התלמידים המצטיינים קיבלו תעודה״?', o:['שם תואר','שם עצם','פועל'], a:0, e:'אילו תלמידים? המצטיינים. צורת בינוני שמתארת שם עצם היא שם תואר.'},
+  {q:'אילו הן ארבע צורות הבינוני מהשורש כ-ת-ב?', o:['כותב, כותבת, כותבים, כותבות','כתב, כתבה, כתבו, כתבנו','יכתוב, תכתוב, יכתבו, נכתוב'], a:0, e:'הבינוני הוא צורת ההווה, ויש לו ארבע צורות: זכר ונקבה, יחיד ורבים.'},
+  {q:'באיזה משפט ״בגלל״ היא מילת יחס?', o:['לא יצאנו בגלל הגשם.','לא יצאנו בגלל שירד גשם.'], a:0, e:'לפני שם עצם (הגשם) ״בגלל״ היא מילת יחס. ״בגלל ש...״ לפני משפט היא מילת קישור.'},
+  {q:'איזו מילה היא מילת יחס בנטייה?', o:['עליו','אבל','מהר','שולחן'], a:0, e:'״עליו״ = על + הוא. למילות יחס יש נטייה: עליי, עליך, עליו...'},
+  {q:'מה תפקיד המילה ״לכן״ במשפט: ״ירד גשם, לכן נשארנו בבית״?', o:['מילת קישור','מילת יחס','תואר הפועל'], a:0, e:'״לכן״ מחברת בין שני משפטים ומראה סיבה ותוצאה: מילת קישור.'},
+  {q:'איזו מילה היא תואר הפועל?', o:['לאט','איטי','איטיות','האט'], a:0, e:'״לאט״ מתאר איך הפעולה נעשית. ״איטי״ הוא שם תואר, ״איטיות״ שם עצם, ו״האט״ פועל.'}
+];
+const ROUND = 10;
+const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+let quiz = null, unlocked = store.get('unlocked', false);
+const qv = document.getElementById('view-quiz');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function newRound(){
+  quiz = {qs: shuffle(BANK).slice(0, ROUND).map(q => {
+    if (q.s) return {...q, kind:'tag'};
+    const order = shuffle(q.o.map((t, i) => i));
+    return {...q, kind:'mc', o: order.map(i => q.o[i]), a: order.indexOf(q.a)};
+  }), i:0, score:0, streak:0, wrong:[]};
+  renderQ();
+}
+function renderQ(){
+  const Q = quiz.qs[quiz.i], pct = Math.round(quiz.i / quiz.qs.length * 100);
+  let h = '<div class="row spread"><h2>חידון</h2><span class="count">שאלה ' + (quiz.i + 1) + ' מתוך ' + quiz.qs.length + ' · ' + quiz.score + ' נכונות</span></div>';
+  h += '<div class="bar"><span id="q-bar" style="width:' + pct + '%"></span></div>';
+  if (quiz.i === 0 && !unlocked) h += '<div class="teaser">' + LOCK + '<span>סבב מושלם של 10 מתוך 10 פותח הפתעה.</span></div>';
+  if (Q.kind === 'tag') {
+    h += '<p class="qtext">' + TQ + '</p><p class="qsent">' + Q.s.replace(/\[\[(.+?)\]\]/, '<mark>$1</mark>') + '</p><div class="opts">';
+    ORDER.forEach((k, j) => h += '<button class="opt tagopt rise ' + k + '" style="animation-delay:' + j * 35 + 'ms" data-v="' + k + '" id="opt-' + k + '">' + TAGS[k].name + '</button>');
+  } else {
+    h += '<p class="qtext">' + Q.q + '</p><div class="opts">';
+    Q.o.forEach((t, j) => h += '<button class="opt rise" style="animation-delay:' + j * 35 + 'ms" data-v="' + j + '" id="opt-' + j + '">' + t + '</button>');
+  }
+  h += '</div><div class="result" id="q-exp" hidden></div><div class="row spread"><button class="btn primary" id="q-next" hidden>' + (quiz.i === quiz.qs.length - 1 ? 'לתוצאות' : 'לשאלה הבאה') + '</button><span class="streak" id="q-streak"></span></div>';
+  qv.innerHTML = h;
+  qv.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b));
+  document.getElementById('q-next').onclick = () => { quiz.i++; sfx.whoosh(); quiz.i < quiz.qs.length ? renderQ() : renderEnd(); };
+}
+function answer(btn){
+  const Q = quiz.qs[quiz.i], right = String(Q.a), ok = btn.dataset.v === right;
+  qv.querySelectorAll('.opt').forEach(b => { b.disabled = true; b.classList.remove('rise'); b.style.animationDelay = ''; if (b.dataset.v === right) b.classList.add('right'); });
+  if (ok) { quiz.score++; quiz.streak++; anim(btn, 'pop'); sfx.good(quiz.streak - 1); }
+  else { quiz.streak = 0; btn.classList.add('wrong'); anim(btn, 'shake'); quiz.wrong.push(Q); sfx.bad(); }
+  document.getElementById('q-bar').style.width = Math.round((quiz.i + 1) / quiz.qs.length * 100) + '%';
+  const st = document.getElementById('q-streak'); if (quiz.streak >= 2) { st.textContent = 'רצף של ' + quiz.streak + ' תשובות נכונות'; anim(st, 'pop'); }
+  const exp = document.getElementById('q-exp');
+  exp.hidden = false; exp.className = 'result rise' + (ok ? ' good' : '');
+  exp.innerHTML = '<b>' + (ok ? 'נכון!' : 'לא בדיוק.') + '</b> ' + Q.e;
+  const nx = document.getElementById('q-next'); nx.hidden = false; nx.focus({preventScroll:true});
+}
+function renderEnd(){
+  const n = quiz.qs.length, s = quiz.score, perfect = s === n;
+  const msg = perfect ? 'מושלם! אתם מוכנים למבחן.' : s >= n * .8 ? 'יפה מאוד! עברו על הטעויות ונסו להגיע ל־10.' : s >= n * .5 ? 'בדרך הנכונה. כדאי לחזור לתזכורת ולנסות סבב נוסף.' : 'כדאי לקרוא שוב את התזכורת ולנסות סבב נוסף.';
+  let h = '<h2>סיימתם את הסבב</h2><div class="row"><span class="big" id="q-big">0/' + n + '</span><span>' + msg + '</span></div>';
+  if (perfect) h += '<div class="unlock rise"><h3>' + (unlocked ? 'שוב 10 מתוך 10!' : 'פתחתם משחק סודי!') + '</h3><p>' + (unlocked ? 'המשחק הסודי מחכה לכם.' : 'קיבלתם 10 מתוך 10, ולכן נפתח בשבילכם משחק סודי: מטר מילים.') + '</p><button class="btn gold" id="q-game">למשחק הסודי</button></div>';
+  if (quiz.wrong.length) {
+    h += '<div class="result"><b>כדאי לחזור על:</b><ul>';
+    quiz.wrong.forEach(Q => h += '<li>' + (Q.kind === 'tag' ? Q.s.replace(/\[\[(.+?)\]\]/, '<b>$1</b>') + ' ← <b>' + TAGS[Q.a].name + '</b>. ' : '<b>' + Q.q + '</b> ') + Q.e + '</li>');
+    h += '</ul></div>';
+  }
+  h += '<div class="row"><button class="btn primary" id="q-again">סבב חדש</button></div>';
+  qv.innerHTML = h;
+  document.getElementById('q-again').onclick = () => { sfx.whoosh(); newRound(); };
+  let k = 0; const big = document.getElementById('q-big');
+  const t = setInterval(() => { if (k >= s) { clearInterval(t); return; } k++; big.textContent = k + '/' + n; tone(440 + k * 45, .06, {type:'triangle', vol:.06}); }, reduceMotion ? 0 : 90);
+  if (perfect) {
+    setTimeout(() => { sfx.fanfare(); confetti(200); }, reduceMotion ? 0 : s * 90 + 100);
+    unlocked = true; store.set('unlocked', true); revealSecret(true);
+    document.getElementById('q-game').onclick = () => show('game');
+  } else if (s >= n * .8) sfx.done();
+}
+function revealSecret(fresh){ const t = document.getElementById('tab-game'); const was = !t.hidden; t.hidden = false; if (fresh && !was) t.classList.add('new'); moveInd(); }
+if (unlocked) revealSecret(false);
+
+/* ---------- reference cards ---------- */
+document.getElementById('cards').innerHTML = ORDER.map(k => '<div class="card ' + k + '"><h3>' + TAGS[k].name + '</h3><span class="ask">שאלת זיהוי: ' + TAGS[k].ask + '</span><p>' + TAGS[k].def + '</p><p class="ex">' + TAGS[k].ex + '</p></div>').join('');
+
+/* ---------- secret game: word rain ---------- */
+const POOL = {
+  n:['שולחן','חתול','ירושלים','חופש','מחברת','חלון','ים','מורה','כדור','עיר'],
+  adj:['גבוה','אדומה','חכמים','טעים','חדשה','קטנים','ארוכה','עצובים','שקט','יפות'],
+  v:['כתבנו','ישחקו','אכלתי','נלך','התגעגעו','הלכו','תלמדו','צחקתי','קפצה','נשארנו'],
+  adv:['מהר','אתמול','היטב','לאט','מחר','כאן','מאוד','תמיד','שם','עכשיו'],
+  prep:['על','אל','בגלל','שלי','עליו','לכבוד','אצלנו','בשביל','ליד','איתם'],
+  conj:['אבל','אך','כי','לכן','או','כאשר','אולם','למרות ש...','כדי ש...','ולכן']
+};
+const game = (() => {
+  const arena = document.getElementById('arena'), ov = document.getElementById('g-overlay');
+  const elScore = document.getElementById('g-score'), elCombo = document.getElementById('g-combo'), elHearts = document.getElementById('g-hearts');
+  const btns = document.getElementById('g-btns');
+  let st = null, raf = 0, best = store.get('best', 0), lastWord = '';
+  ORDER.forEach((k, i) => { const b = chip(k, TAGS[k].name, i + 1); b.id = 'g-' + k; b.onclick = () => pick(k, b); btns.appendChild(b); });
+  function hud(){
+    elScore.textContent = 'ניקוד: ' + (st ? st.score : 0);
+    elCombo.textContent = st && st.combo > 1 ? 'כפול ' + Math.min(st.combo, 5) : '';
+    const L = st ? st.lives : 3; elHearts.innerHTML = [0,1,2].map(i => '<span class="' + (i < L ? '' : 'lost') + '">♥</span>').join('');
+  }
+  function idle(){
+    if (st && st.running) return;
+    ov.hidden = false;
+    ov.innerHTML = '<h2>מטר מילים</h2><p>מילים נופלות מלמעלה. לחצו על חלק הדיבור הנכון לפני שהמילה נוחתת. יש לכם שלושה לבבות, ומכל 5 מילים נכונות הן נופלות מהר יותר.</p><p class="hint">אפשר לשחק גם במקלדת: מקשים 1 עד 6.</p>' + (best ? '<p class="count">השיא שלכם: ' + best + '</p>' : '') + '<button class="btn gold" id="g-start">התחילו</button>';
+    document.getElementById('g-start').onclick = start; hud();
+  }
+  function start(){
+    st = {running:true, score:0, lives:3, combo:0, hits:0, speed:48, word:null, last:performance.now()};
+    ov.hidden = true; hud(); sfx.whoosh(); spawn(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function spawn(){
+    const k = ORDER[Math.floor(Math.random() * 6)]; let w;
+    do { w = POOL[k][Math.floor(Math.random() * POOL[k].length)]; } while (w === lastWord);
+    lastWord = w;
+    const el = document.createElement('div'); el.className = 'falling'; el.textContent = w; arena.appendChild(el);
+    const maxX = Math.max(0, arena.clientWidth - el.offsetWidth - 16);
+    st.word = {k, el, y:-el.offsetHeight, x:8 + Math.random() * maxX, done:false};
+    place();
+  }
+  function place(){ const W = st.word; W.el.style.setProperty('--pos', 'translate(' + (-W.x) + 'px,' + W.y + 'px)'); W.el.style.transform = 'translate(' + (-W.x) + 'px,' + W.y + 'px)'; }
+  function loop(t){
+    if (!st || !st.running) return;
+    const dt = Math.min(.05, (t - st.last) / 1000); st.last = t;
+    const W = st.word;
+    if (W && !W.done) {
+      W.y += st.speed * dt; place();
+      if (W.y > arena.clientHeight - W.el.offsetHeight - 4) miss(true);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function floatTxt(txt, neg){ const W = st.word; const f = document.createElement('div'); f.className = 'float' + (neg ? ' neg' : ''); f.textContent = txt; f.style.right = (W.x + 10) + 'px'; f.style.top = Math.max(0, W.y) + 'px'; arena.appendChild(f); setTimeout(() => f.remove(), 800); }
+  function pick(k, b){
+    if (!st || !st.running) { if (ov.hidden === false) { anim(b, 'pop'); sfx.tick(); } return; }
+    const W = st.word; if (!W || W.done) return;
+    anim(b, 'pop');
+    if (k === W.k) {
+      W.done = true; st.combo++; st.hits++;
+      const pts = 10 * Math.min(st.combo, 5); st.score += pts;
+      if (st.hits % 5 === 0) st.speed = Math.min(200, st.speed + 14);
+      W.el.style.borderColor = 'var(--c-' + k + ')'; W.el.style.color = 'var(--c-' + k + ')';
+      W.el.classList.add('hit'); floatTxt('+' + pts); sfx.paint(ORDER.indexOf(k)); sfx.good(st.combo - 1);
+      const el = W.el; setTimeout(() => { el.remove(); if (st.running) spawn(); }, 300);
+      hud(); anim(elScore, 'pop');
+    } else miss(false, k);
+  }
+  function miss(landed){
+    const W = st.word; W.done = true; st.lives--; st.combo = 0;
+    W.el.classList.add('miss'); W.el.textContent = W.el.textContent + ': ' + TAGS[W.k].name;
+    W.el.style.borderColor = 'var(--c-' + W.k + ')';
+    floatTxt(landed ? 'נחתה!' : 'לא נכון', true); sfx.bad(); anim(elHearts, 'shake'); hud();
+    const el = W.el;
+    setTimeout(() => { el.remove(); if (st.lives <= 0) over(); else if (st.running) spawn(); }, 900);
+  }
+  function over(){
+    st.running = false; cancelAnimationFrame(raf);
+    const rec = st.score > best; if (rec) { best = st.score; store.set('best', best); }
+    ov.hidden = false;
+    ov.innerHTML = '<h2>נגמרו הלבבות</h2><p class="big">' + st.score + '</p><p>' + (rec ? 'שיא חדש!' : 'השיא שלכם: ' + best) + '</p><button class="btn gold" id="g-start">שחקו שוב</button>';
+    document.getElementById('g-start').onclick = start;
+    if (rec && st.score > 0) { sfx.fanfare(); confetti(120); } else sfx.over();
+  }
+  function stop(){ if (st && st.running) { st.running = false; cancelAnimationFrame(raf); arena.querySelectorAll('.falling,.float').forEach(e => e.remove()); } }
+  hud();
+  return {idle, stop, pick:(k) => pick(k, document.getElementById('g-' + k)), active:() => !document.getElementById('view-game').hidden};
+})();
+
+/* ---------- keyboard ---------- */
+addEventListener('keydown', e => {
+  const n = parseInt(e.key, 10); if (!(n >= 1 && n <= 6) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = ORDER[n - 1];
+  if (game.active()) game.pick(k);
+  else if (!document.getElementById('view-tag').hidden) setBrush(k);
+});
+moveInd();
+</script>
+
+</body>
+</html>

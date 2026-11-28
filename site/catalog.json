@@ -274,6 +274,30 @@
       "uses_microphone": false,
       "docs": "docs/lessons/calendars.md",
       "summary": "How long the Earth takes to circle the Sun, and how the Gregorian, Hebrew and Islamic calendars correct for it. Leap-year rules in each; every mission unlocks only after the child calculates the corrections."
+    },
+    {
+      "id": "parts-of-speech",
+      "kind": "lesson",
+      "title": "תרגול חלקי דיבור",
+      "title_en": "Parts of Speech Practice",
+      "path": "lessons/parts-of-speech/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "Hebrew parts of speech: noun, adjective, verb, adverb, preposition, conjunction",
+        "the four ways to make a noun definite",
+        "adjective agreement",
+        "present-tense (benoni) forms as verb, noun or adjective",
+        "preposition vs. conjunction"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/parts-of-speech.md",
+      "summary": "Grade 7 Hebrew grammar practice: colour every word of a sentence by its part of speech, take a 10-question quiz with an explanation for each answer, and read a review sheet. A perfect 10/10 unlocks a secret game, Word Rain."
     }
   ]
 }
