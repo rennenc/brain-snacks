@@ -6,9 +6,11 @@ definiteness, adjective, verb, benoni forms, prepositions and conjunctions.
 
 Play: https://brainsnacks.pages.dev/lessons/parts-of-speech/ · Code: [`site/lessons/parts-of-speech/index.html`](../../site/lessons/parts-of-speech/index.html)
 
-**Design:** a school notebook page with a red margin line. Each of the six parts of speech has
-its own highlighter colour, used everywhere: the palette, the marked words, the quiz options,
-the review cards and the game. Suez One for titles, Heebo for text. Light and dark themes.
+**Design:** the Brain Snacks house look, like the games: the sunny sky gradient, white rounded
+cards with solid drop shadows, chunky pill buttons that press down, and the fixed home pill at the
+top. The practice page itself is a notebook page with a red margin line. Each of the six parts of
+speech has its own highlighter colour, used everywhere: the palette, the marked words, the quiz
+options, the review cards and the game. Rubik for text, Fredoka for numbers. Light only.
 
 ## Three tabs, plus one secret
 
