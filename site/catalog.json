@@ -120,6 +120,29 @@
       "summary": "A three-lane runner: Kochavon the little star runs toward gates with three answers, and the child steers into the lane with the right one. Jump over obstacles, collect stars, and travel through five worlds (candy land, a glowing mushroom forest, under the sea, an ice kingdom, outer space). Settings choose the questions: arithmetic, times table, parts of speech or English."
     },
     {
+      "id": "map-turtles",
+      "kind": "game",
+      "title": "צבי המפות",
+      "title_en": "Map Turtles",
+      "path": "games/map-turtles/",
+      "ages": [
+        8,
+        14
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "geography: Israel's districts, the continents, the countries of South America and Europe, the world's largest countries",
+        "capitals",
+        "reading a map and a globe",
+        "shapes and relative sizes of countries"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/games/map-turtles.md",
+      "summary": "A map jigsaw: drag each district, continent or country into its place, and a card shows its capital and a fun fact. Four flat maps (Israel's districts, the continents, South America, Europe) and two levels on a spinning 3D globe (the continents, and the world's largest countries plus Greenland and Israel). Easy mode shows the borders; challenge mode shows only the coastline."
+    },
+    {
       "id": "flying-paper-lab",
       "kind": "lesson",
       "title": "מעבדת הנייר המעופף",
