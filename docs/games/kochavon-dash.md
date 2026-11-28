@@ -33,10 +33,11 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 | Speed | רגוע, רגיל, מהיר |
 
 Wrong answers are near misses (±1, ±2, ±10, or the next multiple), so the child has to really
-calculate. No operand is ever 0. Parts-of-speech and English words were chosen to be unambiguous
-without nikud (no שקט, שם, אל, אולם, קרה, פרח, חכמים, בשקט, טעימה, ענקית, מקרר, שוב, עבור: each can also
-be another part of speech; גם is left out because textbooks classify it differently). The parts-of-speech bank
-has 116 words: 20 each of nouns, adjectives, verbs, adverbs and prepositions, and 16 conjunctions.
+calculate. No operand is ever 0. Parts-of-speech words carry nikud wherever a reader could hesitate (מַהֵר, עַל, אֶל, שָׁם, מִיָּד…),
+and pairs that differ only in nikud are in the bank on purpose: פֶּרַח (noun) and פָּרַח (verb), שֶׁקֶט
+(noun) and שָׁקֵט (adjective). Words that stay ambiguous even with nikud (מורה, חכמים, קרה, טעימה,
+ענקית, מקרר, שוב, אולם) are left out, and so is גם, which textbooks classify differently. The bank has
+123 words: 20–22 per category and 16 conjunctions.
 
 ## Design
 
