@@ -97,6 +97,29 @@
       "summary": "An analog clock in an owl's clock tower: read the time or drag the hands to set it. Nine levels from o'clock to five-minute steps, each opened by a short animated explanation; on the hour the owl hoots once per hour. A free-play clock shows any time in words."
     },
     {
+      "id": "kochavon-dash",
+      "kind": "game",
+      "title": "מרוץ כוכבון",
+      "title_en": "Kochavon Dash",
+      "path": "games/kochavon-dash/",
+      "ages": [
+        6,
+        12
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "mental arithmetic: adding, subtracting, multiplying and dividing to 10, 20 or 100",
+        "the times table to 10 × 10",
+        "Hebrew parts of speech",
+        "English–Hebrew vocabulary"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/games/kochavon-dash.md",
+      "summary": "A three-lane runner: Kochavon the little star runs toward gates with three answers, and the child steers into the lane with the right one. Jump over obstacles, collect stars, and travel through five worlds (candy land, a glowing mushroom forest, under the sea, an ice kingdom, outer space). Settings choose the questions: arithmetic, times table, parts of speech or English."
+    },
+    {
       "id": "flying-paper-lab",
       "kind": "lesson",
       "title": "מעבדת הנייר המעופף",

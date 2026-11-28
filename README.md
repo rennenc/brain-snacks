@@ -17,6 +17,7 @@ tracking.
 | 🎮 Game | [דגי המספרים · Number Fish](https://brainsnacks.pages.dev/games/number-fish/) | 4–7 | עברית | Numbers to 20, counting, adding and subtracting within 10 | [docs](docs/games/number-fish.md) |
 | 🎮 Game | [ארנבי הכפל · Times Bunnies](https://brainsnacks.pages.dev/games/times-bunnies/) | 7–10 | עברית | The times table to 10 × 10, and that multiplication is area | [docs](docs/games/times-bunnies.md) |
 | 🎮 Game | [ינשופי השעון · Clock Owls](https://brainsnacks.pages.dev/games/clock-owls/) | 6–7 | עברית | Reading an analog clock: o'clock, half past, quarter past and to, five-minute steps | [docs](docs/games/clock-owls.md) |
+| 🎮 Game | [מרוץ כוכבון · Kochavon Dash](https://brainsnacks.pages.dev/games/kochavon-dash/) | 6–12 | עברית | Pick the lane with the right answer: arithmetic, the times table, parts of speech or English words, across five worlds | [docs](docs/games/kochavon-dash.md) |
 | 🧪 Lesson | [מעבדת הנייר המעופף · The Flying Paper Lab](https://brainsnacks.pages.dev/lessons/flying-paper-lab/) | 8–12 | עברית | Air pressure, Bernoulli, lift and drag, fair experiments | [docs](docs/lessons/flying-paper-lab.md) |
 | 🧪 Lesson | [מעבדת האוויר הדק · The Thin Air Lab](https://brainsnacks.pages.dev/lessons/thin-air-lab/) | 12–15 | עברית | Bernoulli with numbers, the lift equation, drag and vortices | [docs](docs/lessons/thin-air-lab.md) |
 | 🧪 Lesson | [טיסה במאדים · Flying on Mars](https://brainsnacks.pages.dev/lessons/mars-flight/) | 12–15 | עברית | Testing the lift equation, how air density changes flight | [docs](docs/lessons/thin-air-lab.md) |
@@ -58,6 +59,7 @@ site/                                   published as-is to Cloudflare Pages (no 
   games/number-fish/index.html          Number Fish
   games/times-bunnies/index.html        Times Bunnies
   games/clock-owls/index.html           Clock Owls
+  games/kochavon-dash/index.html        Kochavon Dash
   lessons/flying-paper-lab/index.html   The Flying Paper Lab
   lessons/thin-air-lab/index.html       The Thin Air Lab
   lessons/mars-flight/index.html        Flying on Mars
