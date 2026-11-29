@@ -302,7 +302,7 @@ addEventListener('keydown', e => { if (game.state === 'q' && (e.key === 'Enter' 
 
 /* ---------------- the game ---------------- */
 const game = {state:'menu', stage:0, i:0, score:0, qs:[], timeLeft:QTIME, results:[]};
-function show(id, on){ $(id).hidden = !on; }
+function show(id, on){ $(id).toggleAttribute('hidden', !on); }  /* works for the SVG crosshair too */
 function applyLang(){ document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; $('homeLink').textContent = L().home; $('dropTxt').textContent = L().drop; }
 function stageMax(s){ return STAGES[s].places.length * 1300; }
 function renderMenu(){
