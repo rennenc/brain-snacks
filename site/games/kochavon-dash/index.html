@@ -55,19 +55,19 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 @keyframes bump{40%{transform:translateX(-50%) scale(1.25)}}
 
 /* toast */
-.toast{position:fixed; z-index:10; left:50%; top:42%; transform:translate(-50%,-50%); pointer-events:none; text-align:center; white-space:nowrap}
-.toast b{display:inline-block; font:800 clamp(30px,7vw,54px)/1.1 var(--text); color:#fff; padding:10px 26px; border-radius:26px; background:var(--tc,#2BB673); box-shadow:0 7px 0 rgba(46,58,85,.2)}
-.toast small{display:block; margin-top:10px; font:700 18px var(--text); color:var(--ink); background:#fff; border-radius:999px; padding:6px 16px; box-shadow:0 4px 0 rgba(46,58,85,.16)}
-.toast.show{animation:toast 1.5s ease-out forwards}
-@keyframes toast{0%{opacity:0; transform:translate(-50%,-30%) scale(.7)}12%{opacity:1; transform:translate(-50%,-50%) scale(1.08)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0; transform:translate(-50%,-60%)}}
-.worldname{position:fixed; z-index:10; left:50%; top:30%; transform:translateX(-50%); pointer-events:none; text-align:center}
+.toast{position:fixed; z-index:10; left:50%; bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px); transform:translateX(-50%); pointer-events:none; text-align:center; white-space:nowrap; display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; max-width:calc(100vw - 24px)}
+.toast b{display:inline-block; font:800 clamp(20px,4.6vw,28px)/1.1 var(--text); color:#fff; padding:6px 18px; border-radius:999px; background:var(--tc,#2BB673); box-shadow:0 5px 0 rgba(46,58,85,.2)}
+.toast small{display:inline-block; font:700 15px var(--text); color:var(--ink); background:#fff; border-radius:999px; padding:6px 14px; box-shadow:0 4px 0 rgba(46,58,85,.16); white-space:normal}
+.toast.show{animation:toast 1.6s ease-out forwards}
+@keyframes toast{0%{opacity:0; transform:translateX(-50%) translateY(20px) scale(.8)}12%{opacity:1; transform:translateX(-50%) translateY(-4px) scale(1.04)}20%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0; transform:translateX(-50%) translateY(10px)}}
+.worldname{position:fixed; z-index:10; left:50%; top:calc(max(10px,env(safe-area-inset-top)) + 150px); transform:translateX(-50%); pointer-events:none; text-align:center}
 .worldname span{display:block; font:700 15px var(--text); color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.25); letter-spacing:.06em}
-.worldname b{display:block; font:800 clamp(34px,8vw,62px)/1.05 var(--text); color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.22), 0 0 30px rgba(255,255,255,.5); white-space:nowrap}
-.worldname em{display:inline-block; margin-top:10px; font:700 17px var(--text); font-style:normal; color:var(--ink); background:#fff; border-radius:999px; padding:6px 16px; box-shadow:0 4px 0 rgba(46,58,85,.16); white-space:nowrap}
+.worldname b{display:block; font:800 clamp(24px,5.5vw,40px)/1.05 var(--text); color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.22), 0 0 30px rgba(255,255,255,.5); white-space:nowrap}
+.worldname em{display:inline-block; margin-top:6px; font:700 14px var(--text); font-style:normal; color:var(--ink); background:#fff; border-radius:999px; padding:6px 16px; box-shadow:0 4px 0 rgba(46,58,85,.16); white-space:nowrap}
 #lvlPill{font-family:var(--text); font-size:16px; color:#fff; background:linear-gradient(90deg,#7A5CFF,#FF5FA2)}
 #lvlPill.bump{animation:bump3 .6s}
 @keyframes bump3{40%{transform:scale(1.25)}}
-.worldname.show{animation:wname 3.2s ease-out forwards}
+.worldname.show{animation:wname 2.6s ease-out forwards}
 @keyframes wname{0%{opacity:0; transform:translateX(-50%) scale(.6)}10%{opacity:1; transform:translateX(-50%) scale(1.06)}16%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0; transform:translateX(-50%) translateY(-20px)}}
 
 /* screens */
@@ -142,6 +142,7 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 @media (max-width:560px){
   .corner{top:calc(max(10px,env(safe-area-inset-top)) + 46px); right:max(12px,env(safe-area-inset-right)); justify-content:flex-start; flex-wrap:wrap}
   .qwrap{top:calc(max(10px,env(safe-area-inset-top)) + 98px)}
+  .worldname{top:calc(max(10px,env(safe-area-inset-top)) + 228px)}
   .combo{top:calc(max(10px,env(safe-area-inset-top)) + 186px)}
 }
 @media (max-width:420px){ .pill{font-size:16px; padding:5px 10px; min-height:36px} .iconb{width:36px; height:36px} .home{font-size:13px; padding:7px 10px} .how div{font-size:12px} }
@@ -959,6 +960,7 @@ function hud(){
   else if (combo >= 2) { cb.hidden = false; cb.textContent = 'רצף ' + combo + ' · כפול ' + Math.min(combo, 5) + (combo >= 6 ? ' · עוד ' + (10 - combo % 10) + ' לקשת' : ''); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); } else cb.hidden = true;
 }
 function toast(big, small, color){
+  $('hint').hidden = true;
   const t = $('toast'); t.hidden = false; t.style.setProperty('--tc', color);
   t.innerHTML = '<b>' + big + '</b>' + (small ? '<small>' + small + '</small>' : '');
   t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
