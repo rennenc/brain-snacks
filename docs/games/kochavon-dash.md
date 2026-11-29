@@ -10,14 +10,16 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 
 - **Steer:** tap a lane, or swipe left and right (arrow keys on a computer).
 - **Jump:** swipe up, tap the yellow "קפיצה" button, or press Space / ↑.
-- **Duck:** swipe down, tap the blue "התכופפות" button, or press ↓ / S. Kochavon flattens for
-  0.7 s. Ducking also cancels a jump.
+- **Duck:** swipe down, tap the blue "התכופפות" button, or press ↓ / S. A tap ducks for 0.9 s;
+  holding the button (or ↓) stays down for as long as it is held. Ducking also cancels a jump.
+  Until the child has ducked under a high obstacle once, the first three high obstacles in a run
+  in Kochavon's lane bring a "⤵ התכופפו!" hint and the duck button bounces.
 - **Gates:** each one asks the question shown at the top. The right lane scores 10 points ×
   the streak (up to ×5) and speeds the run up a little; a wrong lane costs one of three hearts and
   shows the right answer.
 - **Stars:** a row of stars follows each gate (+1 each).
 - **Obstacles:** low ones to jump over (a candy block, a log, a rock, an ice block, a meteor) and,
-  from level 2, high ones at head height to duck under (a candy-cane bar, a mossy beam, a coral
+  from level 1, high ones at head height to duck under (a candy-cane bar, a mossy beam, a coral
   pipe, an icicle beam, a red laser), each marked with a ⬇ sign. Jumping into a high one or ducking
   into a low one is a bump. Clearing one gives +2; a bump costs 5 points but never a heart.
 - **Levels:** every 6 right answers is a new level, with a banner that says what is new. Ten levels,
@@ -38,6 +40,11 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
   Every row leaves at least one lane free. Within a level the speed also creeps up 1.5% per right
   answer. Spelling words come 70% from the level's tier (levels 1–3 easy, 4–6 medium, 7+ hard) and
   30% from easier tiers.
+- **Extra hearts:** every 1,000 points is an extra heart, up to 5.
+- **Rainbow mode (🌈 מצב קשת):** 10 right answers in a row (and every 10 after) turn Kochavon into
+  a colour-changing rainbow star for 15 seconds: it smashes through every obstacle (+4), and
+  answers and stars count double. A wrong answer ends it. The streak pill counts down to it
+  ("עוד 3 לקשת") and then shows the seconds left.
 - **End of run:** score, right answers, longest streak, stars, and up to five questions to
   review.
 

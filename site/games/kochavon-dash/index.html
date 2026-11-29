@@ -50,6 +50,8 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 @keyframes qpop{0%{transform:scale(.6) translateY(-10px); opacity:0}100%{transform:none; opacity:1}}
 .combo{position:fixed; z-index:8; top:calc(max(10px,env(safe-area-inset-top)) + 8px); left:50%; transform:translateX(-50%); font:700 18px var(--display); color:#fff; background:linear-gradient(90deg,#FF7BA0,#FFB23C); border-radius:999px; padding:5px 14px; box-shadow:0 4px 0 rgba(46,58,85,.16); white-space:nowrap}
 .combo.bump{animation:bump .35s}
+.combo.rb{background:linear-gradient(90deg,#FF5A5F,#FFB23C,#FFE45C,#7AE07A,#52B8FF,#B47BFF); background-size:300% 100%; animation:rbflow 1.2s linear infinite; text-shadow:0 1px 2px rgba(0,0,0,.35)}
+@keyframes rbflow{to{background-position:300% 0}}
 @keyframes bump{40%{transform:translateX(-50%) scale(1.25)}}
 
 /* toast */
@@ -121,6 +123,8 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 .jumpb:active{transform:translateY(3px); box-shadow:0 3px 0 var(--sun-2)}
 .jumpb.duckb{background:#8FE0FF; box-shadow:0 6px 0 #3FA9D6}
 .jumpb.duckb:active{box-shadow:0 3px 0 #3FA9D6}
+.jumpb.nudge{animation:nudge .5s ease-in-out 3}
+@keyframes nudge{50%{transform:translateY(-8px) scale(1.12)}}
 @media (max-width:420px){ .jumpb{font-size:17px; padding:11px 18px} }
 .practice{width:100%; display:flex; flex-direction:column; gap:8px; align-items:center; border-top:2px dashed var(--line); padding-top:12px}
 .practice h3{margin:0; font:800 18px var(--text)}
@@ -168,11 +172,11 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 <div class="screen" id="menu">
   <div class="card enter">
     <h1 class="title">מרוץ <span>כוכבון</span></h1>
-    <p class="sub">כוכבון רץ מהר! בכל שער יש שלוש תשובות. עברו במסלול של התשובה הנכונה, אספו כוכבים וקפצו מעל מכשולים. כל 6 תשובות נכונות: שלב חדש, עולם חדש, מהר יותר. יש 10 שלבים!</p>
+    <p class="sub">כוכבון רץ מהר! בכל שער יש שלוש תשובות. עברו במסלול של התשובה הנכונה, אספו כוכבים וקפצו מעל מכשולים. כל 6 תשובות נכונות: שלב חדש, עולם חדש, מהר יותר. כל 1000 נקודות: לב נוסף. 10 תשובות ברצף: 🌈 מצב קשת!</p>
     <div class="how" style="grid-template-columns:repeat(3,1fr)">
       <div><b>❓</b>קוראים את השאלה</div>
       <div><b>👆</b>לוחצים על המסלול או מחליקים</div>
-      <div><b>⤴⤵</b>קופצים מעל מכשולים ומתכופפים מתחת</div>
+      <div><b>⤴⤵</b>קופצים מעל מכשול נמוך, מתכופפים מתחת לגבוה</div>
     </div>
     <div class="worlds" id="worldDots"></div>
     <p class="best" id="bestLine"></p>
@@ -276,6 +280,9 @@ const sfx = {
   hop(){ tone(988, .08, {vol:.06}); tone(1318, .1, {at:.06, vol:.06}); },
   bump(){ tone(160, .18, {type:'square', to:90, vol:.06}); },
   duck(){ tone(520, .16, {to:240, vol:.06}); },
+  heart(){ [784, 988, 1175, 1568].forEach((f, i) => tone(f, .18, {at:i * .07, vol:.08})); },
+  rainbow(){ [523, 659, 784, 988, 1175, 1319, 1568, 2093].forEach((f, i) => tone(f, .22, {at:i * .06, vol:.08})); tone(196, 1.2, {type:'sine', vol:.07}); },
+  smash(){ tone(880, .1, {type:'square', to:1760, vol:.05}); },
   click(){ tone(900, .05, {vol:.05}); },
   start(){ [392, 523, 659, 784].forEach((f, i) => tone(f, .14, {at:i * .07, vol:.08})); }
 };
@@ -320,8 +327,8 @@ const THEMES = [
 const WORLD_EVERY = 6;
 /* every 6 right answers: a new level, a new world, faster, with more obstacles and new challenges */
 const LEVEL_CFG = [null,
-  {sp:1.00, rows:1, per:[1,1], slide:0,  high:0,  duck:0,   intro:'בהצלחה!'},
-  {sp:1.10, rows:1, per:[1,2], slide:0,  high:0,  duck:.45, intro:'חדש: מכשולים גבוהים! החליקו למטה כדי להתכופף'},
+  {sp:1.00, rows:1, per:[1,1], slide:0,  high:0,  duck:.4,  intro:'מכשול נמוך: קופצים ⤴ · מכשול גבוה: מתכופפים ⤵'},
+  {sp:1.10, rows:1, per:[1,2], slide:0,  high:0,  duck:.45, intro:'קצת יותר מהר'},
   {sp:1.20, rows:1, per:[2,2], slide:0,  high:.6, duck:.35, intro:'כוכבים באוויר: קפצו כדי לאסוף אותם'},
   {sp:1.30, rows:2, per:[1,2], slide:0,  high:.6, duck:.4,  intro:'שתי שורות של מכשולים'},
   {sp:1.40, rows:2, per:[1,2], slide:.5, high:.6, duck:.4,  intro:'זהירות! מכשולים שזזים בין המסלולים'},
@@ -491,13 +498,15 @@ const fade = z => Math.max(0, Math.min(1, (ZMAX - z) / 3));
 /* ================= state ================= */
 let state = 'menu', T = 0, dist = 0, speed = 1.6, baseSpeed = 2.3;
 let lane = 0, heroX = 0, tilt = 0, hurt = 0, cheer = 0, jumpT = -1;
-const JUMP_DUR = .62, DUCK_DUR = .72;
+const JUMP_DUR = .62, DUCK_DUR = .9;
 let duckT = -1;
 /* 0 = standing, 1 = fully ducked; quick to go down and to come back up */
 const duckH = () => duckT < 0 ? 0 : Math.max(0, Math.min(1, duckT / .07, (DUCK_DUR - duckT) / .1));
 const jumpH = () => jumpT < 0 ? 0 : Math.sin(Math.PI * Math.min(1, jumpT / JUMP_DUR));
 let blocks = [];
 let gates = [], coins = [], decor = [], parts = [], bursts = [], floats = [];
+const MAX_HEARTS = 5;
+let nextHeartAt = 1000, rainbow = 0, duckHold = false, duckCoach = 0;
 let score = 0, hearts = 3, combo = 0, bestCombo = 0, correct = 0, total = 0, starsGot = 0, mistakes = [];
 let decorNext = 0, menuWorldTimer = 0, slow = 0, shake = 0;
 let seen = new Set(store.get('seen', [0])), best = store.get('best', 0);
@@ -739,8 +748,12 @@ function drawHero(x, y, s){
   /* glow when cheering */
   if (cheer > 0) { const g = ctx.createRadialGradient(0, 0, r * .4, 0, 0, r * 2.2); g.addColorStop(0, 'rgba(255,240,150,' + (.6 * cheer) + ')'); g.addColorStop(1, 'rgba(255,240,150,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.2, 0, 7); ctx.fill(); }
   ctx.lineJoin = 'round';
-  starPath(0, 0, r, r * .6); ctx.lineWidth = r * .34; ctx.strokeStyle = hurt > 0 ? '#E04848' : '#E8900A'; ctx.stroke();
-  const g = ctx.createLinearGradient(0, -r, 0, r); g.addColorStop(0, '#FFE98A'); g.addColorStop(1, hurt > 0 ? '#FF9A8A' : '#FFC21A');
+  const hue = (T * 220) % 360, rb = rainbow > 0;
+  if (rb) { const gl = ctx.createRadialGradient(0, 0, r * .5, 0, 0, r * 2.4); gl.addColorStop(0, 'hsla(' + hue + ',100%,70%,.55)'); gl.addColorStop(1, 'hsla(' + hue + ',100%,70%,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, r * 2.4, 0, 7); ctx.fill(); }
+  starPath(0, 0, r, r * .6); ctx.lineWidth = r * .34; ctx.strokeStyle = rb ? 'hsl(' + ((hue + 180) % 360) + ',90%,45%)' : hurt > 0 ? '#E04848' : '#E8900A'; ctx.stroke();
+  const g = ctx.createLinearGradient(0, -r, 0, r);
+  if (rb) { g.addColorStop(0, 'hsl(' + hue + ',100%,75%)'); g.addColorStop(.5, 'hsl(' + ((hue + 60) % 360) + ',100%,62%)'); g.addColorStop(1, 'hsl(' + ((hue + 120) % 360) + ',100%,55%)'); }
+  else { g.addColorStop(0, '#FFE98A'); g.addColorStop(1, hurt > 0 ? '#FF9A8A' : '#FFC21A'); }
   ctx.lineWidth = r * .2; ctx.strokeStyle = g; ctx.fillStyle = g; ctx.stroke(); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(-r * .28, -r * .42, r * .14, r * .07, -.6, 0, 7); ctx.fill();
   /* face */
@@ -918,11 +931,32 @@ function newGate(){
   $('qLabel').textContent = q.label; $('qText').innerHTML = q.html;
   const qe = $('q'); qe.classList.remove('pop'); void qe.offsetWidth; qe.classList.add('pop');
 }
+/* all points go through here: every 1000 points is an extra heart (up to 5) */
+function addScore(n){
+  score += n;
+  while (score >= nextHeartAt) {
+    nextHeartAt += 1000;
+    if (hearts < MAX_HEARTS) {
+      hearts++; sfx.heart(); toast('❤️ לב נוסף!', 'עברתם ' + (nextHeartAt - 1000) + ' נקודות', '#FF5A8A');
+      const hp = $('hearts').getBoundingClientRect(); burst(hp.left + hp.width / 2, hp.top + hp.height / 2, 24, ['#FF5A5F', '#FF9AB8', '#FFFFFF'], .8);
+    }
+  }
+}
+/* 10 right answers in a row: rainbow mode. Kochavon changes colours, smashes through obstacles, points count double */
+function startRainbow(){
+  rainbow = 15; sfx.rainbow();
+  const w = $('wname'); w.hidden = false; w.innerHTML = '<span>' + combo + ' תשובות נכונות ברצף!</span><b>🌈 מצב קשת</b><em>כוכבון בלתי מנוצח · נקודות כפולות</em>';
+  w.classList.remove('show'); void w.offsetWidth; w.classList.add('show');
+  burst(W / 2, H * .45, 90, ['#FF5A5F', '#FFB23C', '#FFE45C', '#7AE07A', '#52B8FF', '#B47BFF', '#FFFFFF'], 1.4);
+  hud();
+}
 function hud(){
   $('scoreN').textContent = score;
-  $('hearts').innerHTML = [0, 1, 2].map(i => '<span class="' + (i < hearts ? '' : 'lost') + '">♥</span>').join('');
+  $('hearts').innerHTML = Array.from({length:Math.max(3, hearts)}, (_, i) => '<span class="' + (i < hearts ? '' : 'lost') + '">♥</span>').join('');
   const cb = $('combo');
-  if (combo >= 2) { cb.hidden = false; cb.textContent = 'רצף ' + combo + ' · כפול ' + Math.min(combo, 5); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); } else cb.hidden = true;
+  cb.classList.toggle('rb', rainbow > 0);
+  if (rainbow > 0) { cb.hidden = false; cb.textContent = '🌈 מצב קשת · ' + Math.ceil(rainbow); }
+  else if (combo >= 2) { cb.hidden = false; cb.textContent = 'רצף ' + combo + ' · כפול ' + Math.min(combo, 5) + (combo >= 6 ? ' · עוד ' + (10 - combo % 10) + ' לקשת' : ''); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); } else cb.hidden = true;
 }
 function toast(big, small, color){
   const t = $('toast'); t.hidden = false; t.style.setProperty('--tc', color);
@@ -936,14 +970,15 @@ function resolve(gt){
   const learned = record(gt.q, gt.picked === gt.right);
   if (gt.picked === gt.right) {
     correct++; combo++; bestCombo = Math.max(bestCombo, combo);
-    const pts = 10 * Math.min(combo, 5); score += pts; cheer = 1;
+    const pts = 10 * Math.min(combo, 5) * (rainbow > 0 ? 2 : 1); addScore(pts); cheer = 1;
     setSpeed();
     floats.push({t:'+' + pts, x:h.x, y:h.y - h.s * 3, size:LANE * sc(PZ) * .22, c:'#2BB673', life:0});
     burst(h.x, h.y - h.s * 2, 36, [...PCOLORS, '#FFFFFF'], 1);
     sfx.good(combo); toast(pickOne(PRAISE), learned ? 'למדתם: ' + gt.q.show + ' ✅' : null, '#2BB673');
     if (correct % WORLD_EVERY === 0) setTimeout(() => levelUp(), 500);
+    if (combo % 10 === 0) { if (correct % WORLD_EVERY === 0) setTimeout(() => { if (state === 'play' && combo >= 10) startRainbow(); }, 3400); else startRainbow(); }
   } else {
-    combo = 0; hearts--; hurt = .8; shake = .4;
+    combo = 0; hearts--; hurt = .8; shake = .4; if (rainbow > 0) { rainbow = 0; hud(); }
     mistakes.push(gt.q);
     burst(h.x, h.y - h.s * 2, 18, ['#FF5A5F', '#FFB0B0'], .7);
     sfx.bad(); toast('אופס!', 'התשובה הנכונה: ' + (gt.q.num ? '<span dir="ltr">' + gt.q.ans + '</span>' : gt.q.ans), '#FF5A5F');
@@ -979,7 +1014,7 @@ function startGame(opts = {}){
   practice = !!opts.practice; practiceList = practice ? shuffle(weakKeys()) : []; reviewQ = []; learnedNow = [];
   const sp = SPEEDS.find(s => s.id === cfg.speed) || SPEEDS[1];
   baseSpeed = sp.v; level = 1; bestLevel = Math.max(1, store.get('bestLevel', 1));
-  score = 0; hearts = 3; combo = 0; bestCombo = 0; correct = 0; total = 0; starsGot = 0; mistakes = [];
+  score = 0; hearts = 3; nextHeartAt = 1000; rainbow = 0; duckHold = false; duckCoach = 0; combo = 0; bestCombo = 0; correct = 0; total = 0; starsGot = 0; mistakes = [];
   gates = []; coins = []; blocks = []; lane = 0; heroX = 0; slow = 0; hurt = 0; jumpT = -1; duckT = -1;
   worldFrom = worldTo = 0; blend = 1; lastPlain = ''; setSpeed();
   state = 'play';
@@ -1035,7 +1070,13 @@ function frame(now){
   if (running) dist += v * dt;
   heroX += (lane * LANE - heroX) * Math.min(1, dt * 14);
   if (jumpT >= 0) { jumpT += dt; if (jumpT >= JUMP_DUR) jumpT = -1; }
-  if (duckT >= 0) { duckT += dt; if (duckT >= DUCK_DUR) duckT = -1; }
+  if (rainbow > 0 && state === 'play') {
+    const before = Math.ceil(rainbow); rainbow = Math.max(0, rainbow - dt);
+    if (Math.ceil(rainbow) !== before) hud();
+    if (rainbow === 0) toast('🌈 מצב הקשת נגמר', 'עוד 10 ברצף כדי לחזור', '#7A5CFF');
+    const h = heroPos(); if (Math.random() < .7) bursts.push({x:h.x + (Math.random() - .5) * h.s * 1.6, y:h.y - h.s * (1 + Math.random()), vx:(Math.random() - .5) * 60, vy:30 + Math.random() * 60, life:0, max:.6, c:'hsl(' + ((T * 300 + Math.random() * 60) % 360) + ',100%,65%)', r:2.5 + Math.random() * 2.5, star:true});
+  }
+  if (duckT >= 0) { duckT += dt; if (duckHold && duckT > .4) duckT = .4; if (duckT >= DUCK_DUR) duckT = -1; }  /* holding the button (or ↓) keeps Kochavon down */
   tilt *= Math.pow(.02, dt); hurt = Math.max(0, hurt - dt); cheer = Math.max(0, cheer - dt * 1.3); shake = Math.max(0, shake - dt);
   if (blend < 1) blend = Math.min(1, blend + dt / 2.2);
   /* menu shows off the worlds */
@@ -1048,15 +1089,17 @@ function frame(now){
     gates.forEach(g => { g.z -= v * dt; if (g.done) g.age += dt; if (!g.done && g.z <= PZ) resolve(g); });
     if (gates.length && gates[gates.length - 1].done && hearts > 0 && !gates.some(g => !g.done)) newGate();
     gates = gates.filter(g => g.z > -.6);
-    coins.forEach(c => { c.z -= v * dt; if (!c.got && c.z <= PZ && c.z > PZ - .5 && Math.round(heroX / LANE) === c.L && (!c.high || jumpH() > .45)) { c.got = true; starsGot++; score += 1; sfx.coin(); const h = heroPos(); burst(h.x, h.y - h.s * 2.2, 6, ['#FFD23F', '#FFFFFF'], .5); hud(); } });
+    coins.forEach(c => { c.z -= v * dt; if (!c.got && c.z <= PZ && c.z > PZ - .5 && Math.round(heroX / LANE) === c.L && (!c.high || jumpH() > .45)) { c.got = true; starsGot++; addScore(rainbow > 0 ? 2 : 1); sfx.coin(); const h = heroPos(); burst(h.x, h.y - h.s * 2.2, 6, ['#FFD23F', '#FFFFFF'], .5); hud(); } });
     coins = coins.filter(c => c.z > -.6);
     blocks.forEach(b => {
       b.z -= v * dt;
       if (b.slide) b.L = Math.sin(T * 1.7 + b.ph);
+      if (b.bar && !b.coached && b.z < PZ + 2.4 && Math.round(heroX / LANE) === Math.round(b.L) && duckCoach < 3 && !store.get('duckOk', 0)) { b.coached = true; duckCoach++; toast('⤵ התכופפו!', 'מכשול גבוה מתקרב: לחצו על "התכופפות" או החליקו למטה', '#3FA9D6'); const db = $('duckBtn'); db.classList.remove('nudge'); void db.offsetWidth; db.classList.add('nudge'); }
       if (!b.done && b.z <= PZ + .15 && Math.round(heroX / LANE) === Math.round(b.L)) {
+        if (rainbow > 0) { b.done = b.hit = true; addScore(4); sfx.smash(); const h = heroPos(); burst(h.x, h.y - h.s * 1.5, 18, ['#FF5A5F', '#FFB23C', '#FFE45C', '#7AE07A', '#52B8FF', '#B47BFF'], .8); floats.push({t:'💥 +4', x:h.x, y:h.y - h.s * 4, size:LANE * sc(PZ) * .16, c:'#B47BFF', life:0}); hud(); return; }
         const safe = b.bar ? duckH() > .5 : jumpH() > .35;
-        if (safe) { if (b.z <= PZ - .1) { b.done = true; score += 2; sfx.hop(); const h = heroPos(); floats.push({t:'+2', x:h.x, y:h.y - h.s * 4, size:LANE * sc(PZ) * .16, c:'#FFB800', life:0}); hud(); } }
-        else if (b.z > PZ - .2) { b.done = b.hit = true; score = Math.max(0, score - 5); hurt = .5; shake = .25; sfx.bump(); toast('אאוץ׳!', b.bar ? 'התכופפו מתחת למכשול הגבוה' : 'קפצו מעל המכשול', '#FF9A3C'); const h = heroPos(); burst(h.x, h.y - h.s, 10, ['#FFFFFF', '#FFB0B0'], .5); hud(); }
+        if (safe) { if (b.z <= PZ - .1) { b.done = true; addScore(2); sfx.hop(); if (b.bar) store.set('duckOk', 1); const h = heroPos(); floats.push({t:b.bar ? '⤵ +2' : '⤴ +2', x:h.x, y:h.y - h.s * 4, size:LANE * sc(PZ) * .16, c:'#FFB800', life:0}); hud(); } }
+        else if (b.z > PZ - .2) { b.done = b.hit = true; score = Math.max(0, score - 5); hurt = .5; shake = .25; sfx.bump(); toast('אאוץ׳!', b.bar ? (jumpH() > .2 ? 'מכשול גבוה: לא קופצים, מתכופפים ⤵' : 'מכשול גבוה: מתכופפים ⤵') : (duckH() > .2 ? 'מכשול נמוך: לא מתכופפים, קופצים ⤴' : 'מכשול נמוך: קופצים ⤴'), '#FF9A3C'); const h = heroPos(); burst(h.x, h.y - h.s, 10, ['#FFFFFF', '#FFB0B0'], .5); hud(); }
       }
       if (!b.done && b.z < PZ - .3) b.done = true;
     });
@@ -1098,15 +1141,17 @@ addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'a') { setLane(lane - 1); e.preventDefault(); }
     else if (e.key === 'ArrowRight' || e.key === 'd') { setLane(lane + 1); e.preventDefault(); }
     else if (e.key === 'ArrowUp' || e.key === ' ' || e.key === 'w') { jump(); e.preventDefault(); }
-    else if (e.key === 'ArrowDown' || e.key === 's') { duck(); e.preventDefault(); }
+    else if (e.key === 'ArrowDown' || e.key === 's') { if (!e.repeat) duck(); duckHold = true; e.preventDefault(); }
     else if (e.key === 'Escape' || e.key === 'p') pauseGame();
   } else if (state === 'paused' && (e.key === 'Escape' || e.key === 'p' || e.key === ' ')) resumeGame();
   else if ((state === 'menu' || state === 'over') && e.key === 'Enter' && $('settings').hidden) startGame();
 });
+addEventListener('keyup', e => { if (e.key === 'ArrowDown' || e.key === 's') duckHold = false; });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 $('pauseBtn').onclick = () => { sfx.click(); pauseGame(); };
 $('jumpBtn').addEventListener('pointerdown', e => { e.preventDefault(); ac(); jump(); });
-$('duckBtn').addEventListener('pointerdown', e => { e.preventDefault(); ac(); duck(); });
+$('duckBtn').addEventListener('pointerdown', e => { e.preventDefault(); ac(); duckHold = true; duck(); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('duckBtn').addEventListener(ev, () => { duckHold = false; }));
 $('resumeBtn').onclick = () => { sfx.click(); resumeGame(); };
 $('quitBtn').onclick = () => { sfx.click(); toMenu(); };
 $('playBtn').onclick = () => { ac(); startGame(); };
