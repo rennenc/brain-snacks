@@ -118,7 +118,7 @@
       ],
       "uses_microphone": false,
       "docs": "docs/games/kochavon-dash.md",
-      "summary": "A three-lane runner: Kochavon the little star runs toward gates with three answers, and the child steers into the lane with the right one. Ten levels across five worlds; each level is faster, with more rows of obstacles, sliding obstacles and stars in the air to jump for. Settings choose the questions: arithmetic, times table, parts of speech, English, or Hebrew spelling (words get harder with the level)."
+      "summary": "A three-lane runner: Kochavon the little star runs toward gates with three answers, and the child steers into the lane with the right one. Ten levels across five worlds; each is faster, with more rows of obstacles to jump over or duck under, sliding obstacles and stars in the air. Questions: arithmetic, times table, parts of speech, English or Hebrew spelling. The game remembers which words the child misses, brings them back, and offers a focused practice run."
     },
     {
       "id": "map-turtles",

@@ -115,10 +115,26 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 .review ul{margin:4px 0 0; padding:0 18px 0 0}
 .review .num{font-family:var(--display); direction:ltr; unicode-bidi:isolate}
 .review .en{font-family:var(--display); direction:ltr; unicode-bidi:isolate}
-.jumpb{position:fixed; z-index:9; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--sun); color:var(--ink); font:800 20px var(--text); border-radius:999px; padding:12px 30px; box-shadow:0 6px 0 var(--sun-2); display:flex; align-items:center; gap:8px}
+.acts{position:fixed; z-index:9; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:12px; flex-direction:row-reverse}
+.jumpb{background:var(--sun); color:var(--ink); font:800 20px var(--text); border-radius:999px; padding:12px 30px; box-shadow:0 6px 0 var(--sun-2); display:flex; align-items:center; gap:8px}
 .jumpb svg{width:22px; height:22px; fill:none; stroke:var(--ink); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
-.jumpb:active{transform:translateX(-50%) translateY(3px); box-shadow:0 3px 0 var(--sun-2)}
-.hint{position:fixed; z-index:8; left:50%; bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px); transform:translateX(-50%); background:rgba(255,255,255,.92); border-radius:999px; padding:8px 16px; font:700 14px var(--text); box-shadow:0 4px 0 rgba(46,58,85,.16); white-space:nowrap; pointer-events:none}
+.jumpb:active{transform:translateY(3px); box-shadow:0 3px 0 var(--sun-2)}
+.jumpb.duckb{background:#8FE0FF; box-shadow:0 6px 0 #3FA9D6}
+.jumpb.duckb:active{box-shadow:0 3px 0 #3FA9D6}
+@media (max-width:420px){ .jumpb{font-size:17px; padding:11px 18px} }
+.practice{width:100%; display:flex; flex-direction:column; gap:8px; align-items:center; border-top:2px dashed var(--line); padding-top:12px}
+.practice h3{margin:0; font:800 18px var(--text)}
+.practice h3 span{display:inline-block; background:var(--coral); color:#fff; border-radius:999px; padding:0 9px; font:700 15px/1.6 var(--display); margin-right:4px}
+.wchips{display:flex; flex-wrap:wrap; gap:6px; justify-content:center}
+.wchip{background:var(--mist); border-radius:999px; padding:4px 10px; font:700 14px var(--text); display:inline-flex; gap:6px; align-items:center; box-shadow:0 3px 0 #DDE3EE}
+.wchip i{font:700 11px var(--display); font-style:normal; color:var(--bad)}
+.wchip.spell{background:#FFF1D6} .wchip.pos{background:#EAF2FF} .wchip.eng{background:#F1EBFF}
+.wchip .en{font-family:var(--display); direction:ltr; unicode-bidi:isolate}
+.wchip.more{color:var(--ink-soft)}
+.pnote{margin:0; font-size:14px; color:var(--ink-soft); line-height:1.5}
+.reset{background:none; color:var(--ink-soft); font:500 13px var(--text); text-decoration:underline; padding:2px}
+.review.good{background:#EAFBF0}
+.hint{position:fixed; z-index:8; left:50%; bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px); transform:translateX(-50%); background:rgba(255,255,255,.92); border-radius:999px; padding:8px 16px; font:700 14px var(--text); box-shadow:0 4px 0 rgba(46,58,85,.16); white-space:normal; width:max-content; max-width:calc(100vw - 32px); text-align:center; line-height:1.4; pointer-events:none}
 @media (max-width:560px){
   .corner{top:calc(max(10px,env(safe-area-inset-top)) + 46px); right:max(12px,env(safe-area-inset-right)); justify-content:flex-start; flex-wrap:wrap}
   .qwrap{top:calc(max(10px,env(safe-area-inset-top)) + 98px)}
@@ -142,8 +158,11 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 <div class="qwrap" id="qwrap" hidden><div class="q" id="q"><small id="qLabel"></small><b id="qText"></b></div></div>
 <div class="toast" id="toast" hidden></div>
 <div class="worldname" id="wname" hidden></div>
-<div class="hint" id="hint" hidden>לחצו על מסלול או החליקו לצדדים · למעלה = קפיצה</div>
-<button class="jumpb" id="jumpBtn" hidden aria-label="קפיצה"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>קפיצה</button>
+<div class="hint" id="hint" hidden>לחצו על מסלול או החליקו לצדדים · למעלה = קפיצה · למטה = התכופפות</div>
+<div class="acts" id="acts" hidden>
+  <button class="jumpb duckb" id="duckBtn" aria-label="התכופפות"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>התכופפות</button>
+  <button class="jumpb" id="jumpBtn" aria-label="קפיצה"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>קפיצה</button>
+</div>
 
 <!-- menu -->
 <div class="screen" id="menu">
@@ -153,7 +172,7 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
     <div class="how" style="grid-template-columns:repeat(3,1fr)">
       <div><b>❓</b>קוראים את השאלה</div>
       <div><b>👆</b>לוחצים על המסלול או מחליקים</div>
-      <div><b>⤴</b>קופצים מעל מכשולים</div>
+      <div><b>⤴⤵</b>קופצים מעל מכשולים ומתכופפים מתחת</div>
     </div>
     <div class="worlds" id="worldDots"></div>
     <p class="best" id="bestLine"></p>
@@ -162,6 +181,7 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
       <button class="big soft" id="setBtn">הגדרות</button>
     </div>
     <p class="best" id="modeLine"></p>
+    <div class="practice" id="practice"></div>
   </div>
 </div>
 
@@ -255,6 +275,7 @@ const sfx = {
   jump(){ tone(392, .22, {to:880, vol:.07}); },
   hop(){ tone(988, .08, {vol:.06}); tone(1318, .1, {at:.06, vol:.06}); },
   bump(){ tone(160, .18, {type:'square', to:90, vol:.06}); },
+  duck(){ tone(520, .16, {to:240, vol:.06}); },
   click(){ tone(900, .05, {vol:.05}); },
   start(){ [392, 523, 659, 784].forEach((f, i) => tone(f, .14, {at:i * .07, vol:.08})); }
 };
@@ -299,16 +320,16 @@ const THEMES = [
 const WORLD_EVERY = 6;
 /* every 6 right answers: a new level, a new world, faster, with more obstacles and new challenges */
 const LEVEL_CFG = [null,
-  {sp:1.00, rows:1, per:[1,1], slide:0,  high:0,  intro:'בהצלחה!'},
-  {sp:1.10, rows:1, per:[1,2], slide:0,  high:0,  intro:'קצת יותר מהר'},
-  {sp:1.20, rows:1, per:[2,2], slide:0,  high:.6, intro:'כוכבים באוויר: קפצו כדי לאסוף אותם'},
-  {sp:1.30, rows:2, per:[1,2], slide:0,  high:.6, intro:'שתי שורות של מכשולים'},
-  {sp:1.40, rows:2, per:[1,2], slide:.5, high:.6, intro:'זהירות! מכשולים שזזים בין המסלולים'},
-  {sp:1.50, rows:2, per:[2,2], slide:.5, high:.7, intro:'מהר יותר, ושאלות קשות יותר'},
-  {sp:1.60, rows:3, per:[1,2], slide:.6, high:.7, intro:'שלוש שורות של מכשולים'},
-  {sp:1.70, rows:3, per:[2,2], slide:.7, high:.8, intro:'עוד יותר מהר!'},
-  {sp:1.80, rows:3, per:[2,2], slide:.8, high:.8, intro:'כמעט בסוף. לא מוותרים!'},
-  {sp:1.90, rows:3, per:[2,2], slide:1,  high:1,  intro:'השלב האחרון: מהירות שיא!'}];
+  {sp:1.00, rows:1, per:[1,1], slide:0,  high:0,  duck:0,   intro:'בהצלחה!'},
+  {sp:1.10, rows:1, per:[1,2], slide:0,  high:0,  duck:.45, intro:'חדש: מכשולים גבוהים! החליקו למטה כדי להתכופף'},
+  {sp:1.20, rows:1, per:[2,2], slide:0,  high:.6, duck:.35, intro:'כוכבים באוויר: קפצו כדי לאסוף אותם'},
+  {sp:1.30, rows:2, per:[1,2], slide:0,  high:.6, duck:.4,  intro:'שתי שורות של מכשולים'},
+  {sp:1.40, rows:2, per:[1,2], slide:.5, high:.6, duck:.4,  intro:'זהירות! מכשולים שזזים בין המסלולים'},
+  {sp:1.50, rows:2, per:[2,2], slide:.5, high:.7, duck:.45, intro:'מהר יותר, ושאלות קשות יותר'},
+  {sp:1.60, rows:3, per:[1,2], slide:.6, high:.7, duck:.45, intro:'שלוש שורות של מכשולים'},
+  {sp:1.70, rows:3, per:[2,2], slide:.7, high:.8, duck:.5,  intro:'עוד יותר מהר!'},
+  {sp:1.80, rows:3, per:[2,2], slide:.8, high:.8, duck:.5,  intro:'כמעט בסוף. לא מוותרים!'},
+  {sp:1.90, rows:3, per:[2,2], slide:1,  high:1,  duck:.5,  intro:'השלב האחרון: מהירות שיא!'}];
 const LV = () => LEVEL_CFG[Math.min(level, 10)];
 let level = 1, bestLevel = 0;
 
@@ -381,29 +402,71 @@ function mathQ(ops, R){
   const spread = op === 'x' ? Math.max(a, b) : (R >= 20 ? 10 : 3);
   return {label:'כמה זה?', html:'<span class="num">' + a + ' ' + SYM[op] + ' ' + b + ' = ?</span>', plain:a + ' ' + SYM[op] + ' ' + b, ans:String(ans), wrong:numDistractors(ans, spread).map(String), num:true};
 }
+/* ---------- what the child knows: kept between runs ---------- */
+let stats = store.get('stats', {}), reviewQ = [], practice = false, practiceList = [], learnedNow = [];
+const saveStats = () => store.set('stats', stats);
+const isWeak = s => !!s && s.w > 0 && s.st < 2;                       /* missed, and not yet right twice in a row since */
+const isStrong = s => !!s && s.st >= 2 && s.r >= 2 && s.r >= s.w * 2;
+const KEYCAT = {sp:'spell', pos:'pos', eng:'eng'};
+const catOfKey = k => KEYCAT[k.slice(0, k.indexOf(':'))];
+function spellQ(e){ const [w, b1, b2] = e; return {key:'sp:' + w, show:w, label:'כתיב נכון', html:'איזו מילה כתובה נכון?', plain:'sp-' + w, ans:w, wrong:[b1, b2], review:'כותבים <b>' + w + '</b> (ולא ' + b1 + ')'}; }
+function posQ(t, w){
+  /* one wrong answer is always the part of speech it is most often confused with */
+  const TWIN = {conj:'prep', prep:'conj', adv:'adj', adj:'adv', v:'n', n:'adj'};
+  const third = pickOne(Object.keys(POS_TAGS).filter(k => k !== t && k !== TWIN[t]));
+  return {key:'pos:' + w, show:'״' + w + '״ · ' + POS_TAGS[t], label:'איזה חלק דיבור?', html:'״' + w + '״', plain:'״' + w + '״', ans:POS_TAGS[t], wrong:[POS_TAGS[TWIN[t]], POS_TAGS[third]]};
+}
+function engQ(pr){ const [en, he] = pr, others = shuffle(ENG.filter(p => p[1] !== he)).slice(0, 2).map(p => p[1]);
+  return {key:'eng:' + en, show:'<span class="en">' + en + '</span> = ' + he, label:'מה פירוש המילה?', html:'<span class="en">' + en + '</span>', plain:'<span class="en">' + en + '</span>', ans:he, wrong:others}; }
+function qFromKey(k){
+  const c = k.slice(0, k.indexOf(':')), v = k.slice(k.indexOf(':') + 1);
+  if (c === 'sp') { const e = SPELL.flat().find(x => x[0] === v); return e ? spellQ(e) : null; }
+  if (c === 'pos') { const t = Object.keys(POS_WORDS).find(t => POS_WORDS[t].includes(v)); return t ? posQ(t, v) : null; }
+  if (c === 'eng') { const p = ENG.find(p => p[0] === v); return p ? engQ(p) : null; }
+  return null;
+}
+function weakKeys(cats){
+  return Object.keys(stats).filter(k => isWeak(stats[k]) && catOfKey(k) && (!cats || cats.includes(catOfKey(k))) && qFromKey(k))
+    .sort((a, b) => (stats[b].w - stats[b].r) - (stats[a].w - stats[a].r) || stats[b].t - stats[a].t);
+}
+const strongKeys = () => Object.keys(stats).filter(k => isStrong(stats[k]) && catOfKey(k) && qFromKey(k));
+function record(q, ok){
+  if (!q.key) return;
+  const s = stats[q.key] || (stats[q.key] = {r:0, w:0, st:0, t:0});
+  const was = isWeak(s);
+  if (ok) { s.r++; s.st++; } else { s.w++; s.st = 0; reviewQ.push({key:q.key, due:total + 3}); }
+  s.t = Date.now(); saveStats();
+  if (ok && was && !isWeak(s)) learnedNow.push(q.key);
+  return ok && was && !isWeak(s);
+}
+const practiceTag = q => { q.label = '🔁 ' + q.label + ' · מילה לתרגול'; return q; };
 function makeQ(){
+  /* a word missed earlier in this run comes back three gates later */
+  const di = reviewQ.findIndex(r => r.due <= total);
+  if (di >= 0) { const q = qFromKey(reviewQ.splice(di, 1)[0].key); if (q) return practiceTag(q); }
+  /* focused practice: only the words that need practice */
+  if (practice) {
+    if (!practiceList.length) practiceList = shuffle(weakKeys());
+    while (practiceList.length) { const k = practiceList.shift(); if (isWeak(stats[k])) { const q = qFromKey(k); if (q) return practiceTag(q); } }
+  }
+  /* a normal run: words missed in earlier runs come back about a third of the time */
+  const wordCats = cfg.cats.filter(c => c === 'spell' || c === 'pos' || c === 'eng');
+  if (wordCats.length && Math.random() < .35) { const ks = weakKeys(wordCats); if (ks.length) { const q = qFromKey(pickOne(ks.slice(0, 8))); if (q) return practiceTag(q); } }
   const cat = pickOne(cfg.cats);
   if (cat === 'math') return mathQ(cfg.ops.length ? cfg.ops : ['+'], cfg.range);
   if (cat === 'times') { const q = mathQ(['x'], 100); q.label = 'לוח הכפל'; return q; }
   if (cat === 'pos') {
     /* the hard ones come up more often: conjunctions most of all */
     const bag = ['conj','conj','conj','conj','prep','prep','prep','adv','adv','adv','adj','adj','v','n'];
-    const t = pickOne(bag), w = pickOne(POS_WORDS[t]);
-    /* one wrong answer is always the part of speech it is most often confused with */
-    const TWIN = {conj:'prep', prep:'conj', adv:'adj', adj:'adv', v:'n', n:'adj'};
-    const third = pickOne(Object.keys(POS_TAGS).filter(k => k !== t && k !== TWIN[t]));
-    const others = [POS_TAGS[TWIN[t]], POS_TAGS[third]];
-    return {label:'איזה חלק דיבור?', html:'״' + w + '״', plain:'״' + w + '״', ans:POS_TAGS[t], wrong:others};
+    const t = pickOne(bag);
+    return posQ(t, pickOne(POS_WORDS[t]));
   }
   if (cat === 'spell') {
     /* words get harder with the level: mostly the level's own tier, sometimes an easier one */
     const tier = level <= 3 ? 0 : level <= 6 ? 1 : 2, use = Math.random() < .7 ? tier : rnd(tier + 1);
-    const [w, b1, b2] = pickOne(SPELL[use]);
-    return {label:'כתיב נכון', html:'איזו מילה כתובה נכון?', plain:'sp-' + w, ans:w, wrong:[b1, b2], review:'כותבים <b>' + w + '</b> (ולא ' + b1 + ')'};
+    return spellQ(pickOne(SPELL[use]));
   }
-  const [en, he] = pickOne(ENG);
-  const others = shuffle(ENG.filter(p => p[1] !== he)).slice(0, 2).map(p => p[1]);
-  return {label:'מה פירוש המילה?', html:'<span class="en">' + en + '</span>', plain:'<span class="en">' + en + '</span>', ans:he, wrong:others};
+  return engQ(pickOne(ENG));
 }
 
 /* ================= canvas & projection ================= */
@@ -428,7 +491,10 @@ const fade = z => Math.max(0, Math.min(1, (ZMAX - z) / 3));
 /* ================= state ================= */
 let state = 'menu', T = 0, dist = 0, speed = 1.6, baseSpeed = 2.3;
 let lane = 0, heroX = 0, tilt = 0, hurt = 0, cheer = 0, jumpT = -1;
-const JUMP_DUR = .62;
+const JUMP_DUR = .62, DUCK_DUR = .72;
+let duckT = -1;
+/* 0 = standing, 1 = fully ducked; quick to go down and to come back up */
+const duckH = () => duckT < 0 ? 0 : Math.max(0, Math.min(1, duckT / .07, (DUCK_DUR - duckT) / .1));
 const jumpH = () => jumpT < 0 ? 0 : Math.sin(Math.PI * Math.min(1, jumpT / JUMP_DUR));
 let blocks = [];
 let gates = [], coins = [], decor = [], parts = [], bursts = [], floats = [];
@@ -654,22 +720,22 @@ function spawnDecor(z){
   const th = THEMES[worldTo];
   [-1, 1].forEach(side => {
     const type = pickOne(th.decor);
-    decor.push({kind:'decor', type, z:z + Math.random() * .5, X:side * (RW * 1.25 + Math.random() * RW * .9), seed:rnd(1000), big:.8 + Math.random() * .5});
+    decor.push({kind:'decor', type, z:z + Math.random() * .5, X:side * (1.25 + Math.random() * .9), seed:rnd(1000), big:.8 + Math.random() * .5});
   });
 }
 
 /* ---------- hero: Kochavon, a little running star ---------- */
 function drawHero(x, y, s){
-  const jh = jumpH(), ph = T * (8 + speed * 2) * (jh ? .3 : 1), r = s, bob = Math.abs(Math.sin(ph)) * r * .22 * (jh ? 0 : 1);
+  const jh = jumpH(), dh = duckH(), ph = T * (8 + speed * 2) * (jh ? .3 : 1), r = s, bob = Math.abs(Math.sin(ph)) * r * .22 * (jh || dh ? 0 : 1);
   const hurtShake = hurt > 0 ? Math.sin(T * 60) * r * .1 : 0;
   ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(x, y, r * .95 * (1 - bob / r * .6) * (1 - jh * .45), r * .24 * (1 - jh * .45), 0, 0, 7); ctx.fill();
   y -= jh * r * 2.4;
   /* legs */
   ctx.fillStyle = '#E8900A';
-  [-1, 1].forEach(sd => { const lift = Math.max(0, Math.sin(ph + (sd > 0 ? 0 : Math.PI))) * r * .32; rr(x + sd * r * .32 - r * .14, y - r * .42 - lift, r * .28, r * .42, r * .13); ctx.fill(); });
-  const cy = y - r * 1.12 - bob;
+  if (dh < .5) [-1, 1].forEach(sd => { const lift = Math.max(0, Math.sin(ph + (sd > 0 ? 0 : Math.PI))) * r * .32; rr(x + sd * r * .32 - r * .14, y - r * .42 - lift, r * .28, r * .42, r * .13); ctx.fill(); });
+  const cy = y - r * 1.12 * (1 - .5 * dh) - bob;
   ctx.save(); ctx.translate(x + hurtShake, cy); ctx.rotate(tilt + Math.sin(ph) * .04);
-  const sq = Math.sin(ph * 2) * .05; ctx.scale(1 + sq, 1 - sq);
+  const sq = Math.sin(ph * 2) * .05 * (1 - dh); ctx.scale((1 + sq) * (1 + .3 * dh), (1 - sq) * (1 - .45 * dh));
   /* glow when cheering */
   if (cheer > 0) { const g = ctx.createRadialGradient(0, 0, r * .4, 0, 0, r * 2.2); g.addColorStop(0, 'rgba(255,240,150,' + (.6 * cheer) + ')'); g.addColorStop(1, 'rgba(255,240,150,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.2, 0, 7); ctx.fill(); }
   ctx.lineJoin = 'round';
@@ -734,7 +800,30 @@ const BLOCKS = {
   ice(w, h){ ctx.fillStyle = 'rgba(190,230,255,.95)'; rr(-w / 2, -h, w, h, h * .15); ctx.fill(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = w * .04; rr(-w / 2, -h, w, h, h * .15); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.moveTo(-w * .35, -h * .8); ctx.lineTo(-w * .1, -h * .8); ctx.lineTo(-w * .3, -h * .3); ctx.fill(); },
   space(w, h){ const g = ctx.createRadialGradient(0, -h * .5, 1, 0, -h * .5, w * .7); g.addColorStop(0, 'rgba(255,140,80,.5)'); g.addColorStop(1, 'rgba(255,140,80,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -h * .5, w * .7, 0, 7); ctx.fill(); ctx.fillStyle = '#6B5AA8'; ctx.beginPath(); ctx.ellipse(0, -h * .5, w * .45, h * .55, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.arc(-w * .12, -h * .6, h * .15, 0, 7); ctx.arc(w * .18, -h * .35, h * .1, 0, 7); ctx.fill(); }
 };
+/* high obstacles to duck under: the beam is at head height, so jumping into it does not help */
+const BARS = {
+  candy(w, y0, th){ ctx.fillStyle = '#FFFFFF'; rr(-w / 2, y0 - th, w, th, th / 2); ctx.fill(); ctx.save(); ctx.beginPath(); rr(-w / 2, y0 - th, w, th, th / 2); ctx.clip(); ctx.fillStyle = '#FF3D6E'; for (let x = -w / 2 - th; x < w / 2 + th; x += th * 1.1) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x + th * .55, y0); ctx.lineTo(x + th * 1.1, y0 - th); ctx.lineTo(x + th * .55, y0 - th); ctx.fill(); } ctx.restore(); },
+  forest(w, y0, th){ ctx.fillStyle = '#8A5A3C'; rr(-w / 2, y0 - th, w, th, th * .4); ctx.fill(); ctx.strokeStyle = '#B8F25E'; ctx.lineWidth = th * .2; ctx.lineCap = 'round'; for (let i = 0; i < 5; i++) { const x = -w * .38 + i * w * .19; ctx.beginPath(); ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + th * .3, y0 + th * .6, x, y0 + th * (.9 + (i % 2) * .4)); ctx.stroke(); } },
+  sea(w, y0, th){ ctx.fillStyle = '#C86BFA'; rr(-w / 2, y0 - th, w, th, th / 2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(-w * .3 + i * w * .2, y0 - th - th * (.4 + (i % 2) * .5), th * .22, 0, 7); ctx.fill(); } },
+  ice(w, y0, th){ ctx.fillStyle = 'rgba(200,235,255,.97)'; rr(-w / 2, y0 - th, w, th, th * .3); ctx.fill(); ctx.fillStyle = '#E8F7FF'; for (let i = 0; i < 6; i++) { const x = -w * .42 + i * w * .17; ctx.beginPath(); ctx.moveTo(x - th * .25, y0); ctx.lineTo(x, y0 + th * (.7 + (i % 3) * .25)); ctx.lineTo(x + th * .25, y0); ctx.fill(); } },
+  space(w, y0, th){ const pulse = .6 + .4 * Math.sin(T * 12); ctx.fillStyle = 'rgba(255,70,90,' + (.25 * pulse) + ')'; rr(-w / 2, y0 - th * 1.6, w, th * 2.2, th); ctx.fill(); ctx.fillStyle = 'rgba(255,90,110,' + (.7 + .3 * pulse) + ')'; rr(-w / 2, y0 - th * .7, w, th * .5, th * .25); ctx.fill(); ctx.fillStyle = '#FFFFFF'; rr(-w / 2, y0 - th * .55, w, th * .18, th * .09); ctx.fill(); }
+};
+function drawBar(b){
+  const z = b.z, s = sc(z), a = fade(z); if (a <= 0 || z < -.4) return;
+  const w = LANE * .9 * s, y0 = -LANE * .5 * s, th = LANE * .12 * s, post = LANE * .05 * s;
+  ctx.save(); ctx.globalAlpha = a * (b.hit ? .45 : 1); ctx.translate(xAt(b.L * LANE, z), yAt(z));
+  ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.beginPath(); ctx.ellipse(0, 0, w * .55, th * .5, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = b.type === 'space' ? '#8A84C8' : b.type === 'forest' ? '#5A3A26' : '#FFFFFF';
+  [-1, 1].forEach(sd => { rr(sd * w / 2 - post / 2, y0 - th, post, -y0 + th, post / 2); ctx.fill(); });
+  BARS[b.type](w, y0, th);
+  /* a small ⬇ sign so it reads as "duck" */
+  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = 'rgba(46,58,85,.6)'; ctx.lineWidth = Math.max(1, th * .12);
+  ctx.beginPath(); ctx.arc(0, y0 - th * 2.1, th * .75, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#2E3A55'; ctx.lineWidth = Math.max(1, th * .18); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, y0 - th * 2.5); ctx.lineTo(0, y0 - th * 1.75); ctx.moveTo(-th * .3, y0 - th * 2.05); ctx.lineTo(0, y0 - th * 1.75); ctx.lineTo(th * .3, y0 - th * 2.05); ctx.stroke();
+  ctx.restore();
+}
 function drawBlock(b){
+  if (b.bar) return drawBar(b);
   const z = b.z, s = sc(z), a = fade(z); if (a <= 0 || z < -.4) return;
   const w = LANE * .62 * s, h = LANE * .3 * s;
   ctx.save(); ctx.globalAlpha = a * (b.hit ? .45 : 1); ctx.translate(xAt(b.L * LANE, z), yAt(z));
@@ -803,6 +892,11 @@ function jump(){
   jumpT = 0; sfx.jump();
   const h = heroPos(); for (let i = 0; i < 6; i++) bursts.push({x:h.x + (Math.random() - .5) * h.s, y:h.y, vx:(Math.random() - .5) * 120, vy:-Math.random() * 60, life:0, max:.4, c:'#FFFFFF', r:3, star:false});
 }
+function duck(){
+  if (state !== 'play') return;
+  jumpT = -1; duckT = 0; sfx.duck();
+  const h = heroPos(); for (let i = 0; i < 8; i++) bursts.push({x:h.x + (Math.random() - .5) * h.s * 2, y:h.y, vx:(Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 100), vy:-Math.random() * 40, life:0, max:.35, c:'#FFFFFF', r:2.5, star:false});
+}
 let curQ = null, lastPlain = '';
 function newGate(){
   let q, tries = 0; do { q = makeQ(); tries++; } while (q.plain === lastPlain && tries < 8);
@@ -818,7 +912,7 @@ function newGate(){
   for (let r = 0; r < cf.rows; r++) {
     const n = cf.per[0] + rnd(cf.per[1] - cf.per[0] + 1), ls = shuffle([-1, 0, 1]).slice(0, n), type = THEMES[worldTo].id;
     if (Math.random() < cf.slide) blocks.push({kind:'block', z:bz, L:ls[0], slide:true, ph:Math.random() * 6.28, type, hit:false, done:false});
-    else ls.forEach(l => blocks.push({kind:'block', z:bz, L:l, type, hit:false, done:false}));
+    else ls.forEach(l => blocks.push({kind:'block', z:bz, L:l, type, hit:false, done:false, bar:Math.random() < cf.duck}));
     bz += 2.1;
   }
   $('qLabel').textContent = q.label; $('qText').innerHTML = q.html;
@@ -839,13 +933,14 @@ const PRAISE = ['מעולה!', 'יופי!', 'נכון!', 'אלוף!', 'כל הכ
 function resolve(gt){
   gt.done = true; gt.picked = lane + 1; total++;
   const h = heroPos();
+  const learned = record(gt.q, gt.picked === gt.right);
   if (gt.picked === gt.right) {
     correct++; combo++; bestCombo = Math.max(bestCombo, combo);
     const pts = 10 * Math.min(combo, 5); score += pts; cheer = 1;
     setSpeed();
     floats.push({t:'+' + pts, x:h.x, y:h.y - h.s * 3, size:LANE * sc(PZ) * .22, c:'#2BB673', life:0});
     burst(h.x, h.y - h.s * 2, 36, [...PCOLORS, '#FFFFFF'], 1);
-    sfx.good(combo); toast(pickOne(PRAISE), null, '#2BB673');
+    sfx.good(combo); toast(pickOne(PRAISE), learned ? 'למדתם: ' + gt.q.show + ' ✅' : null, '#2BB673');
     if (correct % WORLD_EVERY === 0) setTimeout(() => levelUp(), 500);
   } else {
     combo = 0; hearts--; hurt = .8; shake = .4;
@@ -880,22 +975,23 @@ function nextWorld(){
   sfx.world(); burst(W / 2, H * .35, 60, [...PCOLORS, '#FFFFFF'], 1.3);
   mStep = 0;
 }
-function startGame(){
+function startGame(opts = {}){
+  practice = !!opts.practice; practiceList = practice ? shuffle(weakKeys()) : []; reviewQ = []; learnedNow = [];
   const sp = SPEEDS.find(s => s.id === cfg.speed) || SPEEDS[1];
   baseSpeed = sp.v; level = 1; bestLevel = Math.max(1, store.get('bestLevel', 1));
   score = 0; hearts = 3; combo = 0; bestCombo = 0; correct = 0; total = 0; starsGot = 0; mistakes = [];
-  gates = []; coins = []; blocks = []; lane = 0; heroX = 0; slow = 0; hurt = 0; jumpT = -1;
+  gates = []; coins = []; blocks = []; lane = 0; heroX = 0; slow = 0; hurt = 0; jumpT = -1; duckT = -1;
   worldFrom = worldTo = 0; blend = 1; lastPlain = ''; setSpeed();
   state = 'play';
   ['menu','settings','over','pause'].forEach(id => $(id).hidden = true);
-  ['scorePill','hearts','pauseBtn','qwrap','jumpBtn','lvlPill'].forEach(id => $(id).hidden = false);
+  ['scorePill','hearts','pauseBtn','qwrap','acts','lvlPill'].forEach(id => $(id).hidden = false);
   hud(); newGate(); sfx.start(); musicStart(); levelBanner();
   const hint = $('hint'); hint.hidden = false; setTimeout(() => hint.hidden = true, 4000);
 }
 function gameOver(){
   state = 'over'; musicStop();
   const rec = score > best; if (rec) { best = score; store.set('best', best); }
-  ['qwrap','pauseBtn','combo','hint','jumpBtn'].forEach(id => $(id).hidden = true);
+  ['qwrap','pauseBtn','combo','hint','acts'].forEach(id => $(id).hidden = true);
   const lvRec = level >= bestLevel && level > 1;
   sfx.over();
   let h = '<h2 class="title" style="font-size:42px">סוף המרוץ!</h2>';
@@ -906,17 +1002,21 @@ function gameOver(){
     const uniq = []; mistakes.forEach(m => { if (!uniq.find(u => u.plain === m.plain)) uniq.push(m); });
     h += '<div class="review"><b>כדאי לחזור על:</b><ul>' + uniq.slice(0, 5).map(m => '<li>' + (m.review ? m.review : m.num ? '<span class="num">' + m.plain + ' = ' + m.ans + '</span>' : m.plain + ' ← ' + m.ans) + '</li>').join('') + '</ul></div>';
   }
-  h += '<div class="row"><button class="big" id="againBtn">עוד פעם!</button><button class="big soft" id="menuBtn">לתפריט</button></div>';
+  const uniqL = [...new Set(learnedNow)];
+  if (uniqL.length) h += '<div class="review good"><b>✅ למדתם במרוץ הזה:</b><ul>' + uniqL.slice(0, 6).map(k => '<li>' + qFromKey(k).show + '</li>').join('') + '</ul></div>';
+  const waiting = weakKeys().length;
+  h += '<div class="row"><button class="big" id="againBtn">עוד פעם!</button>' + (waiting ? '<button class="big teal" id="pracBtn2">תרגול ממוקד (' + waiting + ')</button>' : '') + '<button class="big soft" id="menuBtn">לתפריט</button></div>';
   h += '<p class="best">השיא שלכם: <b>' + best + '</b></p>';
   $('overCard').innerHTML = h; $('over').hidden = false;
   const c = $('overCard'); c.classList.remove('enter'); void c.offsetWidth; c.classList.add('enter');
-  $('againBtn').onclick = () => { sfx.click(); startGame(); };
+  $('againBtn').onclick = () => { sfx.click(); startGame({practice}); };
+  if ($('pracBtn2')) $('pracBtn2').onclick = () => { sfx.click(); startPractice(); };
   $('menuBtn').onclick = () => { sfx.click(); toMenu(); };
   if (rec && score > 0) setTimeout(() => { burst(W / 2, H * .3, 80, [...PCOLORS, '#FFFFFF'], 1.4); sfx.world(); }, 400);
 }
 function toMenu(){
   state = 'menu'; musicStop();
-  ['scorePill','hearts','pauseBtn','qwrap','combo','over','pause','settings','hint','jumpBtn','lvlPill'].forEach(id => $(id).hidden = true);
+  ['scorePill','hearts','pauseBtn','qwrap','combo','over','pause','settings','hint','acts','lvlPill'].forEach(id => $(id).hidden = true);
   gates = []; coins = []; blocks = []; lane = 0;
   renderMenu(); $('menu').hidden = false;
 }
@@ -935,6 +1035,7 @@ function frame(now){
   if (running) dist += v * dt;
   heroX += (lane * LANE - heroX) * Math.min(1, dt * 14);
   if (jumpT >= 0) { jumpT += dt; if (jumpT >= JUMP_DUR) jumpT = -1; }
+  if (duckT >= 0) { duckT += dt; if (duckT >= DUCK_DUR) duckT = -1; }
   tilt *= Math.pow(.02, dt); hurt = Math.max(0, hurt - dt); cheer = Math.max(0, cheer - dt * 1.3); shake = Math.max(0, shake - dt);
   if (blend < 1) blend = Math.min(1, blend + dt / 2.2);
   /* menu shows off the worlds */
@@ -953,8 +1054,9 @@ function frame(now){
       b.z -= v * dt;
       if (b.slide) b.L = Math.sin(T * 1.7 + b.ph);
       if (!b.done && b.z <= PZ + .15 && Math.round(heroX / LANE) === Math.round(b.L)) {
-        if (jumpH() > .35) { if (b.z <= PZ - .1) { b.done = true; score += 2; sfx.hop(); const h = heroPos(); floats.push({t:'+2', x:h.x, y:h.y - h.s * 4, size:LANE * sc(PZ) * .16, c:'#FFB800', life:0}); hud(); } }
-        else if (b.z > PZ - .2) { b.done = b.hit = true; score = Math.max(0, score - 5); hurt = .5; shake = .25; sfx.bump(); toast('אאוץ׳!', 'קפצו מעל המכשול', '#FF9A3C'); const h = heroPos(); burst(h.x, h.y - h.s, 10, ['#FFFFFF', '#FFB0B0'], .5); hud(); }
+        const safe = b.bar ? duckH() > .5 : jumpH() > .35;
+        if (safe) { if (b.z <= PZ - .1) { b.done = true; score += 2; sfx.hop(); const h = heroPos(); floats.push({t:'+2', x:h.x, y:h.y - h.s * 4, size:LANE * sc(PZ) * .16, c:'#FFB800', life:0}); hud(); } }
+        else if (b.z > PZ - .2) { b.done = b.hit = true; score = Math.max(0, score - 5); hurt = .5; shake = .25; sfx.bump(); toast('אאוץ׳!', b.bar ? 'התכופפו מתחת למכשול הגבוה' : 'קפצו מעל המכשול', '#FF9A3C'); const h = heroPos(); burst(h.x, h.y - h.s, 10, ['#FFFFFF', '#FFB0B0'], .5); hud(); }
       }
       if (!b.done && b.z < PZ - .3) b.done = true;
     });
@@ -970,7 +1072,7 @@ function draw(dt){
   const h = heroPos();
   const objs = [...decor, ...gates, ...coins, ...blocks, {kind:'hero', z:PZ}].sort((a, b) => b.z - a.z);
   objs.forEach(o => {
-    if (o.kind === 'decor') { const a = fade(o.z); if (a <= 0 || o.z < -.5) return; ctx.save(); ctx.globalAlpha = a; DECO[o.type](xAt(o.X, o.z), yAt(o.z), LANE * sc(o.z) * .42 * o.big, o); ctx.restore(); }
+    if (o.kind === 'decor') { const a = fade(o.z); if (a <= 0 || o.z < -.5) return; ctx.save(); ctx.globalAlpha = a; DECO[o.type](xAt(o.X * RW, o.z), yAt(o.z), LANE * sc(o.z) * .42 * o.big, o); ctx.restore(); }
     else if (o.kind === 'gate') drawGate(o);
     else if (o.kind === 'coin') drawCoin(o);
     else if (o.kind === 'block') drawBlock(o);
@@ -987,6 +1089,7 @@ cv.addEventListener('pointerup', e => {
   if (px0 === null || state !== 'play') { px0 = null; return; }
   const dx = e.clientX - px0, dy = e.clientY - py0; px0 = null;
   if (dy < -28 && Math.abs(dy) > Math.abs(dx)) jump();
+  else if (dy > 28 && Math.abs(dy) > Math.abs(dx)) duck();
   else if (Math.abs(dx) > 28) setLane(lane + (dx > 0 ? 1 : -1));
   else setLane(Math.round((e.clientX - CX) / (LANE * sc(PZ))));
 });
@@ -995,6 +1098,7 @@ addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'a') { setLane(lane - 1); e.preventDefault(); }
     else if (e.key === 'ArrowRight' || e.key === 'd') { setLane(lane + 1); e.preventDefault(); }
     else if (e.key === 'ArrowUp' || e.key === ' ' || e.key === 'w') { jump(); e.preventDefault(); }
+    else if (e.key === 'ArrowDown' || e.key === 's') { duck(); e.preventDefault(); }
     else if (e.key === 'Escape' || e.key === 'p') pauseGame();
   } else if (state === 'paused' && (e.key === 'Escape' || e.key === 'p' || e.key === ' ')) resumeGame();
   else if ((state === 'menu' || state === 'over') && e.key === 'Enter' && $('settings').hidden) startGame();
@@ -1002,9 +1106,11 @@ addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 $('pauseBtn').onclick = () => { sfx.click(); pauseGame(); };
 $('jumpBtn').addEventListener('pointerdown', e => { e.preventDefault(); ac(); jump(); });
+$('duckBtn').addEventListener('pointerdown', e => { e.preventDefault(); ac(); duck(); });
 $('resumeBtn').onclick = () => { sfx.click(); resumeGame(); };
 $('quitBtn').onclick = () => { sfx.click(); toMenu(); };
 $('playBtn').onclick = () => { ac(); startGame(); };
+function startPractice(){ ac(); startGame({practice:true}); }
 
 /* ================= menu & settings ================= */
 function modeText(){
@@ -1018,6 +1124,22 @@ function renderMenu(){
   const bl = store.get('bestLevel', 0);
   $('bestLine').innerHTML = best ? 'השיא שלכם: <b>' + best + '</b>' + (bl > 1 ? ' · השלב הכי רחוק: <b>' + bl + '</b> מתוך 10' : '') : 'עוד אין שיא. בואו נקבע אחד!';
   $('modeLine').textContent = modeText();
+  renderPractice();
+}
+let resetArmed = false;
+function renderPractice(){
+  const box = $('practice'), weak = weakKeys(), strong = strongKeys(), seenAny = Object.keys(stats).some(k => catOfKey(k));
+  if (!seenAny) { box.innerHTML = '<p class="pnote">📒 המשחק זוכר אילו מילים כבר יודעים ואילו קשות, ומציע לתרגל אותן שוב (בכתיב, בחלקי דיבור ובאנגלית).</p>'; return; }
+  let h = '';
+  if (weak.length) {
+    h += '<h3>📒 מילים לתרגול <span>' + weak.length + '</span></h3><div class="wchips">' + weak.slice(0, 12).map(k => { const s = stats[k]; return '<span class="wchip ' + catOfKey(k) + '">' + qFromKey(k).show + '<i>' + s.w + '✗</i></span>'; }).join('') + (weak.length > 12 ? '<span class="wchip more">ועוד ' + (weak.length - 12) + '</span>' : '') + '</div>';
+    h += '<button class="big teal" id="pracBtn">תרגול ממוקד</button>';
+  } else h += '<h3>🎉 אין כרגע מילים לתרגול</h3>';
+  if (strong.length) h += '<p class="pnote">✅ מילים שאתם כבר יודעים: <b>' + strong.length + '</b>' + (strong.length ? ' (' + strong.slice(-4).map(k => qFromKey(k).show).join(', ') + ')' : '') + '</p>';
+  h += '<button class="reset" id="resetBtn">' + (resetArmed ? 'בטוחים? לחצו שוב כדי למחוק את המעקב' : 'איפוס המעקב') + '</button>';
+  box.innerHTML = h;
+  if ($('pracBtn')) $('pracBtn').onclick = () => { sfx.click(); startPractice(); };
+  $('resetBtn').onclick = () => { sfx.click(); if (resetArmed) { stats = {}; saveStats(); resetArmed = false; } else { resetArmed = true; setTimeout(() => { resetArmed = false; renderPractice(); }, 4000); } renderPractice(); };
 }
 function chipRow(el, items, isOn, onTap){
   el.innerHTML = '';

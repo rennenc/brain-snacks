@@ -10,13 +10,16 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 
 - **Steer:** tap a lane, or swipe left and right (arrow keys on a computer).
 - **Jump:** swipe up, tap the yellow "קפיצה" button, or press Space / ↑.
+- **Duck:** swipe down, tap the blue "התכופפות" button, or press ↓ / S. Kochavon flattens for
+  0.7 s. Ducking also cancels a jump.
 - **Gates:** each one asks the question shown at the top. The right lane scores 10 points ×
   the streak (up to ×5) and speeds the run up a little; a wrong lane costs one of three hearts and
   shows the right answer.
 - **Stars:** a row of stars follows each gate (+1 each).
-- **Obstacles:** one or two per stretch, drawn to match the world (a candy block, a log, a rock,
-  an ice block, a meteor). Jumping over one gives +2; bumping into one costs 5 points but never a
-  heart.
+- **Obstacles:** low ones to jump over (a candy block, a log, a rock, an ice block, a meteor) and,
+  from level 2, high ones at head height to duck under (a candy-cane bar, a mossy beam, a coral
+  pipe, an icicle beam, a red laser), each marked with a ⬇ sign. Jumping into a high one or ducking
+  into a low one is a bump. Clearing one gives +2; a bump costs 5 points but never a heart.
 - **Levels:** every 6 right answers is a new level, with a banner that says what is new. Ten levels,
   then bonus levels that keep speeding up. Each level also changes the world (ארץ הממתקים, יער
   הפטריות הזוהרות, מתחת לים, ממלכת הקרח, מסע בחלל, then round again).
@@ -74,3 +77,19 @@ confuse: ט/ת, כ/ח, ק/כ, א/ע, ס/ש, a regular letter instead of a final 
 No misspelling only adds or drops a ו or י (full and defective spelling are both legitimate), and
 none is a real word (so not טחנה for תחנה, not ראיון for רעיון). The end-of-run review shows
 "כותבים X (ולא Y)".
+
+## Learning between runs
+
+The game keeps, in the browser, how each word has gone: right and wrong answers and the current
+streak, for spelling, parts of speech and English (not arithmetic).
+
+- A word is **to practise** when it has been missed and not yet answered right twice in a row
+  since; it is **known** once it has two right in a row and at least twice as many right as wrong.
+- A word missed in a run comes back three gates later in the same run.
+- In a normal run about a third of the questions are words to practise (only from the question
+  types turned on in the settings). They are marked "🔁 מילה לתרגול".
+- The menu lists the words to practise (with how many times each was missed) and how many words
+  are known. **תרגול ממוקד** starts a run that asks only the words to practise until each has two
+  right in a row; the results screen offers it too, and shows which words were learned in the run
+  ("✅ למדתם").
+- "איפוס המעקב" in the menu clears it (tap twice).
