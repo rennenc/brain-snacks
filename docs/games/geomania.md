@@ -20,18 +20,24 @@ Play: https://brainsnacks.pages.dev/games/geomania/ · Code: [`site/games/geoman
 - **Points:** accuracy up to 1000 (full within 25 km, falling to 0 at the stage's range: 2500 km
   for capitals down to 1000 km for the last stage) plus speed up to 300 (time left, scaled by
   accuracy). Time running out scores 0.
-- **Stages:** 10 stages, each a pool of 24–29 places (264 in all). A round draws 10 at random, so
-  rounds differ; up to 3 places the child was far off on before (under 500 accuracy points) come
-  back first, and a good answer clears them. Stages: ישראל (180 km range), big capitals, famous
-  landmarks, European capitals, mountains/rivers/deserts, world cities, Africa and the Middle East,
-  Asia and the Pacific, the Americas, and "for crazy geographers" (the Falklands, Tristan da Cunha,
-  Nauru…). Half of a round's maximum unlocks the next stage; stars at 50/65/80%.
+- **Stages:** 15 stages, each a pool of 23–29 places (393 in all). A round draws 10 at random;
+  up to 3 places the child was far off on before come back first. Stages: ישראל (180 km range),
+  big capitals, famous landmarks, European capitals, mountains/rivers/deserts, world cities, Africa
+  and the Middle East, Asia and the Pacific, the Americas, "for crazy geographers", islands, seas
+  and straits, ancient sites, extremes and wonders (the poles, Point Nemo, the Challenger Deep…),
+  and tricky capitals. Half of a round's maximum unlocks the next stage.
+- **Level up:** fireworks, the globe flies to the stage just finished and a plane flies along the
+  great circle to the next stage's region, with the new stage's name and, if earned, the new rank.
 - **Zoom after a drop:** the globe flies to show both marks. A close guess zooms in, a far one
   zooms out; the next question goes back to a wide view.
 - **Ranks** (from the best score of every stage): תייר מתחיל, מטייל, נווט, חוקר עולמות, and
   **הגיאוגרף המטורף** (all stages open and 70% of the maximum).
 - **High-score table:** top 10 on this device, with a name.
-- **Map styles:** political (coloured countries), night satellite (dark Earth with 1,251 city
-  lights) and no borders. Hebrew or English, switchable in the menu.
+- **Map styles:** satellite (NASA Blue Marble with borders, the default), political (coloured
+  countries), night (NASA Black Marble, the Earth's lights) and satellite without borders. Hebrew or
+  English, switchable in the menu.
 
-Map data: Natural Earth (public domain).
+Imagery: NASA Blue Marble and Black Marble (public domain), 4096×2048 on large screens and
+2048×1024 on phones (`day-*.jpg`, `night-*.jpg`), painted onto the globe pixel by pixel: about
+3 ms a frame while spinning (reduced resolution) and 12–18 ms for the full-quality frame when it
+stops. Borders: Natural Earth 1:110m while moving and 1:50m (`countries-50m.json`) when still.

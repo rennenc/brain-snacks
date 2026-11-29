@@ -75,7 +75,7 @@ button{font-family:var(--text); color:inherit; cursor:pointer; border:0; touch-a
 .logo{font:700 clamp(46px,12vw,72px)/1 var(--display); margin:0; letter-spacing:.01em; background:linear-gradient(180deg,#FFE58A,#FFB020 60%,#FF7A3C); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
 .logo.he{font-family:var(--text); font-weight:800}
 .sub{margin:0; color:var(--soft); font-size:16px; line-height:1.5; max-width:30em}
-.stages{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; width:100%}
+.stages{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; width:100%}
 .stg{background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:18px; padding:10px; text-align:right; display:flex; flex-direction:column; gap:2px}
 .stg b{font:800 16px var(--text)}
 .stg span{font-size:12px; color:var(--soft)}
@@ -92,6 +92,14 @@ table.hs td.n{font-family:var(--display); text-align:left; direction:ltr}
 table.hs tr.me td{color:var(--gold); font-weight:800}
 .rank{font:800 22px var(--text); color:var(--gold)}
 input.name{background:rgba(255,255,255,.1); border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:9px 12px; font:700 17px var(--text); width:min(240px,100%); text-align:center}
+#fx{position:fixed; inset:0; width:100%; height:100%; z-index:40; pointer-events:none}
+#cel{position:fixed; inset:0; z-index:41; display:flex; align-items:flex-start; justify-content:center; padding-top:calc(max(14px,env(safe-area-inset-top)) + 56px); cursor:pointer}
+.celtxt{text-align:center; animation:celin .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes celin{from{transform:scale(.3) translateY(-40px); opacity:0}}
+.celtxt span{display:block; font:800 20px var(--text); color:var(--ink); text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.celtxt b{display:block; font:800 clamp(34px,8vw,60px)/1.1 var(--text); background:linear-gradient(180deg,#FFE58A,#FFB020 60%,#FF7A3C); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 0 rgba(0,0,0,.4)); margin:6px 0}
+.celtxt em{display:inline-block; font:800 18px var(--text); font-style:normal; color:#2A1D00; background:var(--gold); border-radius:999px; padding:6px 16px; box-shadow:0 4px 0 var(--gold2); animation:celin .7s .5s both cubic-bezier(.3,1.6,.5,1)}
+.celtxt small{display:block; margin-top:10px; font:700 13px var(--text); color:var(--soft)}
 .credit{position:fixed; z-index:5; left:8px; bottom:4px; font-size:10px; color:rgba(255,255,255,.35); pointer-events:none}
 @media (max-width:520px){ .drop{font-size:19px; padding:12px 26px} .qbar{top:calc(max(10px,env(safe-area-inset-top)) + 50px)} }
 @media (prefers-reduced-motion: reduce){ *{animation:none!important} }
@@ -114,8 +122,10 @@ input.name{background:rgba(255,255,255,.1); border:1px solid var(--line); color:
 </div>
 <div class="bottom" id="dropBox" hidden><button class="drop" id="dropBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1D00" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span id="dropTxt"></span></button></div>
 <div class="res" id="res" hidden></div>
-<div class="credit">Natural Earth · public domain</div>
+<div class="credit">Imagery: NASA Blue Marble &amp; Black Marble · Borders: Natural Earth</div>
 
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cel" hidden></div>
 <div class="screen" id="menu"><div class="card" id="menuCard"></div></div>
 <div class="screen" id="end" hidden><div class="card" id="endCard"></div></div>
 
@@ -124,17 +134,17 @@ const GEO = __GEODATA__;
 /* ---------------- text, Hebrew and English ---------------- */
 const T = {
   he:{title:'גאו-מאניה', sub:'טריוויה גיאוגרפית על כדור הארץ. בכל סיבוב שאלה על מקום אחר: מסובבים את הגלובוס, שמים את המטרה בדיוק על המקום, ולוחצים "כאן!". דיוק וזריזות מזכים ביותר נקודות.',
-      play:'למשחק', map:'סגנון מפה', political:'מפה מדינית', night:'צילום לילה', plain:'בלי גבולות', lang:'שפה', stages:'שלבים', hs:'טבלת השיאים', none:'עוד אין שיאים',
+      play:'למשחק', map:'סגנון מפה', sat:'לוויין (נאס״א)', political:'מפה מדינית', night:'צילום לילה', plain:'בלי גבולות', lang:'שפה', stages:'שלבים', hs:'טבלת השיאים', none:'עוד אין שיאים',
       where:'איפה ', q:'שאלה', places:'מקומות', drop:'כאן!', next:'לשאלה הבאה', km:'ק״מ', dist:'מרחק', acc:'דיוק', speed:'מהירות', total:'סה״כ',
       perfect:'בול! 🎯', great:'מעולה!', good:'יפה!', ok:'קרוב...', far:'רחוק מאוד', timeup:'נגמר הזמן!', stageDone:'סיימתם את השלב', score:'ניקוד',
       passed:'השלב הבא נפתח!', failed:'צריך לפחות ', failed2:' נקודות כדי לפתוח את השלב הבא', again:'שוב', nextStage:'לשלב הבא', menu:'לתפריט', name:'השם שלכם לטבלה', save:'שמירה',
-      newHigh:'נכנסתם לטבלת השיאים!', rank:'הדרגה שלכם', locked:'נעול', stars:'כוכבים', home:'→ כל המשחקים והשיעורים', pinchHint:'גוררים כדי לסובב · צובטים או + / − כדי להתקרב'},
+      unlocked:'🔓 נפתח שלב חדש!', allDone:'🏆 סיימתם את כל השלבים!', newRank:'דרגה חדשה', tap:'לחצו כדי להמשיך', newHigh:'נכנסתם לטבלת השיאים!', rank:'הדרגה שלכם', locked:'נעול', stars:'כוכבים', home:'→ כל המשחקים והשיעורים', pinchHint:'גוררים כדי לסובב · צובטים או + / − כדי להתקרב'},
   en:{title:'GeoMania', sub:'Geography trivia on planet Earth. Every round asks about a different place: spin the globe, put the target exactly on it and press "Here!". Accuracy and speed score the most points.',
-      play:'Play', map:'Map style', political:'Political', night:'Night satellite', plain:'No borders', lang:'Language', stages:'Stages', hs:'High scores', none:'No high scores yet',
+      play:'Play', map:'Map style', sat:'Satellite (NASA)', political:'Political', night:'Night satellite', plain:'No borders', lang:'Language', stages:'Stages', hs:'High scores', none:'No high scores yet',
       where:'Where is ', q:'Question', places:'places', drop:'Here!', next:'Next question', km:'km', dist:'Distance', acc:'Accuracy', speed:'Speed', total:'Total',
       perfect:'Bullseye! 🎯', great:'Excellent!', good:'Nice!', ok:'Close...', far:'Way off', timeup:"Time's up!", stageDone:'Stage complete', score:'Score',
       passed:'Next stage unlocked!', failed:'You need at least ', failed2:' points to unlock the next stage', again:'Again', nextStage:'Next stage', menu:'Menu', name:'Your name for the table', save:'Save',
-      newHigh:'You made the high-score table!', rank:'Your rank', locked:'Locked', stars:'stars', home:'All games and lessons ←', pinchHint:'Drag to spin · pinch or + / − to zoom'}
+      unlocked:'🔓 New stage unlocked!', allDone:'🏆 You finished every stage!', newRank:'New rank', tap:'Tap to continue', newHigh:'You made the high-score table!', rank:'Your rank', locked:'Locked', stars:'stars', home:'All games and lessons ←', pinchHint:'Drag to spin · pinch or + / − to zoom'}
 };
 const RANKS = {he:['תייר מתחיל','מטייל','נווט','חוקר עולמות','הגיאוגרף המטורף'], en:['Beginner tourist','Traveller','Navigator','World explorer','The Crazy Geographer']};
 /* ---------------- the places: [hebrew, english, lat, lon] ---------------- */
@@ -219,12 +229,50 @@ const STAGES = [
     ['כף התקווה הטובה','the Cape of Good Hope',-34.357,18.474],['הכף הצפוני','the North Cape',71.169,25.783],['הר קאילאש','Mount Kailash',31.067,81.312],['צ׳רנוביל','Chernobyl',51.276,30.222],
     ['הוותיקן','Vatican City',41.902,12.453],['מונקו','Monaco',43.738,7.425],['ליכטנשטיין','Liechtenstein',47.166,9.555],['אנדורה','Andorra',42.506,1.522],
     ['סן מרינו','San Marino',43.942,12.457],['טובאלו','Tuvalu',-8.52,179.20],['נאורו','Nauru',-0.523,166.931]]}
+  ,{he:'איים', en:'Islands', R:1300, places:[
+    ['סיציליה','Sicily',37.6,14.0],['סרדיניה','Sardinia',40.1,9.0],['קורסיקה','Corsica',42.15,9.1],['כרתים','Crete',35.24,24.8],
+    ['רודוס','Rhodes',36.17,28.0],['מיורקה','Mallorca',39.6,2.95],['סרי לנקה','Sri Lanka',7.87,80.77],['בורנאו','Borneo',0.96,114.55],
+    ['סומטרה','Sumatra',-0.59,101.34],['ג׳אווה','Java',-7.49,110.0],['טאיוואן','Taiwan',23.7,121.0],['הוקאידו','Hokkaido',43.2,142.8],
+    ['ניופאונדלנד','Newfoundland',48.9,-55.6],['קובה','Cuba',21.5,-79.0],['היספניולה','Hispaniola',19.0,-71.0],['טרינידד','Trinidad',10.45,-61.25],
+    ['האי ונקובר','Vancouver Island',49.65,-125.45],['האי באפין','Baffin Island',68.5,-70.0],['טיירה דל פואגו','Tierra del Fuego',-54.0,-68.5],['ג׳ורג׳יה הדרומית','South Georgia',-54.4,-36.6],
+    ['מאוריציוס','Mauritius',-20.35,57.55],['ראוניון','Réunion',-21.11,55.53],['סחלין','Sakhalin',50.7,142.8],['נובאיה זמליה','Novaya Zemlya',74.0,57.0],
+    ['האי סקיי','the Isle of Skye',57.27,-6.2],['איביסה','Ibiza',38.98,1.43],['סנטוריני','Santorini',36.39,25.46]]}
+  ,{he:'ימים, מפרצים ומצרים', en:'Seas, gulfs and straits', R:1300, places:[
+    ['מצר גיברלטר','the Strait of Gibraltar',35.95,-5.6],['הבוספורוס','the Bosphorus',41.12,29.07],['מצר הורמוז','the Strait of Hormuz',26.57,56.25],['באב אל־מנדב','Bab-el-Mandeb',12.58,43.33],
+    ['מצר מלאקה','the Strait of Malacca',2.5,101.2],['מצר דובר','the Strait of Dover',51.0,1.5],['מצר ברינג','the Bering Strait',65.75,-168.9],['מעבר דרייק','the Drake Passage',-58.0,-65.0],
+    ['מפרץ מקסיקו','the Gulf of Mexico',25.0,-90.0],['המפרץ הפרסי','the Persian Gulf',27.0,51.0],['הים האדום','the Red Sea',20.0,38.5],['הים השחור','the Black Sea',43.4,34.0],
+    ['הים הבלטי','the Baltic Sea',58.0,20.0],['הים האדריאטי','the Adriatic Sea',43.0,15.5],['הים האגאי','the Aegean Sea',39.0,25.0],['מפרץ הדסון','Hudson Bay',60.0,-85.0],
+    ['מפרץ בנגל','the Bay of Bengal',15.0,88.0],['ים יפן','the Sea of Japan',40.0,135.0],['מפרץ אילת','the Gulf of Aqaba',28.75,34.75],['הים הערבי','the Arabian Sea',15.0,64.0],
+    ['ים טסמן','the Tasman Sea',-40.0,160.0],['הים הקריבי','the Caribbean Sea',15.0,-75.0],['הים הצפוני','the North Sea',56.0,3.0],['מפרץ גינאה','the Gulf of Guinea',2.0,3.0],
+    ['אגם מישיגן','Lake Michigan',44.0,-87.0],['האגם הגדול של המלח','the Great Salt Lake',41.1,-112.5]]}
+  ,{he:'אתרים עתיקים', en:'Ancient sites', R:1500, places:[
+    ['פומפיי','Pompeii',40.749,14.485],['טרויה','Troy',39.957,26.239],['קנוסוס','Knossos',35.298,25.163],['דלפי','Delphi',38.482,22.501],
+    ['אפסוס','Ephesus',37.939,27.341],['פרספוליס','Persepolis',29.934,52.891],['בבל','Babylon',32.536,44.421],['מקדש כרנק','Karnak Temple',25.719,32.657],
+    ['אבו סימבל','Abu Simbel',22.337,31.626],['קרתגו','Carthage',36.853,10.323],['טאוטיווקאן','Teotihuacan',19.692,-98.844],['טיקאל','Tikal',17.222,-89.623],
+    ['קווי נסקה','the Nazca Lines',-14.739,-75.130],['מוהנג׳ו דארו','Mohenjo-daro',27.329,68.139],['צבא הטרקוטה','the Terracotta Army',34.385,109.279],['בורובודור','Borobudur',-7.608,110.204],
+    ['בגאן','Bagan',21.172,94.86],['זימבבואה הגדולה','Great Zimbabwe',-20.267,30.933],['לאליבלה','Lalibela',12.032,39.044],['תדמור','Palmyra',34.551,38.268],
+    ['גבקלי טפה','Göbekli Tepe',37.223,38.922],['ניוגריינג׳','Newgrange',53.695,-6.475],['חומת אדריאנוס','Hadrian\'s Wall',55.024,-2.292],['מערות אלורה','the Ellora Caves',20.026,75.179],['מסה ורדה','Mesa Verde',37.184,-108.489]]}
+  ,{he:'קצוות ופלאים', en:'Extremes and wonders', R:1500, places:[
+    ['הקוטב הצפוני','the North Pole',89.9,0.0],['הקוטב הדרומי','the South Pole',-89.9,0.0],['שקע צ׳לנג׳ר, הנקודה העמוקה בים','the Challenger Deep',11.35,142.2],['עמק המוות','Death Valley',36.46,-116.87],
+    ['אוימיאקון, היישוב הקר בעולם','Oymyakon, the coldest village',63.46,142.79],['מאוסינרם, המקום הגשום בעולם','Mawsynram, the wettest place',25.3,91.58],['אלרט, היישוב הצפוני בעולם','Alert, the northernmost settlement',82.5,-62.35],['פוארטו ויליאמס','Puerto Williams',-54.93,-67.61],
+    ['פוינט נמו, הרחוק מכל יבשה','Point Nemo',-48.88,-123.39],['נקודת האפס: קו המשווה וגריניץ׳','Null Island (0°, 0°)',0.0,0.0],['גריניץ׳','Greenwich',51.477,0.0],['קיריטימטי, הראשון לקבל את השנה החדשה','Kiritimati',1.87,-157.36],
+    ['אגם טנגניקה','Lake Tanganyika',-6.0,29.5],['הר צ׳ימבורסו','Mount Chimborazo',-1.469,-78.817],['קרקטואה','Krakatoa',-6.102,105.423],['הר וזוב','Mount Vesuvius',40.821,14.426],
+    ['הר אתנה','Mount Etna',37.751,14.993],['אגם סופיריור','Lake Superior',47.7,-87.5],['לב יער האמזונס','the heart of the Amazon',-3.5,-62.0],['טונגוסקה','Tunguska',60.89,101.9],
+    ['שער הגיהנום בדרוואזה','the Darvaza gas crater',40.252,58.44],['סלאר דה אויוני','Salar de Uyuni',-20.13,-67.49],['החור הכחול הגדול','the Great Blue Hole',17.316,-87.535]]}
+  ,{he:'בירות קשות', en:'Tricky capitals', R:900, places:[
+    ['אסטנה','Astana',51.169,71.449],['באקו','Baku',40.409,49.867],['טביליסי','Tbilisi',41.716,44.783],['ירוואן','Yerevan',40.179,44.499],
+    ['בישקק','Bishkek',42.875,74.570],['דושנבה','Dushanbe',38.560,68.774],['אשגבט','Ashgabat',37.960,58.326],['איסלאמאבאד','Islamabad',33.684,73.048],
+    ['נייפידאו','Naypyidaw',19.763,96.079],['ויינטיאן','Vientiane',17.976,102.633],['פנום פן','Phnom Penh',11.556,104.928],['טהימפו','Thimphu',27.472,89.639],
+    ['אבוג׳ה','Abuja',9.076,7.399],['יאמוסוקרו','Yamoussoukro',6.827,-5.289],['ואגאדוגו','Ouagadougou',12.371,-1.520],['במאקו','Bamako',12.639,-8.003],
+    ['ניאמיי','Niamey',13.512,2.112],['נג׳מנה','N\'Djamena',12.134,15.056],['קיגאלי','Kigali',-1.944,30.062],['קמפלה','Kampala',0.347,32.582],
+    ['לוסאקה','Lusaka',-15.388,28.323],['הררה','Harare',-17.829,31.052],['גבורונה','Gaborone',-24.629,25.923],['מאפוטו','Maputo',-25.969,32.573],
+    ['פרמריבו','Paramaribo',5.852,-55.204],['ג׳ורג׳טאון','Georgetown',6.801,-58.155],['טגוסיגלפה','Tegucigalpa',14.072,-87.192],['מנגואה','Managua',12.114,-86.236]]}
 ];
 const QTIME = 20, PASS = .5, QPER = 10;   /* 20 seconds a question; 10 places a round, drawn from the stage's pool; half the round's best possible score opens the next stage */
 
 /* ---------------- storage ---------------- */
 const store = { get(k, d){ try { const v = localStorage.getItem('geomania-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('geomania-' + k, JSON.stringify(v)); } catch(e){} } };
-let lang = store.get('lang', 'he'), style = store.get('style', 'political'), unlocked = store.get('unlocked', 1), bestStage = store.get('bestStage', {}), hs = store.get('hs', []);
+let lang = store.get('lang', 'he'), style = store.get('style', 'sat'), unlocked = store.get('unlocked', 1), bestStage = store.get('bestStage', {}), hs = store.get('hs', []);
 const L = () => T[lang];
 const $ = id => document.getElementById(id);
 
@@ -275,10 +323,45 @@ function trace(rings){
     gx.closePath();
   }
 }
+/* NASA Blue Marble (day) and Black Marble (night), public domain, painted onto the globe pixel by pixel */
+const TEX = {};
+function loadTex(kind){
+  if (TEX[kind]) return; TEX[kind] = 'loading';
+  const big = Math.max(innerWidth, innerHeight) * (devicePixelRatio || 1) > 1500, img = new Image();
+  img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(img, 0, 0);
+    TEX[kind] = {w:img.width, h:img.height, d:new Uint32Array(x.getImageData(0, 0, img.width, img.height).data.buffer)}; dirty = true; };
+  img.onerror = () => { TEX[kind] = null; };
+  img.src = kind + '-' + (big ? 4096 : 2048) + '.jpg';
+}
+let tbuf = null, tctx = null, timg = null, t32 = null;
+function drawTexture(tex, fast){
+  if (W < 2 || H < 2 || R < 2) return;
+  /* render the visible disc at a capped resolution (lower while the globe moves), then scale to the screen */
+  const s = Math.min(DPR, Math.sqrt((fast ? 170000 : 600000) / (W * H))), bw = Math.ceil(W * s), bh = Math.ceil(H * s);
+  if (!tbuf || tbuf.width !== bw || tbuf.height !== bh) { tbuf = document.createElement('canvas'); tbuf.width = bw; tbuf.height = bh; tctx = tbuf.getContext('2d'); timg = tctx.createImageData(bw, bh); t32 = new Uint32Array(timg.data.buffer); }
+  t32.fill(0);
+  const p0 = rot.lat * D2R, sp = Math.sin(p0), cp = Math.cos(p0), l0 = rot.lon, Rs = R * s, cx = bw / 2, cy = bh / 2, tw = tex.w, th = tex.h, td = tex.d, k = 1 / D2R;
+  const y0 = Math.max(0, Math.floor(cy - Rs)), y1 = Math.min(bh, Math.ceil(cy + Rs)), x0 = Math.max(0, Math.floor(cx - Rs)), x1 = Math.min(bw, Math.ceil(cx + Rs));
+  for (let y = y0; y < y1; y++) {
+    const v = -(y + .5 - cy) / Rs, vv = v * v, row = y * bw;
+    for (let x = x0; x < x1; x++) {
+      const u = (x + .5 - cx) / Rs, r2 = u * u + vv; if (r2 > 1) continue;
+      const z = Math.sqrt(1 - r2), lat = Math.asin(v * cp + z * sp) * k, lon = l0 + Math.atan2(u, z * cp - v * sp) * k;
+      let tx = ((lon + 180) / 360 * tw) | 0; tx %= tw; if (tx < 0) tx += tw;
+      let ty = ((90 - lat) / 180 * th) | 0; if (ty >= th) ty = th - 1; else if (ty < 0) ty = 0;
+      t32[row + x] = td[ty * tw + tx];
+    }
+  }
+  tctx.putImageData(timg, 0, 0); gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = 'high'; gx.drawImage(tbuf, 0, 0, W, H);
+}
+/* sharper borders (Natural Earth 1:50m) once the globe stops moving */
+let GEO50 = null; fetch('countries-50m.json').then(r => r.json()).then(d => { GEO50 = d; dirty = true; }).catch(() => {});
+let moving = false, wasMoving = false;
 const STY = {
   political:{sea:['#5FB4F0','#2D6FC0','#163E86'], land:['#F6D58A','#A8DB8F','#F3A6B9','#B7A6F0','#8FD3C9','#F7B98A','#E5E37E'], border:'rgba(255,255,255,.85)', grid:'rgba(255,255,255,.25)'},
-  night:{sea:['#0C1A3A','#081232','#030816'], land:['#1B2440'], border:null, grid:'rgba(120,160,255,.12)'},
-  plain:{sea:['#6CC3F2','#3584CC','#1B4C94'], land:['#8BC97A'], border:null, grid:'rgba(255,255,255,.22)'}
+  sat:{sea:['#1E4F8F','#0F2E66','#071A40'], land:['#6E8E4E'], border:'rgba(255,255,255,.55)', grid:'rgba(255,255,255,.12)', tex:'day'},
+  night:{sea:['#0C1A3A','#081232','#030816'], land:['#1B2440'], border:'rgba(140,170,255,.28)', grid:'rgba(120,160,255,.08)', tex:'night'},
+  plain:{sea:['#1E4F8F','#0F2E66','#071A40'], land:['#6E8E4E'], border:null, grid:null, tex:'day'}
 };
 function makeLayers(){
   const mk = () => { const c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR; const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return [c, x]; };
@@ -299,12 +382,18 @@ function draw(){
   const s = STY[style], cx = W / 2, cy = H / 2;
   gx.setTransform(DPR, 0, 0, DPR, 0, 0); gx.clearRect(0, 0, W, H); gx.drawImage(layers.u, 0, 0, W, H);
   gx.save(); gx.beginPath(); gx.arc(cx, cy, R, 0, 7); gx.clip();
-  gx.strokeStyle = s.grid; gx.lineWidth = 1;
-  const line = pts => { let on = false; gx.beginPath(); pts.forEach(q => { const p = proj(q[0], q[1]); if (p[2]) { on ? gx.lineTo(p[0], p[1]) : gx.moveTo(p[0], p[1]); on = true; } else on = false; }); gx.stroke(); };
+  const tex = s.tex && TEX[s.tex], fine = !moving && GEO50, countries = fine ? GEO50 : GEO.countries;
+  if (s.tex) loadTex(s.tex);
+  if (tex && tex !== 'loading') drawTexture(tex, moving);
+  else if (s.tex) countries.forEach(c => { trace(c.r); gx.fillStyle = s.land[0]; gx.fill(); });
+  gx.strokeStyle = s.grid || 'transparent'; gx.lineWidth = 1;
+  const line = pts => { if (!s.grid) return; let on = false; gx.beginPath(); pts.forEach(q => { const p = proj(q[0], q[1]); if (p[2]) { on ? gx.lineTo(p[0], p[1]) : gx.moveTo(p[0], p[1]); on = true; } else on = false; }); gx.stroke(); };
   for (let lo = -180; lo < 180; lo += 20) { const p = []; for (let la = -90; la <= 90; la += 4) p.push([lo, la]); line(p); }
   for (let la = -80; la <= 80; la += 20) { const p = []; for (let lo = -180; lo <= 180; lo += 4) p.push([lo, la]); line(p); }
-  GEO.countries.forEach(c => { trace(c.r); gx.fillStyle = s.land[c.c % s.land.length]; gx.fill(); if (s.border) { gx.strokeStyle = s.border; gx.lineWidth = .8; gx.stroke(); } });
-  if (style === 'night') {   /* city lights */
+  if (!s.tex) countries.forEach(c => { trace(c.r); gx.fillStyle = s.land[c.c % s.land.length]; gx.fill(); if (s.border) { gx.strokeStyle = s.border; gx.lineWidth = .8; gx.stroke(); } });
+  else if (s.border) { gx.strokeStyle = s.border; gx.lineWidth = .7; countries.forEach(c => { trace(c.r); gx.stroke(); }); }
+  if (flight) drawFlight();
+  if (style === 'night' && !(tex && tex !== 'loading')) {   /* city lights until the NASA image arrives */
     gx.globalCompositeOperation = 'lighter';
     for (const [lo, la, w] of GEO.lights) { const p = proj(lo, la); if (!p[2]) continue; const r = (1.2 + w * 3.5) * Math.sqrt(zoom); const g = gx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 2.4); g.addColorStop(0, 'rgba(255,225,140,' + (.55 + w * .4) + ')'); g.addColorStop(1, 'rgba(255,180,60,0)'); gx.fillStyle = g; gx.fillRect(p[0] - r * 2.4, p[1] - r * 2.4, r * 4.8, r * 4.8); }
     gx.globalCompositeOperation = 'source-over';
@@ -312,6 +401,40 @@ function draw(){
   if (reveal) drawReveal();
   gx.restore();
   gx.drawImage(layers.o, 0, 0, W, H);
+}
+/* a plane flies from the finished stage to the next one */
+let flight = null;
+function centre(places){ let x = 0, y = 0, z = 0; places.forEach(p => { const a = p[2] * D2R, b = p[3] * D2R; x += Math.cos(a) * Math.cos(b); y += Math.cos(a) * Math.sin(b); z += Math.sin(a); }); return [Math.atan2(y, x) / D2R, Math.atan2(z, Math.hypot(x, y)) / D2R]; }
+function gc(A, B, f){ const v = q => [Math.cos(q[1] * D2R) * Math.cos(q[0] * D2R), Math.cos(q[1] * D2R) * Math.sin(q[0] * D2R), Math.sin(q[1] * D2R)], a = v(A), b = v(B);
+  const om = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) || 1e-6, s1 = Math.sin((1 - f) * om) / Math.sin(om), s2 = Math.sin(f * om) / Math.sin(om);
+  const x = s1 * a[0] + s2 * b[0], y = s1 * a[1] + s2 * b[1], z = s1 * a[2] + s2 * b[2]; return [Math.atan2(y, x) / D2R, Math.asin(z / Math.hypot(x, y, z)) / D2R]; }
+function drawFlight(){
+  const f = Math.min(1, Math.max(0, (flight.t - .6) / 2.2)), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+  gx.setLineDash([6, 6]); gx.strokeStyle = 'rgba(255,220,120,.95)'; gx.lineWidth = 3; gx.beginPath(); let on = false;
+  for (let i = 0; i <= 80; i++) { const q = gc(flight.a, flight.b, i / 80 * e), p = proj(q[0], q[1]); if (p[2]) { on ? gx.lineTo(p[0], p[1]) : gx.moveTo(p[0], p[1]); on = true; } else on = false; }
+  gx.stroke(); gx.setLineDash([]);
+  [flight.a, flight.b].forEach((q, i) => { const p = proj(q[0], q[1]); if (!p[2]) return; gx.fillStyle = i ? '#3FD68A' : '#FFC93C'; gx.strokeStyle = '#fff'; gx.lineWidth = 2; gx.beginPath(); gx.arc(p[0], p[1], 7 + (i && f >= 1 ? 3 * Math.sin(flight.t * 8) : 0), 0, 7); gx.fill(); gx.stroke(); });
+  const q = gc(flight.a, flight.b, e), q2 = gc(flight.a, flight.b, Math.min(1, e + .01)), p = proj(q[0], q[1]), p2 = proj(q2[0], q2[1]);
+  if (p[2]) { gx.save(); gx.translate(p[0], p[1] - 6 - Math.sin(e * Math.PI) * 18); gx.rotate(Math.atan2(p2[1] - p[1], p2[0] - p[0])); gx.font = '30px sans-serif'; gx.textAlign = 'center'; gx.textBaseline = 'middle'; gx.fillText('✈️', 0, 0); gx.restore(); }
+}
+/* fireworks on their own canvas */
+const fx = $('fx'), fxc = fx.getContext('2d'); let sparks = [], fxRaf = 0;
+function firework(x, y){ const hue = Math.random() * 360; for (let i = 0; i < 70; i++) { const a = Math.random() * 6.28, v = 2 + Math.random() * 5; sparks.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:0, max:50 + Math.random() * 30, c:'hsl(' + (hue + Math.random() * 40) + ',100%,' + (60 + Math.random() * 20) + '%)'}); } tone(180 + Math.random() * 80, .3, {type:'sine', to:60, vol:.05}); tone(1200 + Math.random() * 600, .25, {at:.05, vol:.03}); if (!fxRaf) fxRaf = requestAnimationFrame(fxStep); }
+function fxStep(){ const d = Math.min(2, devicePixelRatio || 1); if (fx.width !== innerWidth * d) { fx.width = innerWidth * d; fx.height = innerHeight * d; } fxc.setTransform(d, 0, 0, d, 0, 0);
+  fxc.globalCompositeOperation = 'destination-out'; fxc.fillStyle = 'rgba(0,0,0,.22)'; fxc.fillRect(0, 0, innerWidth, innerHeight); fxc.globalCompositeOperation = 'lighter';
+  sparks = sparks.filter(s => ++s.life < s.max); sparks.forEach(s => { s.vy += .06; s.vx *= .985; s.vy *= .985; s.x += s.vx; s.y += s.vy; fxc.globalAlpha = 1 - s.life / s.max; fxc.fillStyle = s.c; fxc.beginPath(); fxc.arc(s.x, s.y, 2.2, 0, 7); fxc.fill(); });
+  fxc.globalAlpha = 1; fxc.globalCompositeOperation = 'source-over';
+  fxRaf = sparks.length ? requestAnimationFrame(fxStep) : (fxc.clearRect(0, 0, innerWidth, innerHeight), 0); }
+function celebrate(from, to, rankUp, done){
+  const l = L(), a = centre(STAGES[from].places), b = to < STAGES.length ? centre(STAGES[to].places) : a;
+  ['res', 'cross', 'qbar', 'zoomBox', 'dropBox'].forEach(id => show(id, false));
+  anim = {from:{...rot}, to:{lon:a[0], lat:Math.max(-60, Math.min(60, a[1]))}, t:0, d:.8, z0:zoom, z1:1};
+  setTimeout(() => { if (to < STAGES.length) { flight = {a, b, t:0}; const mid = gc(a, b, .5); anim = {from:{...rot}, to:{lon:mid[0], lat:Math.max(-60, Math.min(60, mid[1]))}, t:0, d:2.8, z0:zoom, z1:Math.max(.8, Math.min(1.6, 1))}; } }, 800);
+  const c = $('cel'); c.hidden = false;
+  c.innerHTML = '<div class="celtxt"><span>' + (to < STAGES.length ? l.unlocked : l.allDone) + '</span><b>' + (to < STAGES.length ? (to + 1) + '. ' + STAGES[to][lang] : '🌍') + '</b>' + (rankUp !== null ? '<em>' + l.newRank + ': ' + RANKS[lang][rankUp] + '</em>' : '') + '<small>' + l.tap + '</small></div>';
+  sfx.win(); let n = 0; const iv = setInterval(() => { firework(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .45)); if (++n > 8) clearInterval(iv); }, 380);
+  const finish = () => { if (c.hidden) return; clearInterval(iv); c.hidden = true; flight = null; done(); };
+  c.onclick = finish; setTimeout(finish, 5200);
 }
 function drawReveal(){
   const {guess, ans} = reveal, t = Math.min(1, reveal.t / .8);
@@ -337,6 +460,9 @@ function loop(now){
   else if (game.state === 'menu') { rot.lon += dt * 4; dirty = true; }
   if (reveal) { reveal.t += dt; dirty = true; }
   if (game.state === 'q') tickTimer(dt);
+  if (flight) { flight.t += dt; dirty = true; }
+  moving = !!(drag || pinch || anim || flight || Math.abs(vel.lon) > .01 || Math.abs(vel.lat) > .01 || game.state === 'menu');
+  if (wasMoving && !moving) dirty = true; wasMoving = moving;
   if (W !== innerWidth || H !== innerHeight) dirty = true;
   if (dirty) { try { draw(); dirty = false; } catch(e){ console.warn(e); } }
   requestAnimationFrame(loop);
@@ -369,7 +495,7 @@ function renderMenu(){
   let h = '<h1 class="logo ' + (lang === 'he' ? 'he' : '') + '">' + l.title + '</h1><p class="sub">' + l.sub + '</p>';
   h += '<div class="lbl">' + l.stages + '</div><div class="stages">' + STAGES.map((s, i) => { const lock = i + 1 > unlocked, b = bestStage[i] || 0, st = b ? (b >= stageMax(i) * .8 ? 3 : b >= stageMax(i) * .65 ? 2 : 1) : 0;
     return '<button class="stg' + (lock ? ' lock' : '') + '" data-s="' + i + '"' + (lock ? ' disabled' : '') + '><b>' + (i + 1) + '. ' + s[lang] + '</b><span>' + (lock ? '🔒 ' + l.locked : (b ? l.score + ': <span class="num">' + b + '</span>' : s.places.length + ' ' + l.places)) + '</span><span class="st">' + '★'.repeat(st) + '<span style="opacity:.25">' + '★'.repeat(3 - st) + '</span></span></button>'; }).join('') + '</div>';
-  h += '<div class="lbl">' + l.map + '</div><div class="seg">' + ['political', 'night', 'plain'].map(k => '<button data-style="' + k + '" aria-pressed="' + (style === k) + '">' + l[k] + '</button>').join('') + '</div>';
+  h += '<div class="lbl">' + l.map + '</div><div class="seg">' + ['sat', 'political', 'night', 'plain'].map(k => '<button data-style="' + k + '" aria-pressed="' + (style === k) + '">' + l[k] + '</button>').join('') + '</div>';
   h += '<div class="lbl">' + l.lang + '</div><div class="seg"><button data-lang="he" aria-pressed="' + (lang === 'he') + '">עברית</button><button data-lang="en" aria-pressed="' + (lang === 'en') + '">English</button></div>';
   h += '<button class="btn gold" id="playBtn">' + l.play + '</button>';
   h += '<div class="lbl">🏆 ' + l.hs + '</div>' + (hs.length ? '<table class="hs">' + hs.slice(0, 10).map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(r.n) + '</td><td>' + RANKS[lang][r.r] + '</td><td class="n">' + r.s + '</td></tr>').join('') + '</table>' : '<p class="sub">' + l.none + '</p>');
@@ -381,7 +507,8 @@ function renderMenu(){
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 function startStage(s){
-  game.stage = s; game.i = 0; game.score = 0; game.results = [];
+  game.stage = s; game.i = 0; game.score = 0; game.results = []; game.celebrated = false; flight = null;
+  game.rankAtStart = rankOf(Object.values(bestStage).reduce((a, b) => a + b, 0));
   const miss = store.get('miss', {}), pool = STAGES[s].places.slice().sort(() => Math.random() - .5);
   const back = pool.filter(p => miss[p[1]]).slice(0, 3);
   game.qs = [...back, ...pool.filter(p => !back.includes(p))].slice(0, QPER).sort(() => Math.random() - .5);
@@ -431,11 +558,16 @@ function dropTarget(timeUp){
 function nextQ(){ if (game.state !== 'r') return; game.i++; if (game.i < game.qs.length) askQ(); else endStage(); }
 function rankOf(total){ const max = STAGES.reduce((a, s, i) => a + stageMax(i), 0), f = total / max; return f >= .7 && unlocked > STAGES.length ? 4 : f >= .5 ? 3 : f >= .3 ? 2 : f >= .12 ? 1 : 0; }
 function endStage(){
+  if (game.state === 'end' && !game.celebrated) return;
   game.state = 'end'; reveal = null; ['res', 'cross', 'qbar', 'zoomBox', 'dropBox'].forEach(id => show(id, false));
   const l = L(), s = game.stage, max = stageMax(s), passed = game.score >= max * PASS;
   if (game.score > (bestStage[s] || 0)) { bestStage[s] = game.score; store.set('bestStage', bestStage); }
-  if (passed && unlocked < s + 2) { unlocked = s + 2; store.set('unlocked', unlocked); }
+  const before = rankOf(Object.values(bestStage).reduce((a, b) => a + b, 0) - (game.score > (bestStage[s] || 0) ? 0 : 0));
+  const opened = passed && unlocked < s + 2;
+  if (opened) { unlocked = s + 2; store.set('unlocked', unlocked); }
   const total = Object.values(bestStage).reduce((a, b) => a + b, 0), rk = rankOf(total);
+  if (opened && !game.celebrated) { game.celebrated = true; celebrate(s, s + 1, rk > (game.rankAtStart ?? rk) ? rk : null, () => { game.state = 'r'; endStage(); }); return; }
+  game.celebrated = false;
   const qualifies = game.score > 0 && (hs.length < 10 || game.score > hs[hs.length - 1].s);
   passed ? sfx.win() : sfx.bad();
   let h = '<h2 class="logo ' + (lang === 'he' ? 'he' : '') + '" style="font-size:40px">' + l.stageDone + '</h2><div class="big num" style="font:700 54px var(--display);color:var(--gold)">' + game.score + '</div>';
