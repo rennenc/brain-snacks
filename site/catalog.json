@@ -146,6 +146,29 @@
       "summary": "A map jigsaw: drag each district, continent or country into its place, and a card shows its capital and a fun fact. Four flat maps (Israel's districts, the continents, South America, Europe) and two levels on a spinning 3D globe (the continents, and the world's largest countries plus Greenland and Israel). Easy mode shows the borders; challenge mode shows only the coastline."
     },
     {
+      "id": "geomania",
+      "kind": "game",
+      "title": "גאו-מאניה",
+      "title_en": "GeoMania",
+      "path": "games/geomania/",
+      "ages": [
+        9,
+        99
+      ],
+      "languages": [
+        "he",
+        "en"
+      ],
+      "skills": [
+        "locating places on a globe",
+        "world capitals, cities, landmarks and natural wonders",
+        "estimating distance on Earth"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/games/geomania.md",
+      "summary": "A web remake of GeoMania, the 2009 Hebrew iPhone geography trivia game by Tritap. Each question names a place; spin the 3D globe, put the crosshair exactly on it and drop the target. Accuracy and speed score; 5 stages of 12 places, political / night-satellite / borderless maps, a high-score table and the rank 'the Crazy Geographer'. Hebrew and English."
+    },
+    {
       "id": "flying-paper-lab",
       "kind": "lesson",
       "title": "מעבדת הנייר המעופף",

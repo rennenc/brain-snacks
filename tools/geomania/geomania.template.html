@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>גאו-מאניה</title>
+<meta name="description" content="גאו-מאניה: טריוויה גיאוגרפית על כדור הארץ. מסובבים את הגלובוס, שמים את המטרה בדיוק על המקום, ומקבלים נקודות על דיוק ומהירות. בעברית ובאנגלית.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Rubik:wght@500;700;800&display=swap">
+<style>
+/* Layout: a 2009 iPhone game reborn. The Earth floats in deep space and fills the screen; a fixed crosshair sits in the middle; the question is a glass bar on top, the "drop the target" button at the bottom. */
+:root{
+  --space:#050A1E; --space2:#101B44; --ink:#EAF1FF; --soft:#9DB0D8; --glass:rgba(14,24,58,.72); --line:rgba(150,190,255,.25);
+  --gold:#FFC93C; --gold2:#D69A00; --red:#FF4D5E; --green:#3FD68A; --cyan:#5CE1FF;
+  --display:"Fredoka","Rubik",ui-rounded,system-ui,sans-serif;
+  --text:"Rubik","Arial Hebrew",ui-rounded,system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0; height:100%; overflow:hidden; background:radial-gradient(circle at 50% 40%, var(--space2), var(--space) 70%); color:var(--ink); font-family:var(--text); -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:none}
+[hidden]{display:none!important}
+button{font-family:var(--text); color:inherit; cursor:pointer; border:0; touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cyan); outline-offset:3px; border-radius:12px}
+#stars{position:fixed; inset:0; width:100%; height:100%}
+#globe{position:fixed; inset:0; width:100%; height:100%; touch-action:none}
+.home{position:fixed; z-index:30; top:max(10px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right)); background:rgba(255,255,255,.92); color:#2E3A55; text-decoration:none; border-radius:999px; padding:8px 14px; font:700 14px var(--text); box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.top{position:fixed; z-index:20; top:max(10px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left)); display:flex; gap:6px}
+.pill{background:var(--glass); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font:700 15px var(--text); backdrop-filter:blur(8px); display:flex; align-items:center; gap:6px; min-height:38px}
+.iconb{width:38px; height:38px; padding:0; justify-content:center}
+.iconb svg{width:19px; height:19px; fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.num{font-family:var(--display); direction:ltr; unicode-bidi:isolate}
+
+/* question bar */
+.qbar{position:fixed; z-index:15; left:50%; top:calc(max(10px,env(safe-area-inset-top)) + 54px); transform:translateX(-50%); width:min(560px, calc(100vw - 24px)); background:var(--glass); border:1px solid var(--line); border-radius:22px; padding:10px 16px 12px; backdrop-filter:blur(10px); text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.qbar small{display:flex; justify-content:space-between; font:700 13px var(--text); color:var(--soft)}
+.qbar b{display:block; font:800 clamp(22px,5.5vw,32px)/1.15 var(--text); margin:2px 0 8px}
+.qbar b span{color:var(--gold)}
+.timer{height:8px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden}
+.timer i{display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--green),var(--gold),var(--red)); background-size:300% 100%; border-radius:99px}
+.qbar.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:translateX(-50%) scale(.8); opacity:0}}
+
+/* crosshair */
+.cross{position:fixed; z-index:12; left:50%; top:50%; width:64px; height:64px; transform:translate(-50%,-50%); pointer-events:none; filter:drop-shadow(0 0 6px rgba(0,0,0,.6))}
+.cross circle, .cross path{fill:none; stroke:var(--gold); stroke-width:2.5}
+.cross .dot{fill:var(--red); stroke:#fff; stroke-width:1.5}
+.cross.pulse{animation:cpulse 1.6s ease-in-out infinite}
+@keyframes cpulse{50%{transform:translate(-50%,-50%) scale(1.12)}}
+
+/* bottom */
+.bottom{position:fixed; z-index:15; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:10px; align-items:center}
+.drop{background:linear-gradient(180deg,#FFD866,var(--gold)); color:#2A1D00; font:800 22px var(--text); border-radius:999px; padding:14px 34px; box-shadow:0 6px 0 var(--gold2), 0 10px 24px rgba(0,0,0,.4); display:flex; align-items:center; gap:8px}
+.drop:active{transform:translateY(3px); box-shadow:0 3px 0 var(--gold2)}
+.zoom{position:fixed; z-index:15; left:max(12px,env(safe-area-inset-left)); bottom:max(90px, calc(env(safe-area-inset-bottom) + 90px)); display:flex; flex-direction:column; gap:6px}
+
+/* result card */
+.res{position:fixed; z-index:18; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(460px, calc(100vw - 24px)); background:var(--glass); border:1px solid var(--line); border-radius:24px; padding:14px 18px; backdrop-filter:blur(10px); text-align:center; display:flex; flex-direction:column; gap:8px; animation:up .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes up{from{transform:translateX(-50%) translateY(40px); opacity:0}}
+.res .big{font:700 38px/1 var(--display); color:var(--gold)}
+.res .row3{display:flex; justify-content:center; gap:14px; font-size:14px; color:var(--soft); flex-wrap:wrap}
+.res .row3 b{display:block; font:700 20px var(--display); color:var(--ink)}
+.res .msg{font:800 20px var(--text)}
+.btn{background:var(--cyan); color:#04203A; font:800 18px var(--text); border-radius:999px; padding:11px 26px; box-shadow:0 5px 0 #2A9CC0}
+.btn:active{transform:translateY(3px); box-shadow:0 2px 0 #2A9CC0}
+.btn.gold{background:var(--gold); color:#2A1D00; box-shadow:0 5px 0 var(--gold2)}
+.btn.ghost{background:rgba(255,255,255,.12); color:var(--ink); box-shadow:none; border:1px solid var(--line)}
+
+/* screens */
+.screen{position:fixed; inset:0; z-index:25; display:flex; align-items:center; justify-content:center; padding:calc(max(12px,env(safe-area-inset-top)) + 52px) 14px max(14px,env(safe-area-inset-bottom)); overflow-y:auto; background:rgba(3,7,20,.35)}
+.card{background:var(--glass); border:1px solid var(--line); border-radius:28px; padding:22px 22px; width:min(520px,100%); display:flex; flex-direction:column; gap:12px; align-items:center; text-align:center; backdrop-filter:blur(12px); margin:auto; box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.logo{font:700 clamp(46px,12vw,72px)/1 var(--display); margin:0; letter-spacing:.01em; background:linear-gradient(180deg,#FFE58A,#FFB020 60%,#FF7A3C); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.logo.he{font-family:var(--text); font-weight:800}
+.sub{margin:0; color:var(--soft); font-size:16px; line-height:1.5; max-width:30em}
+.stages{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; width:100%}
+.stg{background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:18px; padding:10px; text-align:right; display:flex; flex-direction:column; gap:2px}
+.stg b{font:800 16px var(--text)}
+.stg span{font-size:12px; color:var(--soft)}
+.stg .st{color:var(--gold); letter-spacing:2px; font-size:15px}
+.stg.lock{opacity:.4; cursor:default}
+.stg:not(.lock):hover{background:rgba(255,255,255,.12)}
+.seg{display:flex; gap:4px; background:rgba(255,255,255,.08); border-radius:999px; padding:4px; flex-wrap:wrap; justify-content:center}
+.seg button{background:transparent; color:var(--soft); border-radius:999px; padding:7px 12px; font:700 14px var(--text)}
+.seg button[aria-pressed="true"]{background:var(--cyan); color:#04203A}
+.lbl{font:700 13px var(--text); color:var(--soft); margin-bottom:-6px}
+table.hs{width:100%; border-collapse:collapse; font-size:15px}
+table.hs td{padding:5px 6px; border-bottom:1px solid var(--line)}
+table.hs td.n{font-family:var(--display); text-align:left; direction:ltr}
+table.hs tr.me td{color:var(--gold); font-weight:800}
+.rank{font:800 22px var(--text); color:var(--gold)}
+input.name{background:rgba(255,255,255,.1); border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:9px 12px; font:700 17px var(--text); width:min(240px,100%); text-align:center}
+.credit{position:fixed; z-index:5; left:8px; bottom:4px; font-size:10px; color:rgba(255,255,255,.35); pointer-events:none}
+@media (max-width:520px){ .drop{font-size:19px; padding:12px 26px} .qbar{top:calc(max(10px,env(safe-area-inset-top)) + 50px)} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important} }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="globe" aria-label="Earth"></canvas>
+<a class="home" href="../../" id="homeLink">→ כל המשחקים והשיעורים</a>
+<div class="top">
+  <div class="pill" id="scorePill" hidden>★ <span class="num" id="scoreN">0</span></div>
+  <div class="pill" id="qPill" hidden><span class="num" id="qN">1/12</span></div>
+  <button class="pill iconb" id="sndBtn" aria-label="sound"></button>
+</div>
+<svg class="cross" id="cross" viewBox="0 0 64 64" hidden aria-hidden="true"><circle cx="32" cy="32" r="18"/><path d="M32 4v16M32 44v16M4 32h16M44 32h16"/><circle class="dot" cx="32" cy="32" r="4"/></svg>
+<div class="qbar" id="qbar" hidden><small><span id="qStage"></span><span id="qTime" class="num"></span></small><b id="qText"></b><div class="timer"><i id="timerBar"></i></div></div>
+<div class="zoom" id="zoomBox" hidden>
+  <button class="pill iconb" id="zIn" aria-label="zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="pill iconb" id="zOut" aria-label="zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+</div>
+<div class="bottom" id="dropBox" hidden><button class="drop" id="dropBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1D00" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span id="dropTxt"></span></button></div>
+<div class="res" id="res" hidden></div>
+<div class="credit">Natural Earth · public domain</div>
+
+<div class="screen" id="menu"><div class="card" id="menuCard"></div></div>
+<div class="screen" id="end" hidden><div class="card" id="endCard"></div></div>
+
+<script>
+const GEO = __GEODATA__;
+/* ---------------- text, Hebrew and English ---------------- */
+const T = {
+  he:{title:'גאו-מאניה', sub:'טריוויה גיאוגרפית על כדור הארץ. בכל סיבוב שאלה על מקום אחר: מסובבים את הגלובוס, שמים את המטרה בדיוק על המקום, ולוחצים "כאן!". דיוק וזריזות מזכים ביותר נקודות.',
+      play:'למשחק', map:'סגנון מפה', political:'מפה מדינית', night:'צילום לילה', plain:'בלי גבולות', lang:'שפה', stages:'שלבים', hs:'טבלת השיאים', none:'עוד אין שיאים',
+      where:'איפה ', q:'שאלה', drop:'כאן!', next:'לשאלה הבאה', km:'ק״מ', dist:'מרחק', acc:'דיוק', speed:'מהירות', total:'סה״כ',
+      perfect:'בול! 🎯', great:'מעולה!', good:'יפה!', ok:'קרוב...', far:'רחוק מאוד', timeup:'נגמר הזמן!', stageDone:'סיימתם את השלב', score:'ניקוד',
+      passed:'השלב הבא נפתח!', failed:'צריך לפחות ', failed2:' נקודות כדי לפתוח את השלב הבא', again:'שוב', nextStage:'לשלב הבא', menu:'לתפריט', name:'השם שלכם לטבלה', save:'שמירה',
+      newHigh:'נכנסתם לטבלת השיאים!', rank:'הדרגה שלכם', locked:'נעול', stars:'כוכבים', home:'→ כל המשחקים והשיעורים', pinchHint:'גוררים כדי לסובב · צובטים או + / − כדי להתקרב'},
+  en:{title:'GeoMania', sub:'Geography trivia on planet Earth. Every round asks about a different place: spin the globe, put the target exactly on it and press "Here!". Accuracy and speed score the most points.',
+      play:'Play', map:'Map style', political:'Political', night:'Night satellite', plain:'No borders', lang:'Language', stages:'Stages', hs:'High scores', none:'No high scores yet',
+      where:'Where is ', q:'Question', drop:'Here!', next:'Next question', km:'km', dist:'Distance', acc:'Accuracy', speed:'Speed', total:'Total',
+      perfect:'Bullseye! 🎯', great:'Excellent!', good:'Nice!', ok:'Close...', far:'Way off', timeup:"Time's up!", stageDone:'Stage complete', score:'Score',
+      passed:'Next stage unlocked!', failed:'You need at least ', failed2:' points to unlock the next stage', again:'Again', nextStage:'Next stage', menu:'Menu', name:'Your name for the table', save:'Save',
+      newHigh:'You made the high-score table!', rank:'Your rank', locked:'Locked', stars:'stars', home:'All games and lessons ←', pinchHint:'Drag to spin · pinch or + / − to zoom'}
+};
+const RANKS = {he:['תייר מתחיל','מטייל','נווט','חוקר עולמות','הגיאוגרף המטורף'], en:['Beginner tourist','Traveller','Navigator','World explorer','The Crazy Geographer']};
+/* ---------------- the places: [hebrew, english, lat, lon] ---------------- */
+const STAGES = [
+  {he:'ערים בירות', en:'Capitals', R:2500, places:[
+    ['ירושלים','Jerusalem',31.778,35.235],['פריז','Paris',48.857,2.352],['לונדון','London',51.507,-0.128],['רומא','Rome',41.903,12.496],
+    ['מדריד','Madrid',40.417,-3.704],['קהיר','Cairo',30.044,31.236],['מוסקבה','Moscow',55.756,37.617],['טוקיו','Tokyo',35.676,139.650],
+    ['וושינגטון','Washington, D.C.',38.907,-77.037],['קנברה','Canberra',-35.281,149.130],['אתונה','Athens',37.984,23.728],['בייג׳ינג','Beijing',39.904,116.407]]},
+  {he:'אתרים מפורסמים', en:'Famous landmarks', R:1800, places:[
+    ['פסל החירות','the Statue of Liberty',40.689,-74.045],['הפירמידות של גיזה','the Pyramids of Giza',29.979,31.134],['טאג׳ מהאל','the Taj Mahal',27.175,78.042],
+    ['מאצ׳ו פיצ׳ו','Machu Picchu',-13.163,-72.545],['פסל ישו הגואל בריו','Christ the Redeemer',-22.952,-43.211],['פטרה','Petra',30.329,35.444],
+    ['הר האוורסט','Mount Everest',27.988,86.925],['מפלי הניאגרה','Niagara Falls',43.096,-79.038],['הגרנד קניון','the Grand Canyon',36.107,-112.113],
+    ['סטונהנג׳','Stonehenge',51.179,-1.826],['מגדל אייפל','the Eiffel Tower',48.858,2.294],['בית האופרה של סידני','the Sydney Opera House',-33.857,151.215]]},
+  {he:'ערים בעולם', en:'World cities', R:1500, places:[
+    ['ונציה','Venice',45.441,12.316],['בואנוס איירס','Buenos Aires',-34.604,-58.382],['קייפטאון','Cape Town',-33.925,18.424],['מומבאי','Mumbai',19.076,72.878],
+    ['בנגקוק','Bangkok',13.756,100.502],['איסטנבול','Istanbul',41.008,28.978],['מקסיקו סיטי','Mexico City',19.433,-99.133],['לוס אנג׳לס','Los Angeles',34.052,-118.244],
+    ['טורונטו','Toronto',43.653,-79.383],['דובאי','Dubai',25.205,55.271],['סינגפור','Singapore',1.352,103.820],['רייקיאוויק','Reykjavik',64.147,-21.942]]},
+  {he:'איים ופלאי טבע', en:'Islands and natural wonders', R:1300, places:[
+    ['מדגסקר','Madagascar',-18.767,46.869],['הוואי','Hawaii',19.6,-155.5],['איי גלפגוס','the Galápagos Islands',-0.777,-91.142],['הר קילימנג׳רו','Mount Kilimanjaro',-3.068,37.356],
+    ['ים המלח','the Dead Sea',31.5,35.5],['אגם באיקל','Lake Baikal',53.5,108.2],['גרינלנד','Greenland',72.0,-40.0],['מפלי ויקטוריה','Victoria Falls',-17.925,25.857],
+    ['ברמודה','Bermuda',32.307,-64.751],['האיים המלדיביים','the Maldives',3.2,73.22],['הר פוג׳י','Mount Fuji',35.361,138.727],['איסלנד','Iceland',64.9,-18.6]]},
+  {he:'לגיאוגרפים מטורפים', en:'For crazy geographers', R:1000, places:[
+    ['תעלת פנמה','the Panama Canal',9.08,-79.68],['איי פוקלנד','the Falkland Islands',-51.8,-59.5],['העיר האסורה','the Forbidden City',39.916,116.397],
+    ['טימבוקטו','Timbuktu',16.766,-3.003],['אי הפסחא','Easter Island',-27.113,-109.35],['אולן בטור','Ulaanbaatar',47.886,106.906],['קטמנדו','Kathmandu',27.717,85.324],
+    ['טסמניה','Tasmania',-42.0,146.6],['כף הורן','Cape Horn',-55.98,-67.27],['שפיצברגן','Svalbard',78.2,15.6],['איי סיישל','the Seychelles',-4.68,55.49],['בורה בורה','Bora Bora',-16.5,-151.74]]}
+];
+const QTIME = 20, PASS = .5;   /* 20 seconds a question; half the stage's best possible score opens the next stage */
+
+/* ---------------- storage ---------------- */
+const store = { get(k, d){ try { const v = localStorage.getItem('geomania-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('geomania-' + k, JSON.stringify(v)); } catch(e){} } };
+let lang = store.get('lang', 'he'), style = store.get('style', 'political'), unlocked = store.get('unlocked', 1), bestStage = store.get('bestStage', {}), hs = store.get('hs', []);
+const L = () => T[lang];
+const $ = id => document.getElementById(id);
+
+/* ---------------- sound ---------------- */
+let AC = null, muted = store.get('muted', false);
+function tone(f, d, o = {}){ if (muted) return; try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch(e){ return; }
+  const t = AC.currentTime + (o.at || 0), g = AC.createGain(), s = AC.createOscillator(); s.type = o.type || 'triangle'; s.frequency.setValueAtTime(f, t); if (o.to) s.frequency.exponentialRampToValueAtTime(o.to, t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o.vol ?? .08, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(g).connect(AC.destination); s.start(t); s.stop(t + d + .03); }
+const sfx = { drop(){ tone(220, .25, {type:'sine', to:110, vol:.12}); tone(880, .08, {at:.02, vol:.05}); }, good(k){ [523, 659, 784, 1047].slice(0, 1 + k).forEach((f, i) => tone(f, .16, {at:i * .07})); }, bad(){ tone(260, .3, {type:'square', to:160, vol:.04}); }, tick(){ tone(1200, .03, {vol:.03}); }, click(){ tone(900, .04, {vol:.05}); }, win(){ [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, .25, {at:i * .09, vol:.09})); } };
+const SPK = m => m ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+$('sndBtn').innerHTML = SPK(muted); $('sndBtn').onclick = () => { muted = !muted; store.set('muted', muted); $('sndBtn').innerHTML = SPK(muted); sfx.click(); };
+
+/* ---------------- the globe ---------------- */
+const D2R = Math.PI / 180, cv = $('globe'), gx = cv.getContext('2d'), sv = $('stars'), sx = sv.getContext('2d');
+let W = 0, H = 0, DPR = 1, R = 0, zoom = 1, rot = {lon:35, lat:25}, vel = {lon:0, lat:0}, anim = null, dirty = true, layers = null;
+function size(){
+  W = innerWidth; H = innerHeight; DPR = Math.min(2, devicePixelRatio || 1, Math.sqrt(2200000 / Math.max(1, W * H)));
+  cv.width = W * DPR; cv.height = H * DPR; sv.width = W * DPR; sv.height = H * DPR;
+  R = Math.min(W, H) * .4 * zoom; layers = null; dirty = true; drawStars();
+}
+function drawStars(){ sx.setTransform(DPR, 0, 0, DPR, 0, 0); sx.clearRect(0, 0, W, H); let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 260; i++) { sx.fillStyle = 'rgba(255,255,255,' + (.2 + r() * .7) + ')'; sx.beginPath(); sx.arc(r() * W, r() * H, r() * 1.4, 0, 7); sx.fill(); } }
+addEventListener('resize', size);
+function proj(lon, lat){
+  const l = (lon - rot.lon) * D2R, p = lat * D2R, p0 = rot.lat * D2R;
+  const cosc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
+  let x = Math.cos(p) * Math.sin(l), y = Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l);
+  const vis = cosc >= 0; if (!vis) { const n = Math.hypot(x, y) || 1; x /= n; y /= n; }
+  return [W / 2 + x * R, H / 2 - y * R, vis];
+}
+function inv(px, py){
+  const x = (px - W / 2) / R, y = -(py - H / 2) / R, rho = Math.hypot(x, y); if (rho > 1) return null; if (rho < 1e-9) return [rot.lon, rot.lat];
+  const c = Math.asin(rho), p0 = rot.lat * D2R, lat = Math.asin(Math.cos(c) * Math.sin(p0) + y * Math.sin(c) * Math.cos(p0) / rho);
+  const lon = rot.lon + Math.atan2(x * Math.sin(c), rho * Math.cos(p0) * Math.cos(c) - y * Math.sin(p0) * Math.sin(c)) / D2R;
+  return [((lon + 540) % 360) - 180, lat / D2R];
+}
+function km(a, b){ const p1 = a[1] * D2R, p2 = b[1] * D2R, dp = p2 - p1, dl = (b[0] - a[0]) * D2R; const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))); }
+function trace(rings){
+  const cx = W / 2, cy = H / 2; gx.beginPath();
+  for (const r of rings) {
+    const pts = r.map(q => proj(q[0], q[1])); if (!pts.some(q => q[2])) continue;
+    let prev = pts[pts.length - 1]; gx.moveTo(prev[0], prev[1]);
+    for (const q of pts) {
+      if (!q[2] && !prev[2]) { const a1 = Math.atan2(prev[1] - cy, prev[0] - cx); let da = Math.atan2(q[1] - cy, q[0] - cx) - a1; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; gx.arc(cx, cy, R, a1, a1 + da, da < 0); }
+      else if (!(q[2] && prev[2] && Math.abs(q[0] - prev[0]) + Math.abs(q[1] - prev[1]) < .7)) gx.lineTo(q[0], q[1]); else continue;
+      prev = q;
+    }
+    gx.closePath();
+  }
+}
+const STY = {
+  political:{sea:['#5FB4F0','#2D6FC0','#163E86'], land:['#F6D58A','#A8DB8F','#F3A6B9','#B7A6F0','#8FD3C9','#F7B98A','#E5E37E'], border:'rgba(255,255,255,.85)', grid:'rgba(255,255,255,.25)'},
+  night:{sea:['#0C1A3A','#081232','#030816'], land:['#1B2440'], border:null, grid:'rgba(120,160,255,.12)'},
+  plain:{sea:['#6CC3F2','#3584CC','#1B4C94'], land:['#8BC97A'], border:null, grid:'rgba(255,255,255,.22)'}
+};
+function makeLayers(){
+  const mk = () => { const c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR; const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return [c, x]; };
+  const s = STY[style], cx = W / 2, cy = H / 2, [u, a] = mk(), [o, b] = mk();
+  let g = a.createRadialGradient(cx, cy, R * .95, cx, cy, R * 1.2); g.addColorStop(0, style === 'night' ? 'rgba(90,140,255,.45)' : 'rgba(120,200,255,.55)'); g.addColorStop(1, 'rgba(120,200,255,0)');
+  a.fillStyle = g; a.beginPath(); a.arc(cx, cy, R * 1.2, 0, 7); a.fill();
+  g = a.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); s.sea.forEach((c, i) => g.addColorStop(i / 2, c)); a.fillStyle = g; a.beginPath(); a.arc(cx, cy, R, 0, 7); a.fill();
+  b.save(); b.beginPath(); b.arc(cx, cy, R, 0, 7); b.clip();
+  g = b.createRadialGradient(cx - R * .4, cy - R * .45, 0, cx - R * .4, cy - R * .45, R * .8); g.addColorStop(0, style === 'night' ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(255,255,255,0)'); b.fillStyle = g; b.fillRect(0, 0, W, H);
+  g = b.createRadialGradient(cx, cy, R * .7, cx, cy, R); g.addColorStop(0, 'rgba(0,10,40,0)'); g.addColorStop(1, 'rgba(0,10,40,.4)'); b.fillStyle = g; b.fillRect(0, 0, W, H); b.restore();
+  return {u, o};
+}
+let reveal = null;   /* {guess:[lon,lat], ans:[lon,lat], t} */
+function draw(){
+  if (W !== innerWidth || H !== innerHeight) size();
+  if (W < 2 || H < 2) return;
+  if (!layers) layers = makeLayers();
+  const s = STY[style], cx = W / 2, cy = H / 2;
+  gx.setTransform(DPR, 0, 0, DPR, 0, 0); gx.clearRect(0, 0, W, H); gx.drawImage(layers.u, 0, 0, W, H);
+  gx.save(); gx.beginPath(); gx.arc(cx, cy, R, 0, 7); gx.clip();
+  gx.strokeStyle = s.grid; gx.lineWidth = 1;
+  const line = pts => { let on = false; gx.beginPath(); pts.forEach(q => { const p = proj(q[0], q[1]); if (p[2]) { on ? gx.lineTo(p[0], p[1]) : gx.moveTo(p[0], p[1]); on = true; } else on = false; }); gx.stroke(); };
+  for (let lo = -180; lo < 180; lo += 20) { const p = []; for (let la = -90; la <= 90; la += 4) p.push([lo, la]); line(p); }
+  for (let la = -80; la <= 80; la += 20) { const p = []; for (let lo = -180; lo <= 180; lo += 4) p.push([lo, la]); line(p); }
+  GEO.countries.forEach(c => { trace(c.r); gx.fillStyle = s.land[c.c % s.land.length]; gx.fill(); if (s.border) { gx.strokeStyle = s.border; gx.lineWidth = .8; gx.stroke(); } });
+  if (style === 'night') {   /* city lights */
+    gx.globalCompositeOperation = 'lighter';
+    for (const [lo, la, w] of GEO.lights) { const p = proj(lo, la); if (!p[2]) continue; const r = (1.2 + w * 3.5) * Math.sqrt(zoom); const g = gx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 2.4); g.addColorStop(0, 'rgba(255,225,140,' + (.55 + w * .4) + ')'); g.addColorStop(1, 'rgba(255,180,60,0)'); gx.fillStyle = g; gx.fillRect(p[0] - r * 2.4, p[1] - r * 2.4, r * 4.8, r * 4.8); }
+    gx.globalCompositeOperation = 'source-over';
+  }
+  if (reveal) drawReveal();
+  gx.restore();
+  gx.drawImage(layers.o, 0, 0, W, H);
+}
+function drawReveal(){
+  const {guess, ans} = reveal, t = Math.min(1, reveal.t / .8);
+  /* great-circle arc from the guess to the answer */
+  const v = q => [Math.cos(q[1] * D2R) * Math.cos(q[0] * D2R), Math.cos(q[1] * D2R) * Math.sin(q[0] * D2R), Math.sin(q[1] * D2R)];
+  const A = v(guess), B = v(ans), om = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])));
+  if (om > .002) { gx.setLineDash([7, 6]); gx.strokeStyle = '#FFFFFF'; gx.lineWidth = 2.5; gx.beginPath(); let on = false;
+    for (let i = 0; i <= 60 * t; i++) { const f = i / 60, a = Math.sin((1 - f) * om) / Math.sin(om), b = Math.sin(f * om) / Math.sin(om); const x = a * A[0] + b * B[0], y = a * A[1] + b * B[1], z = a * A[2] + b * B[2];
+      const p = proj(Math.atan2(y, x) / D2R, Math.asin(z / Math.hypot(x, y, z)) / D2R); if (p[2]) { on ? gx.lineTo(p[0], p[1]) : gx.moveTo(p[0], p[1]); on = true; } else on = false; }
+    gx.stroke(); gx.setLineDash([]); }
+  const pin = (q, col, lab) => { const p = proj(q[0], q[1]); if (!p[2]) return; gx.fillStyle = 'rgba(0,0,0,.35)'; gx.beginPath(); gx.ellipse(p[0], p[1] + 2, 7, 3, 0, 0, 7); gx.fill();
+    gx.fillStyle = col; gx.strokeStyle = '#fff'; gx.lineWidth = 2; gx.beginPath(); gx.arc(p[0], p[1] - 18, 9, 0, 7); gx.fill(); gx.stroke(); gx.beginPath(); gx.moveTo(p[0] - 5, p[1] - 12); gx.lineTo(p[0], p[1]); gx.lineTo(p[0] + 5, p[1] - 12); gx.fill();
+    if (lab) { gx.font = '800 15px Rubik, Arial Hebrew, sans-serif'; gx.textAlign = 'center'; gx.direction = lang === 'he' ? 'rtl' : 'ltr'; gx.lineWidth = 4; gx.strokeStyle = 'rgba(0,0,0,.7)'; gx.strokeText(lab, p[0], p[1] - 34); gx.fillStyle = '#fff'; gx.fillText(lab, p[0], p[1] - 34); } };
+  pin(guess, '#FFC93C');
+  if (t >= 1) { pin(ans, '#3FD68A', reveal.name); const p = proj(ans[0], ans[1]); if (p[2]) { gx.strokeStyle = 'rgba(63,214,138,' + (1 - (reveal.t % 1)) + ')'; gx.lineWidth = 3; gx.beginPath(); gx.arc(p[0], p[1], 8 + (reveal.t % 1) * 30, 0, 7); gx.stroke(); } }
+}
+let last = 0;
+function loop(now){
+  const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+  if (anim) { anim.t = Math.min(1, anim.t + dt / anim.d); const e = 1 - Math.pow(1 - anim.t, 3); let dl = anim.to.lon - anim.from.lon; while (dl > 180) dl -= 360; while (dl < -180) dl += 360;
+    rot.lon = anim.from.lon + dl * e; rot.lat = anim.from.lat + (anim.to.lat - anim.from.lat) * e; if (anim.z0) { zoom = anim.z0 + (anim.z1 - anim.z0) * e; R = Math.min(W, H) * .4 * zoom; layers = null; } if (anim.t >= 1) anim = null; dirty = true; }
+  else if (!drag && (Math.abs(vel.lon) > .01 || Math.abs(vel.lat) > .01)) { rot.lon += vel.lon; rot.lat = Math.max(-85, Math.min(85, rot.lat + vel.lat)); vel.lon *= .92; vel.lat *= .92; dirty = true; }
+  else if (game.state === 'menu') { rot.lon += dt * 4; dirty = true; }
+  if (reveal) { reveal.t += dt; dirty = true; }
+  if (game.state === 'q') tickTimer(dt);
+  if (W !== innerWidth || H !== innerHeight) dirty = true;
+  if (dirty) { try { draw(); dirty = false; } catch(e){ console.warn(e); } }
+  requestAnimationFrame(loop);
+}
+function setZoom(z){ zoom = Math.max(.8, Math.min(14, z)); R = Math.min(W, H) * .4 * zoom; layers = null; dirty = true; }
+
+/* ---------------- dragging, pinching, wheel ---------------- */
+const ptrs = new Map(); let drag = null, pinch = null;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); anim = null; vel = {lon:0, lat:0};
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = {d:Math.hypot(a[0] - b[0], a[1] - b[1]), z:zoom}; drag = null; } else drag = {x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, t:performance.now(), rot:{...rot}}; });
+cv.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; setZoom(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d); return; }
+  if (!drag) return; const k = 1 / D2R / R, now = performance.now(), dt = Math.max(1, now - drag.t);
+  rot.lon = drag.rot.lon - (e.clientX - drag.x) * k; rot.lat = Math.max(-85, Math.min(85, drag.rot.lat + (e.clientY - drag.y) * k));
+  vel = {lon:-(e.clientX - drag.lx) * k / dt * 16, lat:(e.clientY - drag.ly) * k / dt * 16}; drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now; dirty = true; });
+const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); setZoom(zoom * (e.deltaY > 0 ? 1 / 1.12 : 1.12)); }, {passive:false});
+$('zIn').onclick = () => { setZoom(zoom * 1.5); sfx.click(); }; $('zOut').onclick = () => { setZoom(zoom / 1.5); sfx.click(); };
+addEventListener('keydown', e => { if (game.state === 'q' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dropTarget(); } else if (game.state === 'r' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nextQ(); }
+  else if (game.state === 'q') { const st = 4 / zoom; if (e.key === 'ArrowLeft') rot.lon -= st; else if (e.key === 'ArrowRight') rot.lon += st; else if (e.key === 'ArrowUp') rot.lat = Math.min(85, rot.lat + st); else if (e.key === 'ArrowDown') rot.lat = Math.max(-85, rot.lat - st); else if (e.key === '+' || e.key === '=') setZoom(zoom * 1.3); else if (e.key === '-') setZoom(zoom / 1.3); dirty = true; } });
+
+/* ---------------- the game ---------------- */
+const game = {state:'menu', stage:0, i:0, score:0, qs:[], timeLeft:QTIME, results:[]};
+function show(id, on){ $(id).hidden = !on; }
+function applyLang(){ document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; $('homeLink').textContent = L().home; $('dropTxt').textContent = L().drop; }
+function stageMax(s){ return STAGES[s].places.length * 1300; }
+function renderMenu(){
+  applyLang(); const l = L();
+  let h = '<h1 class="logo ' + (lang === 'he' ? 'he' : '') + '">' + l.title + '</h1><p class="sub">' + l.sub + '</p>';
+  h += '<div class="lbl">' + l.stages + '</div><div class="stages">' + STAGES.map((s, i) => { const lock = i + 1 > unlocked, b = bestStage[i] || 0, st = b ? (b >= stageMax(i) * .8 ? 3 : b >= stageMax(i) * .65 ? 2 : 1) : 0;
+    return '<button class="stg' + (lock ? ' lock' : '') + '" data-s="' + i + '"' + (lock ? ' disabled' : '') + '><b>' + (i + 1) + '. ' + s[lang] + '</b><span>' + (lock ? '🔒 ' + l.locked : (b ? l.score + ': <span class="num">' + b + '</span>' : s.places.length + ' ' + l.q)) + '</span><span class="st">' + '★'.repeat(st) + '<span style="opacity:.25">' + '★'.repeat(3 - st) + '</span></span></button>'; }).join('') + '</div>';
+  h += '<div class="lbl">' + l.map + '</div><div class="seg">' + ['political', 'night', 'plain'].map(k => '<button data-style="' + k + '" aria-pressed="' + (style === k) + '">' + l[k] + '</button>').join('') + '</div>';
+  h += '<div class="lbl">' + l.lang + '</div><div class="seg"><button data-lang="he" aria-pressed="' + (lang === 'he') + '">עברית</button><button data-lang="en" aria-pressed="' + (lang === 'en') + '">English</button></div>';
+  h += '<button class="btn gold" id="playBtn">' + l.play + '</button>';
+  h += '<div class="lbl">🏆 ' + l.hs + '</div>' + (hs.length ? '<table class="hs">' + hs.slice(0, 10).map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(r.n) + '</td><td>' + RANKS[lang][r.r] + '</td><td class="n">' + r.s + '</td></tr>').join('') + '</table>' : '<p class="sub">' + l.none + '</p>');
+  $('menuCard').innerHTML = h;
+  $('menuCard').querySelectorAll('.stg:not(.lock)').forEach(b => b.onclick = () => { sfx.click(); startStage(+b.dataset.s); });
+  $('menuCard').querySelectorAll('[data-style]').forEach(b => b.onclick = () => { style = b.dataset.style; store.set('style', style); layers = null; dirty = true; sfx.click(); renderMenu(); });
+  $('menuCard').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); sfx.click(); renderMenu(); });
+  $('playBtn').onclick = () => { sfx.click(); startStage(Math.min(unlocked, STAGES.length) - 1); };
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+function startStage(s){
+  game.stage = s; game.i = 0; game.score = 0; game.results = [];
+  game.qs = STAGES[s].places.slice().sort(() => Math.random() - .5);
+  show('menu', false); show('end', false); ['scorePill', 'qPill', 'cross', 'qbar', 'zoomBox'].forEach(id => show(id, true));
+  $('scoreN').textContent = 0; askQ();
+}
+function askQ(){
+  const p = game.qs[game.i]; game.state = 'q'; game.timeLeft = QTIME; reveal = null; show('res', false); show('dropBox', true);
+  $('qN').textContent = (game.i + 1) + '/' + game.qs.length;
+  $('qStage').textContent = (game.stage + 1) + '. ' + STAGES[game.stage][lang];
+  $('qText').innerHTML = L().where + '<span>' + (lang === 'he' ? p[0] : p[1]) + '</span>?';
+  const qb = $('qbar'); qb.classList.remove('pop'); void qb.offsetWidth; qb.classList.add('pop');
+  $('cross').classList.add('pulse');
+  /* start each question from a wide view that does not give the answer away */
+  if (zoom > 1.6) anim = {from:{...rot}, to:{lon:rot.lon, lat:Math.max(-50, Math.min(50, rot.lat))}, t:0, d:.5, z0:zoom, z1:1.2};
+  dirty = true;
+}
+function tickTimer(dt){
+  const before = Math.ceil(game.timeLeft); game.timeLeft = Math.max(0, game.timeLeft - dt);
+  $('timerBar').style.width = (game.timeLeft / QTIME * 100) + '%'; $('timerBar').style.backgroundPosition = (game.timeLeft / QTIME * 100) + '% 0';
+  $('qTime').textContent = Math.ceil(game.timeLeft) + 's';
+  if (Math.ceil(game.timeLeft) !== before && game.timeLeft < 5) sfx.tick();
+  if (game.timeLeft <= 0) dropTarget(true);
+}
+function dropTarget(timeUp){
+  if (game.state !== 'q') return;
+  game.state = 'r'; $('cross').classList.remove('pulse'); show('dropBox', false);
+  const p = game.qs[game.i], ans = [p[3], p[2]], guess = inv(W / 2, H / 2) || [rot.lon, rot.lat];
+  const d = km(guess, ans), Rk = STAGES[game.stage].R;
+  /* points: accuracy up to 1000 (full within 25 km, nothing beyond the stage's range), speed up to 300 */
+  const acc = timeUp ? 0 : Math.round(1000 * Math.max(0, Math.min(1, 1 - (d - 25) / Rk)));
+  const spd = timeUp || acc === 0 ? 0 : Math.round(300 * game.timeLeft / QTIME * acc / 1000);
+  const pts = acc + spd; game.score += pts; game.results.push({p, d, pts});
+  $('scoreN').textContent = game.score;
+  sfx.drop(); setTimeout(() => acc >= 900 ? sfx.good(3) : acc >= 600 ? sfx.good(2) : acc > 0 ? sfx.good(0) : sfx.bad(), 300);
+  reveal = {guess, ans, t:0, name:lang === 'he' ? p[0] : p[1]};
+  /* fly so both pins are visible */
+  const mid = [(guess[0] + ans[0]) / 2 + (Math.abs(guess[0] - ans[0]) > 180 ? 180 : 0), (guess[1] + ans[1]) / 2], zt = Math.max(.9, Math.min(6, 2400 / Math.max(300, d)));
+  anim = {from:{...rot}, to:{lon:((mid[0] + 540) % 360) - 180, lat:Math.max(-70, Math.min(70, mid[1]))}, t:0, d:.9, z0:zoom, z1:zt};
+  const l = L(), msg = timeUp ? l.timeup : d < 40 ? l.perfect : acc >= 850 ? l.great : acc >= 600 ? l.good : acc > 0 ? l.ok : l.far;
+  const r = $('res'); r.hidden = false;
+  r.innerHTML = '<div class="msg">' + msg + '</div><div class="big num">+' + pts + '</div><div class="row3"><div><b class="num">' + (timeUp ? '—' : Math.round(d).toLocaleString()) + '</b>' + l.dist + ' (' + l.km + ')</div><div><b class="num">' + acc + '</b>' + l.acc + '</div><div><b class="num">' + spd + '</b>' + l.speed + '</div></div><button class="btn" id="nextBtn">' + (game.i + 1 < game.qs.length ? l.next : l.stageDone) + '</button>';
+  $('nextBtn').onclick = () => { sfx.click(); nextQ(); };
+}
+function nextQ(){ if (game.state !== 'r') return; game.i++; if (game.i < game.qs.length) askQ(); else endStage(); }
+function rankOf(total){ const max = STAGES.reduce((a, s, i) => a + stageMax(i), 0), f = total / max; return f >= .7 && unlocked > STAGES.length ? 4 : f >= .5 ? 3 : f >= .3 ? 2 : f >= .12 ? 1 : 0; }
+function endStage(){
+  game.state = 'end'; reveal = null; ['res', 'cross', 'qbar', 'zoomBox', 'dropBox'].forEach(id => show(id, false));
+  const l = L(), s = game.stage, max = stageMax(s), passed = game.score >= max * PASS;
+  if (game.score > (bestStage[s] || 0)) { bestStage[s] = game.score; store.set('bestStage', bestStage); }
+  if (passed && unlocked < s + 2) { unlocked = s + 2; store.set('unlocked', unlocked); }
+  const total = Object.values(bestStage).reduce((a, b) => a + b, 0), rk = rankOf(total);
+  const qualifies = game.score > 0 && (hs.length < 10 || game.score > hs[hs.length - 1].s);
+  passed ? sfx.win() : sfx.bad();
+  let h = '<h2 class="logo ' + (lang === 'he' ? 'he' : '') + '" style="font-size:40px">' + l.stageDone + '</h2><div class="big num" style="font:700 54px var(--display);color:var(--gold)">' + game.score + '</div>';
+  h += '<p class="sub">' + (passed ? (s + 1 < STAGES.length ? '🔓 ' + l.passed : '🏆') : l.failed + '<span class="num">' + Math.ceil(max * PASS) + '</span>' + l.failed2) + '</p>';
+  h += '<div class="lbl">' + l.rank + '</div><div class="rank">' + RANKS[lang][rk] + '</div>';
+  h += '<table class="hs">' + game.results.map(r => '<tr><td>' + (lang === 'he' ? r.p[0] : r.p[1]) + '</td><td class="n">' + Math.round(r.d).toLocaleString() + ' ' + l.km + '</td><td class="n">+' + r.pts + '</td></tr>').join('') + '</table>';
+  if (qualifies) h += '<div class="lbl">🏆 ' + l.newHigh + '</div><input class="name" id="nameIn" maxlength="14" placeholder="' + l.name + '" value="' + esc(store.get('name', '')) + '"><button class="btn" id="saveBtn">' + l.save + '</button>';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">' + (passed && s + 1 < STAGES.length ? '<button class="btn gold" id="nextStage">' + l.nextStage + '</button>' : '') + '<button class="btn" id="againBtn">' + l.again + '</button><button class="btn ghost" id="menuBtn">' + l.menu + '</button></div>';
+  $('endCard').innerHTML = h; show('end', true);
+  if (qualifies) $('saveBtn').onclick = () => { const n = ($('nameIn').value || '?').trim().slice(0, 14) || '?'; store.set('name', n); hs.push({n, s:game.score, r:rk}); hs.sort((a, b) => b.s - a.s); hs = hs.slice(0, 10); store.set('hs', hs); sfx.click(); $('saveBtn').disabled = true; $('saveBtn').textContent = '✓'; };
+  if ($('nextStage')) $('nextStage').onclick = () => { sfx.click(); startStage(s + 1); };
+  $('againBtn').onclick = () => { sfx.click(); startStage(s); };
+  $('menuBtn').onclick = () => { sfx.click(); toMenu(); };
+}
+function toMenu(){ game.state = 'menu'; reveal = null; ['res', 'cross', 'qbar', 'zoomBox', 'dropBox', 'scorePill', 'qPill', 'end'].forEach(id => show(id, false)); setZoom(1); renderMenu(); show('menu', true); }
+$('dropBtn').onclick = () => dropTarget();
+
+size(); applyLang(); renderMenu(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
