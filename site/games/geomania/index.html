@@ -75,7 +75,7 @@ button{font-family:var(--text); color:inherit; cursor:pointer; border:0; touch-a
 .logo{font:700 clamp(46px,12vw,72px)/1 var(--display); margin:0; letter-spacing:.01em; background:linear-gradient(180deg,#FFE58A,#FFB020 60%,#FF7A3C); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
 .logo.he{font-family:var(--text); font-weight:800}
 .sub{margin:0; color:var(--soft); font-size:16px; line-height:1.5; max-width:30em}
-.stages{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; width:100%}
+.stages{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; width:100%}
 .stg{background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:18px; padding:10px; text-align:right; display:flex; flex-direction:column; gap:2px}
 .stg b{font:800 16px var(--text)}
 .stg span{font-size:12px; color:var(--soft)}
@@ -125,13 +125,13 @@ const GEO = {"countries":[{"c":5,"r":[[[180.0,-16.1],[180.0,-16.6],[178.7,-17.0]
 const T = {
   he:{title:'גאו-מאניה', sub:'טריוויה גיאוגרפית על כדור הארץ. בכל סיבוב שאלה על מקום אחר: מסובבים את הגלובוס, שמים את המטרה בדיוק על המקום, ולוחצים "כאן!". דיוק וזריזות מזכים ביותר נקודות.',
       play:'למשחק', map:'סגנון מפה', political:'מפה מדינית', night:'צילום לילה', plain:'בלי גבולות', lang:'שפה', stages:'שלבים', hs:'טבלת השיאים', none:'עוד אין שיאים',
-      where:'איפה ', q:'שאלה', drop:'כאן!', next:'לשאלה הבאה', km:'ק״מ', dist:'מרחק', acc:'דיוק', speed:'מהירות', total:'סה״כ',
+      where:'איפה ', q:'שאלה', places:'מקומות', drop:'כאן!', next:'לשאלה הבאה', km:'ק״מ', dist:'מרחק', acc:'דיוק', speed:'מהירות', total:'סה״כ',
       perfect:'בול! 🎯', great:'מעולה!', good:'יפה!', ok:'קרוב...', far:'רחוק מאוד', timeup:'נגמר הזמן!', stageDone:'סיימתם את השלב', score:'ניקוד',
       passed:'השלב הבא נפתח!', failed:'צריך לפחות ', failed2:' נקודות כדי לפתוח את השלב הבא', again:'שוב', nextStage:'לשלב הבא', menu:'לתפריט', name:'השם שלכם לטבלה', save:'שמירה',
       newHigh:'נכנסתם לטבלת השיאים!', rank:'הדרגה שלכם', locked:'נעול', stars:'כוכבים', home:'→ כל המשחקים והשיעורים', pinchHint:'גוררים כדי לסובב · צובטים או + / − כדי להתקרב'},
   en:{title:'GeoMania', sub:'Geography trivia on planet Earth. Every round asks about a different place: spin the globe, put the target exactly on it and press "Here!". Accuracy and speed score the most points.',
       play:'Play', map:'Map style', political:'Political', night:'Night satellite', plain:'No borders', lang:'Language', stages:'Stages', hs:'High scores', none:'No high scores yet',
-      where:'Where is ', q:'Question', drop:'Here!', next:'Next question', km:'km', dist:'Distance', acc:'Accuracy', speed:'Speed', total:'Total',
+      where:'Where is ', q:'Question', places:'places', drop:'Here!', next:'Next question', km:'km', dist:'Distance', acc:'Accuracy', speed:'Speed', total:'Total',
       perfect:'Bullseye! 🎯', great:'Excellent!', good:'Nice!', ok:'Close...', far:'Way off', timeup:"Time's up!", stageDone:'Stage complete', score:'Score',
       passed:'Next stage unlocked!', failed:'You need at least ', failed2:' points to unlock the next stage', again:'Again', nextStage:'Next stage', menu:'Menu', name:'Your name for the table', save:'Save',
       newHigh:'You made the high-score table!', rank:'Your rank', locked:'Locked', stars:'stars', home:'All games and lessons ←', pinchHint:'Drag to spin · pinch or + / − to zoom'}
@@ -139,29 +139,88 @@ const T = {
 const RANKS = {he:['תייר מתחיל','מטייל','נווט','חוקר עולמות','הגיאוגרף המטורף'], en:['Beginner tourist','Traveller','Navigator','World explorer','The Crazy Geographer']};
 /* ---------------- the places: [hebrew, english, lat, lon] ---------------- */
 const STAGES = [
-  {he:'ערים בירות', en:'Capitals', R:2500, places:[
-    ['ירושלים','Jerusalem',31.778,35.235],['פריז','Paris',48.857,2.352],['לונדון','London',51.507,-0.128],['רומא','Rome',41.903,12.496],
-    ['מדריד','Madrid',40.417,-3.704],['קהיר','Cairo',30.044,31.236],['מוסקבה','Moscow',55.756,37.617],['טוקיו','Tokyo',35.676,139.650],
-    ['וושינגטון','Washington, D.C.',38.907,-77.037],['קנברה','Canberra',-35.281,149.130],['אתונה','Athens',37.984,23.728],['בייג׳ינג','Beijing',39.904,116.407]]},
+  {he:'ישראל', en:'Israel', R:180, places:[
+    ['ירושלים','Jerusalem',31.778,35.235],['תל אביב','Tel Aviv',32.085,34.782],['חיפה','Haifa',32.794,34.990],['אילת','Eilat',29.558,34.952],
+    ['באר שבע','Beersheba',31.252,34.791],['טבריה','Tiberias',32.795,35.531],['הכנרת','the Sea of Galilee',32.82,35.59],['מצדה','Masada',31.316,35.354],
+    ['ים המלח','the Dead Sea',31.5,35.48],['עכו','Acre',32.928,35.076],['נצרת','Nazareth',32.700,35.303],['צפת','Safed',32.966,35.496],
+    ['הר החרמון','Mount Hermon',33.416,35.857],['מכתש רמון','the Ramon Crater',30.610,34.801],['נתניה','Netanya',32.321,34.853],['אשדוד','Ashdod',31.804,34.655],
+    ['אשקלון','Ashkelon',31.669,34.571],['קיסריה','Caesarea',32.500,34.892],['ראש הנקרה','Rosh HaNikra',33.093,35.105],['דימונה','Dimona',31.069,35.033],
+    ['קריית שמונה','Kiryat Shmona',33.207,35.570],['הרצליה','Herzliya',32.166,34.843],['ראשון לציון','Rishon LeZion',31.964,34.804],['עין גדי','Ein Gedi',31.461,35.388],
+    ['פארק תמנע','Timna Park',29.785,34.986],['הר תבור','Mount Tabor',32.687,35.390],['עמק החולה','the Hula Valley',33.105,35.611],['קצרין','Katzrin',32.992,35.690]]},
+  {he:'בירות גדולות', en:'Big capitals', R:2500, places:[
+    ['פריז','Paris',48.857,2.352],['לונדון','London',51.507,-0.128],['רומא','Rome',41.903,12.496],['מדריד','Madrid',40.417,-3.704],
+    ['קהיר','Cairo',30.044,31.236],['מוסקבה','Moscow',55.756,37.617],['טוקיו','Tokyo',35.676,139.650],['וושינגטון','Washington, D.C.',38.907,-77.037],
+    ['קנברה','Canberra',-35.281,149.130],['בייג׳ינג','Beijing',39.904,116.407],['ניו דלהי','New Delhi',28.614,77.209],['ברזיליה','Brasília',-15.794,-47.882],
+    ['אוטווה','Ottawa',45.421,-75.697],['מקסיקו סיטי','Mexico City',19.433,-99.133],['בואנוס איירס','Buenos Aires',-34.604,-58.382],['ברלין','Berlin',52.520,13.405],
+    ['אנקרה','Ankara',39.934,32.860],['טהרן','Tehran',35.689,51.389],['ריאד','Riyadh',24.713,46.675],['סיאול','Seoul',37.567,126.978],
+    ['ג׳קרטה','Jakarta',-6.208,106.846],['בנגקוק','Bangkok',13.756,100.502],['ניירובי','Nairobi',-1.292,36.822],['פרטוריה','Pretoria',-25.747,28.229],
+    ['לימה','Lima',-12.046,-77.043],['סנטיאגו','Santiago',-33.449,-70.669],['בוגוטה','Bogotá',4.711,-74.072]]},
   {he:'אתרים מפורסמים', en:'Famous landmarks', R:1800, places:[
     ['פסל החירות','the Statue of Liberty',40.689,-74.045],['הפירמידות של גיזה','the Pyramids of Giza',29.979,31.134],['טאג׳ מהאל','the Taj Mahal',27.175,78.042],
-    ['מאצ׳ו פיצ׳ו','Machu Picchu',-13.163,-72.545],['פסל ישו הגואל בריו','Christ the Redeemer',-22.952,-43.211],['פטרה','Petra',30.329,35.444],
-    ['הר האוורסט','Mount Everest',27.988,86.925],['מפלי הניאגרה','Niagara Falls',43.096,-79.038],['הגרנד קניון','the Grand Canyon',36.107,-112.113],
-    ['סטונהנג׳','Stonehenge',51.179,-1.826],['מגדל אייפל','the Eiffel Tower',48.858,2.294],['בית האופרה של סידני','the Sydney Opera House',-33.857,151.215]]},
+    ['מאצ׳ו פיצ׳ו','Machu Picchu',-13.163,-72.545],['פסל ישו הגואל','Christ the Redeemer',-22.952,-43.211],['פטרה','Petra',30.329,35.444],
+    ['מגדל אייפל','the Eiffel Tower',48.858,2.294],['בית האופרה של סידני','the Sydney Opera House',-33.857,151.215],['הקולוסיאום','the Colosseum',41.890,12.492],
+    ['החומה הסינית','the Great Wall of China',40.359,116.020],['סטונהנג׳','Stonehenge',51.179,-1.826],['המגדל הנטוי בפיזה','the Leaning Tower of Pisa',43.723,10.397],
+    ['סגרדה פמיליה','the Sagrada Família',41.404,2.174],['אנגקור ואט','Angkor Wat',13.412,103.867],['צ׳יצ׳ן איצה','Chichén Itzá',20.684,-88.568],
+    ['גשר שער הזהב','the Golden Gate Bridge',37.820,-122.478],['האקרופוליס','the Acropolis',37.972,23.726],['הקרמלין','the Kremlin',55.752,37.617],
+    ['בורג׳ ח׳ליפה','the Burj Khalifa',25.197,55.274],['הר ראשמור','Mount Rushmore',43.879,-103.459],['טירת נוישוונשטיין','Neuschwanstein Castle',47.558,10.750],
+    ['האלהמברה','the Alhambra',37.176,-3.588],['איה סופיה','Hagia Sophia',41.009,28.980],['ביג בן','Big Ben',51.500,-0.124]]},
+  {he:'בירות אירופה', en:'European capitals', R:900, places:[
+    ['ליסבון','Lisbon',38.722,-9.139],['דבלין','Dublin',53.350,-6.260],['אמסטרדם','Amsterdam',52.368,4.904],['בריסל','Brussels',50.850,4.352],
+    ['ברן','Bern',46.948,7.447],['וינה','Vienna',48.208,16.373],['פראג','Prague',50.075,14.438],['ורשה','Warsaw',52.230,21.012],
+    ['בודפשט','Budapest',47.498,19.040],['קופנהגן','Copenhagen',55.676,12.568],['אוסלו','Oslo',59.914,10.752],['שטוקהולם','Stockholm',59.329,18.069],
+    ['הלסינקי','Helsinki',60.170,24.938],['אתונה','Athens',37.984,23.728],['בוקרשט','Bucharest',44.427,26.103],['סופיה','Sofia',42.698,23.322],
+    ['בלגרד','Belgrade',44.787,20.457],['קייב','Kyiv',50.450,30.523],['מינסק','Minsk',53.900,27.567],['וילנה','Vilnius',54.687,25.280],
+    ['ריגה','Riga',56.950,24.105],['טאלין','Tallinn',59.437,24.754],['רייקיאוויק','Reykjavik',64.147,-21.942],['זאגרב','Zagreb',45.815,15.982],
+    ['ליובליאנה','Ljubljana',46.056,14.506],['ברטיסלבה','Bratislava',48.149,17.107],['לוקסמבורג','Luxembourg',49.611,6.130],['ולטה','Valletta',35.899,14.514],['ניקוסיה','Nicosia',35.185,33.382]]},
+  {he:'הרים, נהרות ומדבריות', en:'Mountains, rivers and deserts', R:1500, places:[
+    ['הר האוורסט','Mount Everest',27.988,86.925],['הר קילימנג׳רו','Mount Kilimanjaro',-3.068,37.356],['המון בלאן','Mont Blanc',45.833,6.865],['האקונקגואה','Aconcagua',-32.653,-70.011],
+    ['הר פוג׳י','Mount Fuji',35.361,138.727],['הר דנאלי','Denali',63.069,-151.007],['הר אלברוס','Mount Elbrus',43.355,42.439],['המטרהורן','the Matterhorn',45.976,7.659],
+    ['מדבר סהרה','the Sahara Desert',23.4,12.0],['מדבר גובי','the Gobi Desert',42.8,105.0],['מדבר אטקמה','the Atacama Desert',-24.5,-69.25],['מדבר נמיב','the Namib Desert',-24.7,15.3],
+    ['שפך הנילוס','the mouth of the Nile',31.4,31.0],['שפך האמזונס','the mouth of the Amazon',-0.1,-50.0],['שפך המיסיסיפי','the mouth of the Mississippi',29.15,-89.25],['הדלתה של הדנובה','the Danube Delta',45.2,29.6],
+    ['הדלתה של הגנגס','the Ganges Delta',22.0,89.0],['שפך היאנגצה','the mouth of the Yangtze',31.4,121.9],['הגרנד קניון','the Grand Canyon',36.107,-112.113],['מפלי הניאגרה','Niagara Falls',43.096,-79.038],
+    ['מפלי ויקטוריה','Victoria Falls',-17.925,25.857],['מפלי איגואסו','Iguazu Falls',-25.695,-54.437],['מפל אנחל','Angel Falls',5.967,-62.536],['אגם באיקל','Lake Baikal',53.5,108.2],
+    ['אגם ויקטוריה','Lake Victoria',-1.0,33.0],['הים הכספי','the Caspian Sea',41.5,50.5]]},
   {he:'ערים בעולם', en:'World cities', R:1500, places:[
-    ['ונציה','Venice',45.441,12.316],['בואנוס איירס','Buenos Aires',-34.604,-58.382],['קייפטאון','Cape Town',-33.925,18.424],['מומבאי','Mumbai',19.076,72.878],
-    ['בנגקוק','Bangkok',13.756,100.502],['איסטנבול','Istanbul',41.008,28.978],['מקסיקו סיטי','Mexico City',19.433,-99.133],['לוס אנג׳לס','Los Angeles',34.052,-118.244],
-    ['טורונטו','Toronto',43.653,-79.383],['דובאי','Dubai',25.205,55.271],['סינגפור','Singapore',1.352,103.820],['רייקיאוויק','Reykjavik',64.147,-21.942]]},
-  {he:'איים ופלאי טבע', en:'Islands and natural wonders', R:1300, places:[
-    ['מדגסקר','Madagascar',-18.767,46.869],['הוואי','Hawaii',19.6,-155.5],['איי גלפגוס','the Galápagos Islands',-0.777,-91.142],['הר קילימנג׳רו','Mount Kilimanjaro',-3.068,37.356],
-    ['ים המלח','the Dead Sea',31.5,35.5],['אגם באיקל','Lake Baikal',53.5,108.2],['גרינלנד','Greenland',72.0,-40.0],['מפלי ויקטוריה','Victoria Falls',-17.925,25.857],
-    ['ברמודה','Bermuda',32.307,-64.751],['האיים המלדיביים','the Maldives',3.2,73.22],['הר פוג׳י','Mount Fuji',35.361,138.727],['איסלנד','Iceland',64.9,-18.6]]},
+    ['ונציה','Venice',45.441,12.316],['קייפטאון','Cape Town',-33.925,18.424],['מומבאי','Mumbai',19.076,72.878],['איסטנבול','Istanbul',41.008,28.978],
+    ['לוס אנג׳לס','Los Angeles',34.052,-118.244],['טורונטו','Toronto',43.653,-79.383],['דובאי','Dubai',25.205,55.271],['סינגפור','Singapore',1.352,103.820],
+    ['ריו דה ז׳ניירו','Rio de Janeiro',-22.907,-43.173],['ניו יורק','New York',40.713,-74.006],['שנגחאי','Shanghai',31.230,121.474],['הונג קונג','Hong Kong',22.320,114.169],
+    ['סידני','Sydney',-33.869,151.209],['ברצלונה','Barcelona',41.385,2.173],['שיקגו','Chicago',41.878,-87.630],['סן פרנסיסקו','San Francisco',37.775,-122.419],
+    ['מיאמי','Miami',25.762,-80.192],['לאס וגאס','Las Vegas',36.170,-115.140],['מרקש','Marrakesh',31.629,-7.981],['סנקט פטרבורג','Saint Petersburg',59.931,30.360],
+    ['אוסקה','Osaka',34.694,135.502],['מלבורן','Melbourne',-37.814,144.963],['ונקובר','Vancouver',49.283,-123.121],['מינכן','Munich',48.137,11.576],
+    ['מילאנו','Milan',45.464,9.190],['קולקטה','Kolkata',22.573,88.364]]},
+  {he:'אפריקה והמזרח התיכון', en:'Africa and the Middle East', R:1300, places:[
+    ['קזבלנקה','Casablanca',33.573,-7.590],['תוניס','Tunis',36.806,10.181],['טריפולי','Tripoli',32.887,13.191],['חרטום','Khartoum',15.501,32.560],
+    ['אדיס אבבה','Addis Ababa',9.030,38.740],['לאגוס','Lagos',6.524,3.379],['אקרה','Accra',5.604,-0.187],['דקאר','Dakar',14.716,-17.467],
+    ['קינשאסה','Kinshasa',-4.441,15.266],['לואנדה','Luanda',-8.839,13.289],['דאר א־סלאם','Dar es Salaam',-6.792,39.208],['זנזיבר','Zanzibar',-6.165,39.199],
+    ['אנטננריבו','Antananarivo',-18.879,47.508],['יוהנסבורג','Johannesburg',-26.204,28.047],['וינדהוק','Windhoek',-22.560,17.066],['מוגדישו','Mogadishu',2.047,45.318],
+    ['עמאן','Amman',31.954,35.910],['ביירות','Beirut',33.894,35.502],['דמשק','Damascus',33.513,36.292],['בגדד','Baghdad',33.315,44.366],
+    ['כווית','Kuwait City',29.376,47.977],['דוחא','Doha',25.285,51.531],['מוסקט','Muscat',23.588,58.383],['צנעא','Sanaa',15.369,44.191],
+    ['מכה','Mecca',21.389,39.858],['תעלת סואץ','the Suez Canal',30.6,32.33],['מדגסקר','Madagascar',-18.767,46.869]]},
+  {he:'אסיה והאוקיינוס השקט', en:'Asia and the Pacific', R:1300, places:[
+    ['קטמנדו','Kathmandu',27.717,85.324],['אולן בטור','Ulaanbaatar',47.886,106.906],['האנוי','Hanoi',21.028,105.854],['מנילה','Manila',14.600,120.984],
+    ['קואלה לומפור','Kuala Lumpur',3.139,101.687],['טאיפיי','Taipei',25.033,121.565],['קולומבו','Colombo',6.927,79.861],['דאקה','Dhaka',23.810,90.413],
+    ['קראצ׳י','Karachi',24.861,67.010],['קאבול','Kabul',34.555,69.207],['טשקנט','Tashkent',41.299,69.240],['באלי','Bali',-8.34,115.09],
+    ['האיים המלדיביים','the Maldives',3.2,73.22],['ולינגטון','Wellington',-41.287,174.776],['אוקלנד','Auckland',-36.848,174.763],['פיג׳י','Fiji',-17.713,178.065],
+    ['טסמניה','Tasmania',-42.0,146.6],['אולורו','Uluru',-25.345,131.036],['שונית המחסום הגדולה','the Great Barrier Reef',-16.9,146.2],['פורט מורסבי','Port Moresby',-9.443,147.180],
+    ['הוואי','Hawaii',19.6,-155.5],['גואם','Guam',13.444,144.794],['פוקט','Phuket',7.880,98.392],['הירושימה','Hiroshima',34.385,132.455],
+    ['להסה','Lhasa',29.652,91.172],['סמרקנד','Samarkand',39.654,66.959]]},
+  {he:'אמריקה', en:'The Americas', R:1300, places:[
+    ['הוואנה','Havana',23.113,-82.366],['תעלת פנמה','the Panama Canal',9.08,-79.68],['קיטו','Quito',-0.180,-78.468],['קראקס','Caracas',10.481,-66.904],
+    ['לה פאס','La Paz',-16.490,-68.119],['אסונסיון','Asunción',-25.264,-57.576],['מונטווידאו','Montevideo',-34.901,-56.164],['איי גלפגוס','the Galápagos Islands',-0.777,-91.142],
+    ['קנקון','Cancún',21.162,-86.851],['גואטמלה סיטי','Guatemala City',14.634,-90.507],['סן חוסה','San José, Costa Rica',9.928,-84.091],['קינגסטון','Kingston, Jamaica',18.018,-76.810],
+    ['סן חואן','San Juan, Puerto Rico',18.466,-66.106],['ברמודה','Bermuda',32.307,-64.751],['גרינלנד','Greenland',72.0,-40.0],['אנקורג׳','Anchorage',61.218,-149.900],
+    ['פארק ילוסטון','Yellowstone',44.428,-110.588],['מונטריאול','Montreal',45.502,-73.567],['יוסטון','Houston',29.760,-95.370],['ניו אורלינס','New Orleans',29.951,-90.072],
+    ['סיאטל','Seattle',47.606,-122.332],['קרחון פריטו מורנו','the Perito Moreno Glacier',-50.496,-73.138],['אושואיה','Ushuaia',-54.802,-68.303],['אגם טיטיקקה','Lake Titicaca',-15.8,-69.4]]},
   {he:'לגיאוגרפים מטורפים', en:'For crazy geographers', R:1000, places:[
-    ['תעלת פנמה','the Panama Canal',9.08,-79.68],['איי פוקלנד','the Falkland Islands',-51.8,-59.5],['העיר האסורה','the Forbidden City',39.916,116.397],
-    ['טימבוקטו','Timbuktu',16.766,-3.003],['אי הפסחא','Easter Island',-27.113,-109.35],['אולן בטור','Ulaanbaatar',47.886,106.906],['קטמנדו','Kathmandu',27.717,85.324],
-    ['טסמניה','Tasmania',-42.0,146.6],['כף הורן','Cape Horn',-55.98,-67.27],['שפיצברגן','Svalbard',78.2,15.6],['איי סיישל','the Seychelles',-4.68,55.49],['בורה בורה','Bora Bora',-16.5,-151.74]]}
+    ['איי פוקלנד','the Falkland Islands',-51.8,-59.5],['העיר האסורה','the Forbidden City',39.916,116.397],['טימבוקטו','Timbuktu',16.766,-3.003],['אי הפסחא','Easter Island',-27.113,-109.35],
+    ['כף הורן','Cape Horn',-55.98,-67.27],['שפיצברגן','Svalbard',78.2,15.6],['איי סיישל','the Seychelles',-4.68,55.49],['בורה בורה','Bora Bora',-16.5,-151.74],
+    ['טריסטן דה קונה','Tristan da Cunha',-37.11,-12.28],['סנט הלנה','Saint Helena',-15.965,-5.708],['סוקוטרה','Socotra',12.5,53.9],['איי פיטקרן','the Pitcairn Islands',-25.066,-130.10],
+    ['איי קרגלן','the Kerguelen Islands',-49.35,70.22],['איי פארו','the Faroe Islands',62.0,-6.79],['האיים האזוריים','the Azores',37.74,-25.67],['טנריף','Tenerife',28.29,-16.63],
+    ['כף התקווה הטובה','the Cape of Good Hope',-34.357,18.474],['הכף הצפוני','the North Cape',71.169,25.783],['הר קאילאש','Mount Kailash',31.067,81.312],['צ׳רנוביל','Chernobyl',51.276,30.222],
+    ['הוותיקן','Vatican City',41.902,12.453],['מונקו','Monaco',43.738,7.425],['ליכטנשטיין','Liechtenstein',47.166,9.555],['אנדורה','Andorra',42.506,1.522],
+    ['סן מרינו','San Marino',43.942,12.457],['טובאלו','Tuvalu',-8.52,179.20],['נאורו','Nauru',-0.523,166.931]]}
 ];
-const QTIME = 20, PASS = .5;   /* 20 seconds a question; half the stage's best possible score opens the next stage */
+const QTIME = 20, PASS = .5, QPER = 10;   /* 20 seconds a question; 10 places a round, drawn from the stage's pool; half the round's best possible score opens the next stage */
 
 /* ---------------- storage ---------------- */
 const store = { get(k, d){ try { const v = localStorage.getItem('geomania-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('geomania-' + k, JSON.stringify(v)); } catch(e){} } };
@@ -304,12 +363,12 @@ addEventListener('keydown', e => { if (game.state === 'q' && (e.key === 'Enter' 
 const game = {state:'menu', stage:0, i:0, score:0, qs:[], timeLeft:QTIME, results:[]};
 function show(id, on){ $(id).toggleAttribute('hidden', !on); }  /* works for the SVG crosshair too */
 function applyLang(){ document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; $('homeLink').textContent = L().home; $('dropTxt').textContent = L().drop; }
-function stageMax(s){ return STAGES[s].places.length * 1300; }
+function stageMax(s){ return QPER * 1300; }
 function renderMenu(){
   applyLang(); const l = L();
   let h = '<h1 class="logo ' + (lang === 'he' ? 'he' : '') + '">' + l.title + '</h1><p class="sub">' + l.sub + '</p>';
   h += '<div class="lbl">' + l.stages + '</div><div class="stages">' + STAGES.map((s, i) => { const lock = i + 1 > unlocked, b = bestStage[i] || 0, st = b ? (b >= stageMax(i) * .8 ? 3 : b >= stageMax(i) * .65 ? 2 : 1) : 0;
-    return '<button class="stg' + (lock ? ' lock' : '') + '" data-s="' + i + '"' + (lock ? ' disabled' : '') + '><b>' + (i + 1) + '. ' + s[lang] + '</b><span>' + (lock ? '🔒 ' + l.locked : (b ? l.score + ': <span class="num">' + b + '</span>' : s.places.length + ' ' + l.q)) + '</span><span class="st">' + '★'.repeat(st) + '<span style="opacity:.25">' + '★'.repeat(3 - st) + '</span></span></button>'; }).join('') + '</div>';
+    return '<button class="stg' + (lock ? ' lock' : '') + '" data-s="' + i + '"' + (lock ? ' disabled' : '') + '><b>' + (i + 1) + '. ' + s[lang] + '</b><span>' + (lock ? '🔒 ' + l.locked : (b ? l.score + ': <span class="num">' + b + '</span>' : s.places.length + ' ' + l.places)) + '</span><span class="st">' + '★'.repeat(st) + '<span style="opacity:.25">' + '★'.repeat(3 - st) + '</span></span></button>'; }).join('') + '</div>';
   h += '<div class="lbl">' + l.map + '</div><div class="seg">' + ['political', 'night', 'plain'].map(k => '<button data-style="' + k + '" aria-pressed="' + (style === k) + '">' + l[k] + '</button>').join('') + '</div>';
   h += '<div class="lbl">' + l.lang + '</div><div class="seg"><button data-lang="he" aria-pressed="' + (lang === 'he') + '">עברית</button><button data-lang="en" aria-pressed="' + (lang === 'en') + '">English</button></div>';
   h += '<button class="btn gold" id="playBtn">' + l.play + '</button>';
@@ -323,7 +382,9 @@ function renderMenu(){
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 function startStage(s){
   game.stage = s; game.i = 0; game.score = 0; game.results = [];
-  game.qs = STAGES[s].places.slice().sort(() => Math.random() - .5);
+  const miss = store.get('miss', {}), pool = STAGES[s].places.slice().sort(() => Math.random() - .5);
+  const back = pool.filter(p => miss[p[1]]).slice(0, 3);
+  game.qs = [...back, ...pool.filter(p => !back.includes(p))].slice(0, QPER).sort(() => Math.random() - .5);
   show('menu', false); show('end', false); ['scorePill', 'qPill', 'cross', 'qbar', 'zoomBox'].forEach(id => show(id, true));
   $('scoreN').textContent = 0; askQ();
 }
@@ -354,6 +415,8 @@ function dropTarget(timeUp){
   const acc = timeUp ? 0 : Math.round(1000 * Math.max(0, Math.min(1, 1 - (d - 25) / Rk)));
   const spd = timeUp || acc === 0 ? 0 : Math.round(300 * game.timeLeft / QTIME * acc / 1000);
   const pts = acc + spd; game.score += pts; game.results.push({p, d, pts});
+  /* remember places that were far off; a good answer clears them */
+  const miss = store.get('miss', {}); if (acc < 500) miss[p[1]] = (miss[p[1]] || 0) + 1; else delete miss[p[1]]; store.set('miss', miss);
   $('scoreN').textContent = game.score;
   sfx.drop(); setTimeout(() => acc >= 900 ? sfx.good(3) : acc >= 600 ? sfx.good(2) : acc > 0 ? sfx.good(0) : sfx.bad(), 300);
   reveal = {guess, ans, t:0, name:lang === 'he' ? p[0] : p[1]};
