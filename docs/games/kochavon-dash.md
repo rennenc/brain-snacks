@@ -52,7 +52,9 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 
 | Setting | Choices |
 |---|---|
-| Question types (mix any) | חשבון, לוח הכפל, חלקי דיבור, אנגלית, כתיב נכון |
+| Question types (mix any) | חשבון, לוח הכפל, חלקי דיבור, אנגלית, כתיב נכון, קריאה |
+| Reading time | מסתגל (default) or בלי הגבלה |
+| Read aloud (🎤) | off by default; see below |
 | Arithmetic operations | חיבור, חיסור, כפל, חילוק |
 | Number range | up to 10, 20 or 100 (multiplication and division factors stay up to 5 or 10) |
 | Speed | רגוע, רגיל, מהיר |
@@ -100,3 +102,45 @@ streak, for spelling, parts of speech and English (not arithmetic).
   right in a row; the results screen offers it too, and shows which words were learned in the run
   ("✅ למדתם").
 - "איפוס המעקב" in the menu clears it (tap twice).
+
+## Reading (קריאה)
+
+Three kinds of question, all aimed at real reading rather than recognising a word's shape:
+
+| Kind | On screen | Gates |
+|---|---|---|
+| קראו ובחרו (45) | a picture: 🐴 | three real words one letter apart: סוס / סוף / סוד. With nikud up to level 3, without from level 4 |
+| קראו והבינו (46) | a short sentence: "בעל חיים שיש לו כנפיים אבל הוא אינו עף" | פינגווין / פרפר / פיל (look-alike distractors) |
+| השלימו את המשפט (47) | "הילד ? את הכדור לחבר" | זרק / זרח / זרע (only one fits) |
+
+Each has three tiers. Levels 1–2 lean on pictures, 3–6 mix evenly, 7+ lean on sentences. The banks
+are in `tools/kochavon-dash/` (`similar.json`, `comprehension.json`, `completion.json`) and are inlined
+into the page; every item has exactly one right answer and two real-word distractors.
+
+## Reading speed
+
+For reading-type questions (reading, spelling, parts of speech, English) the game measures the time
+from the moment the question appears to the last lane change before the gate (or the spoken word),
+on right answers only.
+
+- **Adaptive reading time** (default): the question is hidden ("👀 מתכוננים לקרוא…") until a few
+  seconds before the gate, with a bar that runs out. The window starts at 4.5 s and moves toward
+  1.5 × the child's reading time + 0.5 s (between 1.6 and 6 s); a wrong answer adds 0.35 s. It is kept
+  between runs, so the challenge grows as reading gets faster. "בלי הגבלה" shows every question at once.
+- The results screen shows the run's average reading time, compared with the previous run and the
+  record, with a small chart. The menu shows the latest, the best, the improvement since the first
+  run and the current reading time per question.
+
+## Read aloud (🎤 קריאה בקול)
+
+Off by default. When it is on, each gate listens for its three words: reading the word aloud moves
+Kochavon to that lane (tapping and swiping still work). Built from Rotem's Sky Letters recognisers,
+in `tools/kochavon-dash/readaloud.js` (notes in `readaloud-NOTES.md`):
+
+- Whisper (`Xenova/whisper-tiny`, transformers.js 3.0.2) in the browser: audio stays on the device.
+  About 67 MB downloaded on first use (WASM; WebGPU is not used here to keep the download small).
+- Chrome's built-in speech recognition (he-IL) also runs while a gate is listening; that one sends
+  the audio to Google (to Apple in Safari).
+- It only fires when one word is clearly ahead; gates whose words sound alike (spelling gates, ט/ת,
+  כ/ק/ח…) and number or English gates are not listened to.
+- Not yet tuned with a real child's voice; the thresholds are a first guess (see the notes).

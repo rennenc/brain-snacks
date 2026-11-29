@@ -114,11 +114,13 @@
         "the times table to 10 × 10",
         "Hebrew parts of speech",
         "English–Hebrew vocabulary",
-        "Hebrew spelling: pick the correctly spelled word"
+        "Hebrew spelling: pick the correctly spelled word",
+        "reading: words one letter apart, sentence comprehension, sentence completion",
+        "reading speed (measured and adaptive)"
       ],
-      "uses_microphone": false,
+      "uses_microphone": true,
       "docs": "docs/games/kochavon-dash.md",
-      "summary": "A three-lane runner: Kochavon the little star runs toward gates with three answers, and the child steers into the lane with the right one. Ten levels across five worlds; each is faster, with more rows of obstacles to jump over or duck under, sliding obstacles and stars in the air. Questions: arithmetic, times table, parts of speech, English or Hebrew spelling. The game remembers which words the child misses, brings them back, and offers a focused practice run."
+      "summary": "A three-lane runner: Kochavon the little star runs toward gates with three answers, and the child steers into the lane with the right one. Ten levels across five worlds; each is faster, with more rows of obstacles to jump over or duck under, sliding obstacles and stars in the air. Questions: arithmetic, times table, parts of speech, English, Hebrew spelling or reading (look-alike words, sentence comprehension, sentence completion), with reading time measured and adapted; an optional mode answers by reading aloud. The game remembers which words the child misses, brings them back, and offers a focused practice run."
     },
     {
       "id": "map-turtles",
