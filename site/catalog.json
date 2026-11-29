@@ -113,11 +113,12 @@
         "mental arithmetic: adding, subtracting, multiplying and dividing to 10, 20 or 100",
         "the times table to 10 × 10",
         "Hebrew parts of speech",
-        "English–Hebrew vocabulary"
+        "English–Hebrew vocabulary",
+        "Hebrew spelling: pick the correctly spelled word"
       ],
       "uses_microphone": false,
       "docs": "docs/games/kochavon-dash.md",
-      "summary": "A three-lane runner: Kochavon the little star runs toward gates with three answers, and the child steers into the lane with the right one. Jump over obstacles, collect stars, and travel through five worlds (candy land, a glowing mushroom forest, under the sea, an ice kingdom, outer space). Settings choose the questions: arithmetic, times table, parts of speech or English."
+      "summary": "A three-lane runner: Kochavon the little star runs toward gates with three answers, and the child steers into the lane with the right one. Ten levels across five worlds; each level is faster, with more rows of obstacles, sliding obstacles and stars in the air to jump for. Settings choose the questions: arithmetic, times table, parts of speech, English, or Hebrew spelling (words get harder with the level)."
     },
     {
       "id": "map-turtles",

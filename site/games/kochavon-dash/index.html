@@ -61,8 +61,12 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 .worldname{position:fixed; z-index:10; left:50%; top:30%; transform:translateX(-50%); pointer-events:none; text-align:center}
 .worldname span{display:block; font:700 15px var(--text); color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.25); letter-spacing:.06em}
 .worldname b{display:block; font:800 clamp(34px,8vw,62px)/1.05 var(--text); color:#fff; text-shadow:0 4px 0 rgba(0,0,0,.22), 0 0 30px rgba(255,255,255,.5); white-space:nowrap}
-.worldname.show{animation:wname 2.6s ease-out forwards}
-@keyframes wname{0%{opacity:0; transform:translateX(-50%) scale(.6)}12%{opacity:1; transform:translateX(-50%) scale(1.06)}20%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0; transform:translateX(-50%) translateY(-20px)}}
+.worldname em{display:inline-block; margin-top:10px; font:700 17px var(--text); font-style:normal; color:var(--ink); background:#fff; border-radius:999px; padding:6px 16px; box-shadow:0 4px 0 rgba(46,58,85,.16); white-space:nowrap}
+#lvlPill{font-family:var(--text); font-size:16px; color:#fff; background:linear-gradient(90deg,#7A5CFF,#FF5FA2)}
+#lvlPill.bump{animation:bump3 .6s}
+@keyframes bump3{40%{transform:scale(1.25)}}
+.worldname.show{animation:wname 3.2s ease-out forwards}
+@keyframes wname{0%{opacity:0; transform:translateX(-50%) scale(.6)}10%{opacity:1; transform:translateX(-50%) scale(1.06)}16%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0; transform:translateX(-50%) translateY(-20px)}}
 
 /* screens */
 .screen{position:fixed; inset:0; z-index:12; display:flex; align-items:center; justify-content:center; padding:calc(max(12px,env(safe-area-inset-top)) + 52px) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); overflow-y:auto}
@@ -102,7 +106,7 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 
 /* results */
 .score{font:700 clamp(54px,14vw,84px)/1 var(--display); color:#FF5FA2; text-shadow:0 5px 0 #FFD3E6}
-.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:100%}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:8px; width:100%}
 .stats div{background:var(--mist); border-radius:18px; padding:10px 6px; font-size:13px; font-weight:500; color:var(--ink-soft)}
 .stats b{display:block; font:700 26px var(--display); color:var(--ink)}
 .newbest{background:var(--sun); color:var(--ink); font:800 17px var(--text); border-radius:999px; padding:5px 16px; box-shadow:0 4px 0 var(--sun-2); animation:bump2 .9s ease-in-out infinite}
@@ -115,6 +119,11 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 .jumpb svg{width:22px; height:22px; fill:none; stroke:var(--ink); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
 .jumpb:active{transform:translateX(-50%) translateY(3px); box-shadow:0 3px 0 var(--sun-2)}
 .hint{position:fixed; z-index:8; left:50%; bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px); transform:translateX(-50%); background:rgba(255,255,255,.92); border-radius:999px; padding:8px 16px; font:700 14px var(--text); box-shadow:0 4px 0 rgba(46,58,85,.16); white-space:nowrap; pointer-events:none}
+@media (max-width:560px){
+  .corner{top:calc(max(10px,env(safe-area-inset-top)) + 46px); right:max(12px,env(safe-area-inset-right)); justify-content:flex-start; flex-wrap:wrap}
+  .qwrap{top:calc(max(10px,env(safe-area-inset-top)) + 98px)}
+  .combo{top:calc(max(10px,env(safe-area-inset-top)) + 186px)}
+}
 @media (max-width:420px){ .pill{font-size:16px; padding:5px 10px; min-height:36px} .iconb{width:36px; height:36px} .home{font-size:13px; padding:7px 10px} .how div{font-size:12px} }
 @media (prefers-reduced-motion: reduce){ .card.enter, .q.pop, .toast.show, .worldname.show, .newbest{animation-duration:.01s} }
 </style>
@@ -123,6 +132,7 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 <canvas id="world" aria-label="המסלול של כוכבון"></canvas>
 <a class="home" href="../../">→ כל המשחקים והשיעורים</a>
 <div class="corner">
+  <div class="pill" id="lvlPill" hidden>שלב 1</div>
   <div class="pill" id="scorePill" hidden><i>★</i><span id="scoreN">0</span></div>
   <div class="pill hearts" id="hearts" hidden aria-label="לבבות"></div>
   <button class="pill iconb" id="pauseBtn" aria-label="הפסקה" hidden><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
@@ -139,7 +149,7 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
 <div class="screen" id="menu">
   <div class="card enter">
     <h1 class="title">מרוץ <span>כוכבון</span></h1>
-    <p class="sub">כוכבון רץ מהר! בכל שער יש שלוש תשובות. עברו במסלול של התשובה הנכונה, אספו כוכבים וגלו חמישה עולמות. כל 6 תשובות נכונות פותחות עולם חדש.</p>
+    <p class="sub">כוכבון רץ מהר! בכל שער יש שלוש תשובות. עברו במסלול של התשובה הנכונה, אספו כוכבים וקפצו מעל מכשולים. כל 6 תשובות נכונות: שלב חדש, עולם חדש, מהר יותר. יש 10 שלבים!</p>
     <div class="how" style="grid-template-columns:repeat(3,1fr)">
       <div><b>❓</b>קוראים את השאלה</div>
       <div><b>👆</b>לוחצים על המסלול או מחליקים</div>
@@ -210,7 +220,8 @@ const CATS = [
   {id:'math', name:'חשבון'},
   {id:'times', name:'לוח הכפל'},
   {id:'pos', name:'חלקי דיבור'},
-  {id:'eng', name:'אנגלית'}
+  {id:'eng', name:'אנגלית'},
+  {id:'spell', name:'כתיב נכון'}
 ];
 const OPS = [{id:'+', name:'חיבור'}, {id:'-', name:'חיסור'}, {id:'x', name:'כפל'}, {id:'/', name:'חילוק'}];
 const RANGES = [10, 20, 100];
@@ -286,6 +297,20 @@ const THEMES = [
    notes:[0,7,12,null,14,12,7,null,5,null,7,12,null,19,null,null], bass:[0,0,-5,-3], base:349, wave:'sine'}
 ];
 const WORLD_EVERY = 6;
+/* every 6 right answers: a new level, a new world, faster, with more obstacles and new challenges */
+const LEVEL_CFG = [null,
+  {sp:1.00, rows:1, per:[1,1], slide:0,  high:0,  intro:'בהצלחה!'},
+  {sp:1.10, rows:1, per:[1,2], slide:0,  high:0,  intro:'קצת יותר מהר'},
+  {sp:1.20, rows:1, per:[2,2], slide:0,  high:.6, intro:'כוכבים באוויר: קפצו כדי לאסוף אותם'},
+  {sp:1.30, rows:2, per:[1,2], slide:0,  high:.6, intro:'שתי שורות של מכשולים'},
+  {sp:1.40, rows:2, per:[1,2], slide:.5, high:.6, intro:'זהירות! מכשולים שזזים בין המסלולים'},
+  {sp:1.50, rows:2, per:[2,2], slide:.5, high:.7, intro:'מהר יותר, ושאלות קשות יותר'},
+  {sp:1.60, rows:3, per:[1,2], slide:.6, high:.7, intro:'שלוש שורות של מכשולים'},
+  {sp:1.70, rows:3, per:[2,2], slide:.7, high:.8, intro:'עוד יותר מהר!'},
+  {sp:1.80, rows:3, per:[2,2], slide:.8, high:.8, intro:'כמעט בסוף. לא מוותרים!'},
+  {sp:1.90, rows:3, per:[2,2], slide:1,  high:1,  intro:'השלב האחרון: מהירות שיא!'}];
+const LV = () => LEVEL_CFG[Math.min(level, 10)];
+let level = 1, bestLevel = 0;
 
 /* color helpers */
 const _rgb = {};
@@ -306,6 +331,32 @@ const POS_WORDS = {
   conj:['אבל','אַךְ','כי','לכן','או','כאשר','אֶלָּא','ולכן','כיוון ש...','מפני ש...','למרות ש...','כדי ש...','בגלל ש...','לפיכך','ואילו','אף על פי ש...',
        'אִם','לוּלֵא','משום ש...','מכיוון ש...','מאחר ש...','אם כי','בעוד ש...','עד ש...','לפני ש...','אחרי ש...','לאחר ש...','ברגע ש...','בתנאי ש...','כך ש...','על כן','ובכל זאת','לעומת זאת','כלומר']
 };
+/* correct spelling: [word, two misspellings]. Misspellings swap letters kids really confuse
+   (ט/ת, כ/ח, ק/כ, א/ע, ס/ש, a final letter, an extra א or ע); none of them is a real word,
+   and none only adds or drops a ו or י, since full and defective spelling are both allowed. */
+const SPELL = [
+  [ /* tier 1: everyday words */
+    ['חתול','חטול','כתול'],['תפוח','טפוח','תפוך'],['שמש','סמש','שמס'],['תות','טות','תוט'],['טלפון','תלפון','טלפונ'],
+    ['אבטיח','אבתיח','עבטיח'],['חלון','כלון','חלונ'],['עוגה','אוגה','עוגא'],['כיתה','כיטה','קיתה'],['מחברת','מכברת','מחברט'],
+    ['תלמיד','טלמיד','תלמית'],['שעון','שעונ','סעון'],['אוטובוס','אותובוס','אוטובוש'],['מטוס','מתוס','מטוש'],['כוכב','חוכב','כוחב'],
+    ['גינה','גינא','גינע'],['עכבר','אכבר','עחבר'],['אריה','אריא','אריע'],['בטן','בתן','בטנ'],['חתונה','חטונה','חתונא'],['מכונית','מחונית','מכוניט']
+  ],
+  [ /* tier 2: harder words */
+    ['קיץ','כיץ','קיצ'],['ארטיק','ארתיק','ערטיק'],['עיתון','איתון','עיטון'],['סוכרייה','שוכרייה','סוחרייה'],['חשמל','כשמל','חסמל'],
+    ['שבוע','שבוא','סבוע'],['מעיל','מאיל','מעייל'],['תרנגול','טרנגול','תארנגול'],['מעטפה','מעתפה','מאטפה'],['בקבוק','בכבוק','בקבוכ'],
+    ['התחלה','התחלא','התחלע'],['ספרייה','שפרייה','ספריע'],['תמונה','תמונא','תמונע'],['קטן','כטן','קתן'],['טעים','טאים','טעימ'],
+    ['אצבע','אצבא','עצבע'],['שעועית','שאועית','סעועית'],['כביש','חביש','קביש'],['מחשב','מכשב','מחסב'],['סתיו','סטיו','סתיוו'],
+    ['צהריים','צהאריים','צהריימ'],['אגוז','עגוז','אגוס'],['ארוחה','ערוחה','ארוחא']
+  ],
+  [ /* tier 3: hard words for older kids */
+    ['תאריך','טאריך','תאריח'],['התנצלות','התנסלות','התנצלוט'],['אחריות','אכריות','אחריוט'],['מתמטיקה','מטמטיקה','מתמתיקה'],
+    ['היסטוריה','הישטוריה','היסתוריה'],['טכנולוגיה','תכנולוגיה','טחנולוגיה'],['תעודה','טעודה','תאודה'],['סבלנות','שבלנות','סבלנוט'],
+    ['שאלה','סאלה','שאלא'],['התלהבות','התלהבוט','התלאבות'],['אכזבה','אחזבה','עכזבה'],['עצמאות','אצמאות','עצמעות'],['חיסון','כיסון','חיסונ'],
+    ['קבוצה','כבוצה','קבוסה'],['מתנה','מטנה','מתנא'],['אסטרונאוט','אסתרונאוט','עסטרונאוט'],['מכתב','מחתב','מכטב'],['רעיון','רעיונ','ריעון'],
+    ['התעמלות','התאמלות','התעמלוט'],['תחרות','טחרות','תכרות'],['אדמה','עדמה','אדמא'],['מעבדה','מאבדה','מעבדא'],['קשת','כשת','קסת'],
+    ['פסנתר','פשנתר','פסנטר'],['אכפתיות','אחפתיות','אכפטיות']
+  ]
+];
 const ENG = [['dog','כלב'],['cat','חתול'],['sun','שמש'],['moon','ירח'],['apple','תפוח'],['book','ספר'],['house','בית'],['tree','עץ'],['water','מים'],['fish','דג'],
   ['bird','ציפור'],['car','מכונית'],['red','אדום'],['blue','כחול'],['green','ירוק'],['big','גדול'],['small','קטן'],['happy','שמח'],['ball','כדור'],['milk','חלב'],
   ['bread','לחם'],['friend','חבר'],['star','כוכב'],['flower','פרח'],['rain','גשם'],['hand','יד'],['eye','עין'],['door','דלת'],['chair','כיסא'],['table','שולחן'],
@@ -343,6 +394,12 @@ function makeQ(){
     const third = pickOne(Object.keys(POS_TAGS).filter(k => k !== t && k !== TWIN[t]));
     const others = [POS_TAGS[TWIN[t]], POS_TAGS[third]];
     return {label:'איזה חלק דיבור?', html:'״' + w + '״', plain:'״' + w + '״', ans:POS_TAGS[t], wrong:others};
+  }
+  if (cat === 'spell') {
+    /* words get harder with the level: mostly the level's own tier, sometimes an easier one */
+    const tier = level <= 3 ? 0 : level <= 6 ? 1 : 2, use = Math.random() < .7 ? tier : rnd(tier + 1);
+    const [w, b1, b2] = pickOne(SPELL[use]);
+    return {label:'כתיב נכון', html:'איזו מילה כתובה נכון?', plain:'sp-' + w, ans:w, wrong:[b1, b2], review:'כותבים <b>' + w + '</b> (ולא ' + b1 + ')'};
   }
   const [en, he] = pickOne(ENG);
   const others = shuffle(ENG.filter(p => p[1] !== he)).slice(0, 2).map(p => p[1]);
@@ -682,11 +739,14 @@ function drawBlock(b){
   const w = LANE * .62 * s, h = LANE * .3 * s;
   ctx.save(); ctx.globalAlpha = a * (b.hit ? .45 : 1); ctx.translate(xAt(b.L * LANE, z), yAt(z));
   ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.beginPath(); ctx.ellipse(0, 0, w * .6, h * .22, 0, 0, 7); ctx.fill();
-  BLOCKS[b.type](w, h); ctx.restore();
+  BLOCKS[b.type](w, h);
+  if (b.slide) { ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = 'rgba(46,58,85,.5)'; ctx.lineWidth = Math.max(1, w * .03);
+    [-1, 1].forEach(sd => { ctx.beginPath(); ctx.moveTo(sd * w * .78, -h * .5); ctx.lineTo(sd * w * .6, -h * .75); ctx.lineTo(sd * w * .6, -h * .25); ctx.closePath(); ctx.fill(); ctx.stroke(); }); }
+  ctx.restore();
 }
 function drawCoin(c){
   const z = c.z, s = sc(z), a = fade(z); if (a <= 0 || c.got) return;
-  const x = xAt(c.L * LANE, z), y = yAt(z) - LANE * .3 * s - Math.sin(T * 4 + c.z) * LANE * .04 * s, r = LANE * .13 * s;
+  const x = xAt(c.L * LANE, z), y = yAt(z) - LANE * (c.high ? 1.05 : .3) * s - Math.sin(T * 4 + c.z) * LANE * .04 * s, r = LANE * .13 * s;
   ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(Math.cos(T * 3 + c.z * 2) * .35 + .75, 1);
   ctx.fillStyle = '#E8900A'; starPath(0, r * .12, r, r * .5); ctx.fill();
   ctx.fillStyle = '#FFD23F'; starPath(0, 0, r, r * .5); ctx.fill();
@@ -751,11 +811,16 @@ function newGate(){
   while (opts.length < 3) opts.push(String(Number(q.ans) + opts.length + 3));
   gates.push({kind:'gate', z:ZMAX + 1, ans:opts, right:opts.indexOf(q.ans), done:false, age:0, q});
   /* a row of stars after the gate */
-  const L = rnd(3) - 1;
-  for (let i = 0; i < 5; i++) coins.push({kind:'coin', z:ZMAX + 3.2 + i * .55, L, got:false});
-  /* one or two things to jump over, later on the stretch */
-  const bl = shuffle([-1, 0, 1]).slice(0, Math.random() < .5 ? 1 : 2), bz = ZMAX + 7.5 + Math.random() * 3;
-  bl.forEach(l => blocks.push({kind:'block', z:bz, L:l, type:THEMES[worldTo].id, hit:false, done:false}));
+  const L = rnd(3) - 1, cf = LV(), high = Math.random() < cf.high;
+  for (let i = 0; i < 5; i++) coins.push({kind:'coin', z:ZMAX + 3.2 + i * .55, L, got:false, high});
+  /* rows of obstacles; there is always a free lane, and from level 5 some slide from lane to lane */
+  let bz = ZMAX + 6.6 + Math.random() * 1.5;
+  for (let r = 0; r < cf.rows; r++) {
+    const n = cf.per[0] + rnd(cf.per[1] - cf.per[0] + 1), ls = shuffle([-1, 0, 1]).slice(0, n), type = THEMES[worldTo].id;
+    if (Math.random() < cf.slide) blocks.push({kind:'block', z:bz, L:ls[0], slide:true, ph:Math.random() * 6.28, type, hit:false, done:false});
+    else ls.forEach(l => blocks.push({kind:'block', z:bz, L:l, type, hit:false, done:false}));
+    bz += 2.1;
+  }
   $('qLabel').textContent = q.label; $('qText').innerHTML = q.html;
   const qe = $('q'); qe.classList.remove('pop'); void qe.offsetWidth; qe.classList.add('pop');
 }
@@ -777,11 +842,11 @@ function resolve(gt){
   if (gt.picked === gt.right) {
     correct++; combo++; bestCombo = Math.max(bestCombo, combo);
     const pts = 10 * Math.min(combo, 5); score += pts; cheer = 1;
-    speed = baseSpeed = Math.min(baseSpeedMax, baseSpeed + .05);
+    setSpeed();
     floats.push({t:'+' + pts, x:h.x, y:h.y - h.s * 3, size:LANE * sc(PZ) * .22, c:'#2BB673', life:0});
     burst(h.x, h.y - h.s * 2, 36, [...PCOLORS, '#FFFFFF'], 1);
     sfx.good(combo); toast(pickOne(PRAISE), null, '#2BB673');
-    if (correct % WORLD_EVERY === 0) setTimeout(() => nextWorld(), 500);
+    if (correct % WORLD_EVERY === 0) setTimeout(() => levelUp(), 500);
   } else {
     combo = 0; hearts--; hurt = .8; shake = .4;
     mistakes.push(gt.q);
@@ -792,40 +857,54 @@ function resolve(gt){
   hud();
   if (hearts <= 0) { slow = 1; setTimeout(gameOver, 900); }
 }
-function nextWorld(){
-  worldFrom = worldTo; worldTo = (worldTo + 1) % THEMES.length; blend = 0;
-  seen.add(worldTo); store.set('seen', [...seen]);
+function setSpeed(){
+  const extra = level > 10 ? Math.min(.3, (level - 10) * .04) : 0;
+  speed = baseSpeed * (LV().sp + extra) * (1 + (correct % WORLD_EVERY) * .015);
+}
+function levelBanner(){
   const w = $('wname'), th = THEMES[worldTo];
-  w.hidden = false; w.innerHTML = '<span>עולם חדש</span><b>' + th.icon + ' ' + th.name + '</b>';
+  w.hidden = false; w.innerHTML = '<span>שלב ' + level + '</span><b>' + th.icon + ' ' + th.name + '</b><em>' + (level > 10 ? 'שלב בונוס: עוד יותר מהר!' : LV().intro) + '</em>';
   w.classList.remove('show'); void w.offsetWidth; w.classList.add('show');
-  sfx.world(); const h = heroPos(); burst(W / 2, H * .35, 60, [...PCOLORS, '#FFFFFF'], 1.3);
+  $('lvlPill').textContent = 'שלב ' + level;
+}
+function levelUp(){
+  if (state !== 'play') return;
+  level++; if (level > bestLevel) { bestLevel = level; store.set('bestLevel', bestLevel); }
+  setSpeed(); nextWorld();
+}
+function nextWorld(){
+  worldFrom = worldTo; worldTo = (level - 1) % THEMES.length; blend = 0;
+  seen.add(worldTo); store.set('seen', [...seen]);
+  levelBanner();
+  const lp = $('lvlPill'); lp.classList.remove('bump'); void lp.offsetWidth; lp.classList.add('bump');
+  sfx.world(); burst(W / 2, H * .35, 60, [...PCOLORS, '#FFFFFF'], 1.3);
   mStep = 0;
 }
-let baseSpeedMax = 4;
 function startGame(){
   const sp = SPEEDS.find(s => s.id === cfg.speed) || SPEEDS[1];
-  baseSpeed = speed = sp.v; baseSpeedMax = sp.v * 1.7;
+  baseSpeed = sp.v; level = 1; bestLevel = Math.max(1, store.get('bestLevel', 1));
   score = 0; hearts = 3; combo = 0; bestCombo = 0; correct = 0; total = 0; starsGot = 0; mistakes = [];
   gates = []; coins = []; blocks = []; lane = 0; heroX = 0; slow = 0; hurt = 0; jumpT = -1;
-  worldFrom = worldTo = 0; blend = 1; lastPlain = '';
+  worldFrom = worldTo = 0; blend = 1; lastPlain = ''; setSpeed();
   state = 'play';
   ['menu','settings','over','pause'].forEach(id => $(id).hidden = true);
-  ['scorePill','hearts','pauseBtn','qwrap','jumpBtn'].forEach(id => $(id).hidden = false);
-  hud(); newGate(); sfx.start(); musicStart();
+  ['scorePill','hearts','pauseBtn','qwrap','jumpBtn','lvlPill'].forEach(id => $(id).hidden = false);
+  hud(); newGate(); sfx.start(); musicStart(); levelBanner();
   const hint = $('hint'); hint.hidden = false; setTimeout(() => hint.hidden = true, 4000);
 }
 function gameOver(){
   state = 'over'; musicStop();
   const rec = score > best; if (rec) { best = score; store.set('best', best); }
   ['qwrap','pauseBtn','combo','hint','jumpBtn'].forEach(id => $(id).hidden = true);
+  const lvRec = level >= bestLevel && level > 1;
   sfx.over();
   let h = '<h2 class="title" style="font-size:42px">סוף המרוץ!</h2>';
   if (rec && score > 0) h += '<span class="newbest">שיא חדש!</span>';
   h += '<div class="score">' + score + '</div>';
-  h += '<div class="stats"><div><b>' + correct + '/' + total + '</b>תשובות נכונות</div><div><b>' + bestCombo + '</b>הרצף הכי ארוך</div><div><b>' + starsGot + '</b>כוכבים נאספו</div></div>';
+  h += '<div class="stats"><div><b>' + level + '</b>' + (lvRec ? 'השלב הכי רחוק!' : 'הגעתם לשלב') + '</div><div><b>' + correct + '/' + total + '</b>תשובות נכונות</div><div><b>' + bestCombo + '</b>הרצף הכי ארוך</div><div><b>' + starsGot + '</b>כוכבים נאספו</div></div>';
   if (mistakes.length) {
     const uniq = []; mistakes.forEach(m => { if (!uniq.find(u => u.plain === m.plain)) uniq.push(m); });
-    h += '<div class="review"><b>כדאי לחזור על:</b><ul>' + uniq.slice(0, 5).map(m => '<li>' + (m.num ? '<span class="num">' + m.plain + ' = ' + m.ans + '</span>' : m.plain + ' ← ' + m.ans) + '</li>').join('') + '</ul></div>';
+    h += '<div class="review"><b>כדאי לחזור על:</b><ul>' + uniq.slice(0, 5).map(m => '<li>' + (m.review ? m.review : m.num ? '<span class="num">' + m.plain + ' = ' + m.ans + '</span>' : m.plain + ' ← ' + m.ans) + '</li>').join('') + '</ul></div>';
   }
   h += '<div class="row"><button class="big" id="againBtn">עוד פעם!</button><button class="big soft" id="menuBtn">לתפריט</button></div>';
   h += '<p class="best">השיא שלכם: <b>' + best + '</b></p>';
@@ -837,7 +916,7 @@ function gameOver(){
 }
 function toMenu(){
   state = 'menu'; musicStop();
-  ['scorePill','hearts','pauseBtn','qwrap','combo','over','pause','settings','hint','jumpBtn'].forEach(id => $(id).hidden = true);
+  ['scorePill','hearts','pauseBtn','qwrap','combo','over','pause','settings','hint','jumpBtn','lvlPill'].forEach(id => $(id).hidden = true);
   gates = []; coins = []; blocks = []; lane = 0;
   renderMenu(); $('menu').hidden = false;
 }
@@ -868,11 +947,12 @@ function frame(now){
     gates.forEach(g => { g.z -= v * dt; if (g.done) g.age += dt; if (!g.done && g.z <= PZ) resolve(g); });
     if (gates.length && gates[gates.length - 1].done && hearts > 0 && !gates.some(g => !g.done)) newGate();
     gates = gates.filter(g => g.z > -.6);
-    coins.forEach(c => { c.z -= v * dt; if (!c.got && c.z <= PZ && c.z > PZ - .5 && Math.round(heroX / LANE) === c.L) { c.got = true; starsGot++; score += 1; sfx.coin(); const h = heroPos(); burst(h.x, h.y - h.s * 2.2, 6, ['#FFD23F', '#FFFFFF'], .5); hud(); } });
+    coins.forEach(c => { c.z -= v * dt; if (!c.got && c.z <= PZ && c.z > PZ - .5 && Math.round(heroX / LANE) === c.L && (!c.high || jumpH() > .45)) { c.got = true; starsGot++; score += 1; sfx.coin(); const h = heroPos(); burst(h.x, h.y - h.s * 2.2, 6, ['#FFD23F', '#FFFFFF'], .5); hud(); } });
     coins = coins.filter(c => c.z > -.6);
     blocks.forEach(b => {
       b.z -= v * dt;
-      if (!b.done && b.z <= PZ + .15 && Math.round(heroX / LANE) === b.L) {
+      if (b.slide) b.L = Math.sin(T * 1.7 + b.ph);
+      if (!b.done && b.z <= PZ + .15 && Math.round(heroX / LANE) === Math.round(b.L)) {
         if (jumpH() > .35) { if (b.z <= PZ - .1) { b.done = true; score += 2; sfx.hop(); const h = heroPos(); floats.push({t:'+2', x:h.x, y:h.y - h.s * 4, size:LANE * sc(PZ) * .16, c:'#FFB800', life:0}); hud(); } }
         else if (b.z > PZ - .2) { b.done = b.hit = true; score = Math.max(0, score - 5); hurt = .5; shake = .25; sfx.bump(); toast('אאוץ׳!', 'קפצו מעל המכשול', '#FF9A3C'); const h = heroPos(); burst(h.x, h.y - h.s, 10, ['#FFFFFF', '#FFB0B0'], .5); hud(); }
       }
@@ -935,7 +1015,8 @@ function modeText(){
 }
 function renderMenu(){
   $('worldDots').innerHTML = THEMES.map((th, i) => '<span class="wdot' + (seen.has(i) ? ' seen' : '') + '" style="background:' + th.sky[1] + '" title="' + th.name + '">' + (seen.has(i) ? th.icon : '?') + '</span>').join('');
-  $('bestLine').innerHTML = best ? 'השיא שלכם: <b>' + best + '</b>' : 'עוד אין שיא. בואו נקבע אחד!';
+  const bl = store.get('bestLevel', 0);
+  $('bestLine').innerHTML = best ? 'השיא שלכם: <b>' + best + '</b>' + (bl > 1 ? ' · השלב הכי רחוק: <b>' + bl + '</b> מתוך 10' : '') : 'עוד אין שיא. בואו נקבע אחד!';
   $('modeLine').textContent = modeText();
 }
 function chipRow(el, items, isOn, onTap){

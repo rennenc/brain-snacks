@@ -17,9 +17,24 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 - **Obstacles:** one or two per stretch, drawn to match the world (a candy block, a log, a rock,
   an ice block, a meteor). Jumping over one gives +2; bumping into one costs 5 points but never a
   heart.
-- **Worlds:** every 6 right answers the world changes, with its own sky, hills, roadside
-  decorations, falling particles and music loop: ארץ הממתקים, יער הפטריות הזוהרות, מתחת לים,
-  ממלכת הקרח, מסע בחלל, then round again. The menu shows which worlds the child has reached.
+- **Levels:** every 6 right answers is a new level, with a banner that says what is new. Ten levels,
+  then bonus levels that keep speeding up. Each level also changes the world (ארץ הממתקים, יער
+  הפטריות הזוהרות, מתחת לים, ממלכת הקרח, מסע בחלל, then round again).
+
+  | Level | Speed | Obstacles | New |
+  |---|---|---|---|
+  | 1 | ×1.0 | 1 row, 1 obstacle | |
+  | 2 | ×1.1 | 1 row, 1–2 | |
+  | 3 | ×1.2 | 1 row, 2 | stars in the air: jump to collect them |
+  | 4 | ×1.3 | 2 rows | |
+  | 5 | ×1.4 | 2 rows | obstacles that slide between lanes |
+  | 6 | ×1.5 | 2 rows, 2 each | harder spelling words |
+  | 7 | ×1.6 | 3 rows | |
+  | 8–10 | ×1.7–1.9 | 3 rows, 2 each, more sliding | hardest spelling words from 7 |
+
+  Every row leaves at least one lane free. Within a level the speed also creeps up 1.5% per right
+  answer. Spelling words come 70% from the level's tier (levels 1–3 easy, 4–6 medium, 7+ hard) and
+  30% from easier tiers.
 - **End of run:** score, right answers, longest streak, stars, and up to five questions to
   review.
 
@@ -27,7 +42,7 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 
 | Setting | Choices |
 |---|---|
-| Question types (mix any) | חשבון, לוח הכפל, חלקי דיבור, אנגלית |
+| Question types (mix any) | חשבון, לוח הכפל, חלקי דיבור, אנגלית, כתיב נכון |
 | Arithmetic operations | חיבור, חיסור, כפל, חילוק |
 | Number range | up to 10, 20 or 100 (multiplication and division factors stay up to 5 or 10) |
 | Speed | רגוע, רגיל, מהיר |
@@ -50,3 +65,12 @@ cross-fade the colours over about two seconds while new decorations stream in. S
 are synthesised with the Web Audio API, so there are no audio files and no spoken lines. The HUD
 and cards use the Brain Snacks look: white pills and cards with solid shadows, Rubik and Fredoka.
 The best score, worlds reached, settings and the mute setting are kept in `localStorage`.
+
+## Correct spelling (כתיב נכון)
+
+The gate shows three spellings of one word; only one is right. 69 words in three tiers (everyday
+words, harder words, words for older kids), each with two misspellings that swap letters kids really
+confuse: ט/ת, כ/ח, ק/כ, א/ע, ס/ש, a regular letter instead of a final letter, or an extra א or ע.
+No misspelling only adds or drops a ו or י (full and defective spelling are both legitimate), and
+none is a real word (so not טחנה for תחנה, not ראיון for רעיון). The end-of-run review shows
+"כותבים X (ולא Y)".
