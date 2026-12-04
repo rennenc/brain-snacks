@@ -30,6 +30,11 @@ miss, and the raccoon pops up to laugh at wrong taps.
 (marks three words, one of them wrong), a letter scanner (removes one wrong correction option), and
 night goggles (say how many errors the message hides).
 
+**The look.** The first time a player opens the updated game, a "what's new" screen shows the raccoon running
+off with letters and Zikki chasing him, plus the four new things. The HQ opens with a swaying WANTED poster of the
+raccoon (stamped "נתפס!" after case 8), the case panel with the chase map, and the long explanation folded under
+"איך משחקים?".
+
 **After case 8** the raccoon is caged. Endless special cases follow (his little helpers), with code
 words such as חללית and ספרייה, every other one encrypted.
 

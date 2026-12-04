@@ -189,6 +189,59 @@ input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px
 .wheel button.no{animation:nope .4s;background:#4A1F1F}
 .wcap{font-size:13px;color:var(--hud-soft)}
 .fb .key{font:800 15px var(--ui);color:var(--amber);margin-bottom:6px}.fb .key b{font-size:20px;color:#fff;background:var(--desk2);border:2px solid var(--amber);border-radius:8px;padding:0 8px;margin-inline-start:4px}.fb .key.no{color:var(--red)}
+
+/* ---- 2.0 look: hero with a wanted poster, glowing map, shiny buttons, the "what's new" intro ---- */
+.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.v2{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:linear-gradient(90deg,var(--red),#F2703D);color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px;animation:v2p 2.2s ease-in-out infinite}
+@keyframes v2p{0%,100%{box-shadow:0 0 0 0 rgba(216,70,59,.55)}50%{box-shadow:0 0 0 10px rgba(216,70,59,0)}}
+.wanted{position:relative;width:156px;background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 10px 12px;text-align:center;transform:rotate(-4deg);box-shadow:0 12px 28px rgba(0,0,0,.5);background-image:radial-gradient(circle at 30% 20%,rgba(120,90,40,.10),transparent 60%),radial-gradient(circle at 80% 90%,rgba(120,90,40,.12),transparent 50%);animation:sway 5s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1.5deg)}}
+.wanted::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF8077,var(--red));box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.wanted .wt{font:400 36px var(--stencil);color:var(--red);letter-spacing:.08em;line-height:1}
+.wanted .wp{height:100px;display:grid;place-items:end center;border:2px solid var(--ink);margin:4px 0 6px;background:linear-gradient(#E8DFC4,#D8CCA9);overflow:hidden}
+.wanted .wp svg{height:104px;width:auto;display:block}
+.wanted .wn{font:400 24px var(--stencil);line-height:1}
+.wanted .wd{font-size:11px;line-height:1.3;color:var(--ink-soft);margin-top:3px}
+.wanted .stampx{position:absolute;top:104px;left:-12px;transform:rotate(-18deg);border:3px solid var(--red);color:var(--red);font:400 24px var(--stencil);padding:0 8px;border-radius:6px;background:rgba(243,238,221,.75);letter-spacing:.04em}
+.wanted.caught .stampx{border-color:var(--green);color:var(--green);font-size:28px}
+@media (max-width:520px){.wanted{width:124px;padding:10px 8px}.wanted .wp{height:78px}.wanted .wp svg{height:82px}.wanted .wt{font-size:30px}.wanted .wn{font-size:20px}.wanted .stampx{top:84px;font-size:20px}}
+.how{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(28,36,51,.6)}
+.how summary{cursor:pointer;font-weight:800;color:var(--paper);font-size:16px}
+.how .lead{font-size:16px}
+.camp{position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(242,179,61,.18),0 18px 40px rgba(0,0,0,.35)}
+.camp::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.06) 50%,transparent 60%);background-size:250% 100%;animation:sweep 6s linear infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+.map .n.cur{animation:curp 1.6s ease-in-out infinite}
+@keyframes curp{0%,100%{box-shadow:0 0 0 0 rgba(242,179,61,.65)}50%{box-shadow:0 0 0 9px rgba(242,179,61,0)}}
+.map .n.done{box-shadow:0 0 12px rgba(47,168,107,.45)}
+.btn.big{position:relative;overflow:hidden}
+.btn.big::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.strip{background:linear-gradient(160deg,#1E2A44,#151B29);border:1px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:0 0 0 1px rgba(242,179,61,.15),0 0 26px rgba(242,179,61,.10)}
+.strip .lab{color:var(--amber)}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(8,11,18,.88);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow:auto;animation:fadein .35s}
+@keyframes fadein{from{opacity:0}}
+.icard{width:min(560px,100%);background:linear-gradient(165deg,#1E2A44,#121826);border:1px solid #3A4A6A;border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(242,179,61,.2);animation:popcard .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes popcard{from{transform:scale(.7) translateY(30px);opacity:0}}
+.icard .title{font-size:clamp(46px,12vw,76px);margin-top:4px}
+.icard p{font-size:17px;line-height:1.55;color:var(--hud);margin:10px 0}
+.iscene{position:relative;height:118px;margin:10px -18px 4px;overflow:hidden;border-block:1px dashed var(--line);background:radial-gradient(ellipse at 50% 120%,#24314F,transparent 70%),#141A26}
+.iscene .run{position:absolute;bottom:4px;animation:runacross 3.4s linear infinite}
+.iscene .run svg{display:block;width:100%;height:auto}
+.iscene .r1{width:80px}
+.iscene .r2{width:96px;animation-delay:.95s;left:110%}
+.iscene .r2 svg{transform:scaleX(-1)}
+@keyframes runacross{from{left:108%}to{left:-40%}}
+.iscene .lt{position:absolute;bottom:14px;font:700 26px var(--type);color:var(--amber);opacity:0;text-shadow:0 0 10px rgba(242,179,61,.7);animation:drop 3.4s linear infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-46px) rotate(-30deg)}6%{opacity:1;transform:translateY(0) rotate(0)}25%{opacity:1;transform:scale(1)}29%,100%{opacity:0;transform:scale(.2)}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px;text-align:right}
+.feats div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;animation:popin .45s cubic-bezier(.3,1.6,.5,1) backwards}
+.feats div:nth-child(2){animation-delay:.15s}.feats div:nth-child(3){animation-delay:.3s}.feats div:nth-child(4){animation-delay:.45s}
+.feats i{font-style:normal;font-size:28px;grid-row:span 2}
+.feats b{color:var(--paper);font-size:16px}
+.feats span{font-size:13px;color:var(--hud-soft);line-height:1.35}
+.newtag{display:inline-block;background:var(--red);color:#fff;font:800 11px var(--ui);padding:2px 7px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.wanted,.camp::before,.btn.big::after,.map .n.cur,.v2,.iscene .run,.iscene .lt{animation:none}.iscene .lt{opacity:1}}
 </style>
 </head>
 <body>
@@ -198,11 +251,36 @@ input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px
     <div class="agent"><span class="badge" id="rankBadge">1</span><span>סוכן/ת <b id="codeTop">—</b></span></div>
   </div>
 
+  <div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT">
+    <div class="icard">
+      <div class="kicker">הודעה דחופה מהמטה</div>
+      <h1 class="title" id="introT">סוכני הכתיב <span>2.0</span></h1>
+      <div class="iscene" aria-hidden="true"><div class="run r1" id="iRac"></div><div class="run r2" id="iCham"></div>
+        <span class="lt" style="left:78%;animation-delay:.6s">א</span><span class="lt" style="left:56%;animation-delay:1.12s">ט</span><span class="lt" style="left:34%;animation-delay:1.63s">ק</span><span class="lt" style="left:12%;animation-delay:2.15s">ע</span></div>
+      <p><b style="color:var(--amber)">דוקטור שיבוש ברח עם שק מלא אותיות!</b> המשחק שודרג, וזיקי הזיקית צריכה אתכם למרדף.</p>
+      <div class="feats">
+        <div><i>🗺️</i><b>8 תיקים</b><span>סיפור מרדף, שלב אחרי שלב</span></div>
+        <div><i>🔑</i><b>אותיות סודיות</b><span>כל הודעה שתיקנתם שווה אות</span></div>
+        <div><i>🧩</i><b>פאזלים וצפנים</b><span>מרכיבים מילת קוד ומפענחים צופן</span></div>
+        <div><i>🔍</i><b>גאדג׳טים</b><span>זכוכית מגדלת, סורק ומשקפי לילה</span></div>
+      </div>
+      <button class="btn big" id="introGo">יאללה למרדף! 🕵️</button>
+    </div>
+  </div>
+
   <section id="hq">
-    <div class="kicker">סודי ביותר · מטה הפענוח</div>
-    <h1 class="title">סוכני <span>הכתיב</span></h1>
+    <div class="hero">
+      <div>
+        <div class="kicker">סודי ביותר · מטה הפענוח</div>
+        <h1 class="title">סוכני <span>הכתיב</span></h1>
+        <div class="v2">⚡ חדש: המרדף!</div>
+      </div>
+      <div class="wanted" id="wanted"><div class="wt">מבוקש</div><div class="wp" id="wRac"></div><div class="wn">דוקטור שיבוש</div><div class="wd">דביבון עם מונוקל.<br>שותל שגיאות כתיב.</div><div class="stampx" id="wStamp">טרם נתפס</div></div>
+    </div>
     <div class="camp" id="camp"></div>
+    <details class="how"><summary>איך משחקים?</summary>
     <p class="lead">דוקטור שיבוש שותל שגיאות כתיב בהודעות שאנחנו מיירטים. המשימה שלכם: למצוא את המילה המשובשת, ולתקן אותה. כל מילה שתפספסו נכנסת לרשימת המעקב וחוזרת אליכם, עד שתתפסו אותה שלוש פעמים ברצף. והמטה לומד: הוא שולח יותר ממה שקשה לכם. וככל שתצליחו, רמת הסיווג עולה ודוקטור שיבוש מתחכם: מילים קשות יותר, כמה שיבושים בהודעה אחת, ובסוף גם בלי לגלות לכם כמה.</p>
+    </details>
     <div class="grid2">
       <div class="panel">
         <h3>תיק הסוכן</h3>
@@ -582,6 +660,7 @@ const words=n=>n===1?'מילה אחת':n+' מילים';
 function focusText(){const w=weakest(),n=watchList(ST).length;return w?'המטה ישלח לכם עוד הודעות עם '+PATTERNS[w].name+', כי שם דוקטור שיבוש הכי מצליח להפתיע אתכם.'+(n?' וגם '+words(n)+' מרשימת המעקב.':''):n?'במשימה הבאה '+(n===1?'תחזור מילה אחת':'יחזרו '+n+' מילים')+' מרשימת המעקב, ועוד מילים חדשות.':'המטה עדיין לומד אתכם. כל הודעה מלמדת אותו עוד משהו.'}
 function renderHQ(){
   renderCamp();
+  {const caught=camp().c>=CASES.length;if(!$('#wRac').firstChild)$('#wRac').innerHTML=racSVG();$('#wStamp').textContent=caught?'נתפס!':'טרם נתפס';$('#wanted').classList.toggle('caught',caught)}
   const r=rankOf(ST.msgs);$('#rankBadge').textContent=r+1;$('#codeTop').textContent=ST.code||'—';$('#code').value=ST.code||'';
   $('#sMsgs').textContent=ST.msgs;const tot=ST.found+ST.missed;$('#sAcc').textContent=tot?Math.round(ST.found/tot*100)+'%':'–';
   $('#sRank').textContent=RANKS[r][1];$('#sNext').textContent=r<RANKS.length-1?'עוד '+(RANKS[r+1][0]-ST.msgs)+' לדרגה הבאה':'הדרגה הגבוהה ביותר';
@@ -789,7 +868,7 @@ function outro(){
 let M=null;
 const elOf=i=>$('#msg .w[data-i="'+i+'"]');
 const showFixed=(r,e)=>{const el=elOf(e.idx);el.classList.remove('hit');el.classList.add('fixed');el.innerHTML=markup(e.word,letterDiff(e.word,e.wrong))+r.words[e.idx].slice(e.wrong.length)};
-function startMission(){const k=caseOf(camp().c);M={k,per:chars(k.code).length,got:[],used:{},i:0,res:[],watchBefore:new Set(watchList(ST).map(x=>x.word)),rankBefore:rankOf(ST.msgs),lvlBefore:lvlOf(ST),found:0};$('#stripCham').innerHTML=chamSVG();$('#racPeek').innerHTML=racSVG()+'<b></b>';show('mission');nextMsg()}
+function startMission(){const k=caseOf(camp().c);M={k,per:chars(k.code).length,got:[],used:{},i:0,res:[],watchBefore:new Set(watchList(ST).map(x=>x.word)),rankBefore:rankOf(ST.msgs),lvlBefore:lvlOf(ST),found:0};$('#stripCham').innerHTML=chamSVG();$('#strip .lab').textContent='🔎 '+(k.extra?k.name:'תיק '+(k.n+1))+' · אותיות הקוד';$('#racPeek').innerHTML=racSVG()+'<b></b>';show('mission');nextMsg()}
 function dots(){$('#dots').innerHTML=Array.from({length:M.per},(_,i)=>'<i class="'+(i<M.res.length?(M.res[i]?'ok':'bad'):i===M.i?'cur':'')+'"></i>').join('')}
 function nextMsg(){
   M.L=LVL[lvlOf(ST)];M.r=nextRound(ST,Math.random,M.L);M.wrong=0;M.hinted=false;M.done=false;M.fixing=null;M.out=M.r.errs.map(()=>null);
@@ -867,6 +946,8 @@ function debrief(){
 }
 $('#again').addEventListener('click',openCase);$('#toHq').addEventListener('click',()=>{renderHQ();show('hq')});
 renderHQ();show('hq');
+if(!localStorage.getItem('spellAgentsV2')){$('#iRac').innerHTML=racSVG();$('#iCham').innerHTML=chamSVG();$('#intro').hidden=false;$('#introGo').focus()}
+$('#introGo').addEventListener('click',()=>{try{localStorage.setItem('spellAgentsV2','1')}catch(e){}$('#intro').hidden=true;$('#start')&&$('#start').focus()});
 if(location.search.includes('test'))window.__sp={get M(){return M},get ST(){return ST},get PZ(){return PZ},tap,fix,start:startMission,goPuzzle,openCase};
 </script>
 </body>

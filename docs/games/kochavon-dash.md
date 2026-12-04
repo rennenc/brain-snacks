@@ -8,8 +8,9 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 
 ## How it plays
 
-- **Steer:** tap a lane, or swipe left and right (arrow keys on a computer).
-- **Jump:** swipe up, tap the yellow "קפיצה" button, or press Space / ↑.
+- **Steer:** tap a lane, or swipe left and right. On a computer: ← → or A / D.
+- **Keyboard:** the arrows and W A S D both work. Letters are read by their position on the keyboard, so they work with a Hebrew layout or Caps Lock on. P or Esc pauses.
+- **Jump:** swipe up, tap the yellow "קפיצה" button, or press Space / ↑ / W.
 - **Duck:** swipe down, tap the blue "התכופפות" button, or press ↓ / S. A tap ducks for 0.9 s;
   holding the button (or ↓) stays down for as long as it is held. Ducking also cancels a jump.
   Until the child has ducked under a high obstacle once, the first three high obstacles in a run
@@ -55,8 +56,9 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 | Question types (mix any) | חשבון, לוח הכפל, חלקי דיבור, אנגלית, כתיב נכון, קריאה |
 | Reading time | מסתגל (default) or בלי הגבלה |
 | Read aloud (🎤) | off by default; see below |
-| Arithmetic operations | חיבור, חיסור, כפל, חילוק |
-| Number range | up to 10, 20 or 100 (multiplication and division factors stay up to 5 or 10) |
+| Arithmetic operations | חיבור, חיסור, כפל, חילוק, חזקות |
+| Number range | up to 10, 20, 100 or 1000 (multiplication and division factors stay up to 5 or 10; at 1000 they are a one-digit number times a two-digit one, or a round ten times a one-digit number, such as 7 × 46 or 60 × 8) |
+| Negative numbers | בלי (default) or גם שליליים: operands and answers can be negative, such as 4 − 9, −6 + (−3), (−3) × 5. A negative second operand or power base is shown in brackets. One wrong answer is often the same number with the opposite sign. |
 | Speed | רגוע, רגיל, מהיר |
 
 Wrong answers are near misses (±1, ±2, ±10, or the next multiple), so the child has to really
@@ -144,3 +146,10 @@ in `tools/kochavon-dash/readaloud.js` (notes in `readaloud-NOTES.md`):
 - It only fires when one word is clearly ahead; gates whose words sound alike (spelling gates, ט/ת,
   כ/ק/ח…) and number or English gates are not listened to.
 - Not yet tuned with a real child's voice; the thresholds are a first guess (see the notes).
+
+## Powers (חזקות)
+
+Squares, cubes, and powers of 2, 3 and 10 whose value fits the number range (up to 10: 2², 2³, 3²; up to 1000:
+squares up to 15², cubes up to 10³, 2⁹, 3⁶, 10³). From range 20, about one question in eight is a power of 0 or 1.
+With negative numbers on, the base is sometimes negative: (−2)³ = −8, (−3)² = 9. One wrong answer is usually the
+classic mistake of multiplying base by exponent (3² → 6).

@@ -214,6 +214,8 @@ canvas#world{position:fixed; inset:0; width:100%; height:100%; display:block}
       <div class="chips" id="opChips"></div>
       <h3>עד איזה מספר?</h3>
       <div class="chips" id="rangeChips"></div>
+      <h3>מספרים שליליים</h3>
+      <div class="chips" id="negChips"></div>
     </div>
     <div class="set">
       <div class="sep"></div>
@@ -780,10 +782,10 @@ const CATS = [
   {id:'spell', name:'כתיב נכון'},
   {id:'read', name:'קריאה'}
 ];
-const OPS = [{id:'+', name:'חיבור'}, {id:'-', name:'חיסור'}, {id:'x', name:'כפל'}, {id:'/', name:'חילוק'}];
-const RANGES = [10, 20, 100];
+const OPS = [{id:'+', name:'חיבור'}, {id:'-', name:'חיסור'}, {id:'x', name:'כפל'}, {id:'/', name:'חילוק'}, {id:'^', name:'חזקות'}];
+const RANGES = [10, 20, 100, 1000];
 const SPEEDS = [{id:'calm', name:'רגוע', v:1.75}, {id:'normal', name:'רגיל', v:2.3}, {id:'fast', name:'מהיר', v:3}];
-let cfg = Object.assign({cats:['math'], ops:['+','-'], range:20, speed:'normal', readTimer:'adaptive', voice:false}, store.get('cfg', {}));
+let cfg = Object.assign({cats:['math'], ops:['+','-'], range:20, neg:false, speed:'normal', readTimer:'adaptive', voice:false}, store.get('cfg', {}));
 function saveCfg(){ store.set('cfg', cfg); }
 
 /* ================= sound ================= */
@@ -925,22 +927,59 @@ const ENG = [['dog','כלב'],['cat','חתול'],['sun','שמש'],['moon','יר�
 const rnd = n => Math.floor(Math.random() * n);
 const pickOne = a => a[rnd(a.length)];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const SYM = {'+':'+', '-':'−', 'x':'×', '/':'÷'};
-function numDistractors(ans, spread){
+const SYM = {'+':'+', '-':'−', 'x':'×', '/':'÷', '^':'x²'};
+/* numbers: a real minus sign, and brackets around a negative second operand or base */
+const fmt = n => n < 0 ? '−' + (-n) : String(n);
+const par = n => n < 0 ? '(' + fmt(n) + ')' : fmt(n);
+function numDistractors(ans, spread, neg){
   const c = new Set();
-  const cand = shuffle([ans + 1, ans - 1, ans + 2, ans - 2, ans + spread, ans - spread, ans + 3, ans + 10, ans - 10].filter(v => v >= 0 && v !== ans));
+  if (neg && ans !== 0 && Math.random() < .6) c.add(-ans);              /* the sign mistake */
+  const cand = shuffle([ans + 1, ans - 1, ans + 2, ans - 2, ans + spread, ans - spread, ans + 3, ans + 10, ans - 10].filter(v => (neg || v >= 0) && v !== ans));
   for (const v of cand) { if (c.size < 2) c.add(v); }
   return [...c];
 }
-function mathQ(ops, R){
-  const op = pickOne(ops); let a, b, ans;
-  const f = R <= 10 ? 5 : 10;
-  if (op === '+') { a = 1 + rnd(R - 1); b = 1 + rnd(R - a); ans = a + b; }
-  else if (op === '-') { a = 2 + rnd(R - 1); b = 1 + rnd(a - 1); ans = a - b; }
-  else if (op === 'x') { a = 1 + rnd(f); b = 1 + rnd(f); ans = a * b; }
-  else { b = 1 + rnd(f); ans = 1 + rnd(f); a = b * ans; }
-  const spread = op === 'x' ? Math.max(a, b) : (R >= 20 ? 10 : 3);
-  return {label:'כמה זה?', html:'<span class="num">' + a + ' ' + SYM[op] + ' ' + b + ' = ?</span>', plain:a + ' ' + SYM[op] + ' ' + b, ans:String(ans), wrong:numDistractors(ans, spread).map(String), num:true};
+/* powers that fit the range: squares, cubes, powers of 2, 3 and 10, and now and then ⁰ and ¹ */
+function powPool(R){
+  const out = [];
+  for (let b = 2; b <= 15; b++) for (let e = 2; e <= 9; e++) {
+    const v = b ** e; if (v > R) break;
+    if (e === 2 || (e === 3 && b <= 10) || b <= 3 || b === 10) out.push([b, e]);
+  }
+  return out;
+}
+function mathQ(ops, R, neg){
+  const op = pickOne(ops); let a, b, ans, html, plain;
+  const f = R <= 10 ? 5 : 10, sg = () => neg && Math.random() < .45 ? -1 : 1;
+  if (op === '+') { a = 1 + rnd(R - 1); b = 1 + rnd(R - a); if (neg) { a *= sg(); b *= sg(); } ans = a + b; }
+  else if (op === '-') {
+    if (neg && Math.random() < .65) { a = rnd(R) * sg(); b = 1 + rnd(Math.max(1, R - Math.abs(a))); if (Math.random() < .3) b = -b; }
+    else { a = 2 + rnd(R - 1); b = 1 + rnd(a - 1); }
+    ans = a - b;
+  }
+  else if (op === 'x' || op === '/') {
+    let p, q;
+    if (R >= 1000) { if (Math.random() < .5) { p = 2 + rnd(8); q = 11 + rnd(89); } else { p = 10 * (1 + rnd(9)); q = 2 + rnd(8); } if (Math.random() < .5) [p, q] = [q, p]; }
+    else { p = 1 + rnd(f); q = 1 + rnd(f); }
+    p *= sg(); q *= sg();
+    if (op === 'x') { a = p; b = q; ans = p * q; } else { a = p * q; b = p; ans = q; }
+  }
+  if (op === '^') {
+    let base, e;
+    if (R >= 20 && Math.random() < .12) { base = 2 + rnd(Math.min(R, 30) - 1); e = rnd(2); }
+    else { const pool = powPool(R), pr = pickOne(pool.length ? pool : [[2, 2]]); base = pr[0]; e = pr[1]; }
+    if (neg && Math.random() < .4) base = -base;
+    ans = base ** e;
+    html = par(base) + '<sup>' + e + '</sup>'; plain = html;
+    const c = [];
+    if (base * e !== ans) c.push(base * e);                                /* the classic mistake: 3² = 6 */
+    if (neg && base < 0 && e > 0) c.push(-ans);
+    shuffle([Math.abs(base) ** (e + 1) <= R * 4 ? base ** (e + 1) : ans + 2 * base, e > 0 ? base ** (e - 1) : base, ans + Math.abs(base), ans - 1, ans + 1, e === 0 ? 0 : ans * 2]).forEach(v => c.push(v));
+    const wrong = [...new Set(c.filter(v => v !== ans))].slice(0, 2);
+    return {label:'כמה זה?', html:'<span class="num">' + html + ' = ?</span>', plain, ans:fmt(ans), wrong:wrong.map(fmt), num:true};
+  }
+  const spread = op === 'x' ? Math.max(Math.abs(a), Math.abs(b)) : (R >= 20 ? 10 : 3);
+  plain = fmt(a) + ' ' + SYM[op] + ' ' + par(b);
+  return {label:'כמה זה?', html:'<span class="num">' + plain + ' = ?</span>', plain, ans:fmt(ans), wrong:numDistractors(ans, spread, neg).map(fmt), num:true};
 }
 /* ---------- what the child knows: kept between runs ---------- */
 let stats = store.get('stats', {}), reviewQ = [], practice = false, practiceList = [], learnedNow = [];
@@ -1013,7 +1052,7 @@ function makeQ(){
     const type = pickOne(bag); let pool = READ[type].filter(x => x.tier === use); if (!pool.length) pool = READ[type];
     return readQ(type, pickOne(pool));
   }
-  if (cat === 'math') return mathQ(cfg.ops.length ? cfg.ops : ['+'], cfg.range);
+  if (cat === 'math') return mathQ(cfg.ops.length ? cfg.ops : ['+'], cfg.range, !!cfg.neg);
   if (cat === 'times') { const q = mathQ(['x'], 100); q.label = 'לוח הכפל'; return q; }
   if (cat === 'pos') {
     /* the hard ones come up more often: conjunctions most of all */
@@ -1352,7 +1391,7 @@ function drawGate(gt){
     ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = Math.max(1.5, h * .06); rr(-w / 2, -h / 2, w, h, h * .32); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,.3)'; rr(-w * .38, -h * .4, w * .76, h * .16, h * .08); ctx.fill();
     const fam = /[֐-׿]/.test(t) ? 'Rubik, Arial Hebrew, sans-serif' : 'Fredoka, Rubik, sans-serif';
-    const size = fitSize(t, w * .84, h * .52, fam);
+    const size = fitSize(t, w * .84, h * .52, fam); ctx.direction = /[֐-׿]/.test(t) ? 'rtl' : 'ltr';
     txt(t, 0, h * .04, size, '#FFFFFF', 'rgba(0,0,0,.25)', fam.startsWith('F') ? 700 : 800, fam);
     if (gt.done && isRight) { ctx.fillStyle = '#FFFFFF'; ctx.font = '800 ' + (h * .35) + 'px Rubik'; ctx.fillText('✓', w * .38, -h * .42); }
     ctx.restore();
@@ -1526,7 +1565,7 @@ function newGate(){
   let q, tries = 0; do { q = makeQ(); tries++; } while (q.plain === lastPlain && tries < 8);
   lastPlain = q.plain; curQ = q;
   const opts = shuffle([q.ans, ...q.wrong].slice(0, 3));
-  while (opts.length < 3) opts.push(String(Number(q.ans) + opts.length + 3));
+  while (opts.length < 3) opts.push(fmt(Number(q.ans.replace('−', '-')) + opts.length + 3));
   gates.push({kind:'gate', z:ZMAX + 1, ans:opts, right:opts.indexOf(q.ans), done:false, age:0, q});
   /* a row of stars after the gate */
   const L = rnd(3) - 1, cf = LV(), high = Math.random() < cf.high;
@@ -1761,15 +1800,15 @@ cv.addEventListener('pointerup', e => {
 });
 addEventListener('keydown', e => {
   if (state === 'play') {
-    if (e.key === 'ArrowLeft' || e.key === 'a') { setLane(lane - 1); e.preventDefault(); }
-    else if (e.key === 'ArrowRight' || e.key === 'd') { setLane(lane + 1); e.preventDefault(); }
-    else if (e.key === 'ArrowUp' || e.key === ' ' || e.key === 'w') { jump(); e.preventDefault(); }
-    else if (e.key === 'ArrowDown' || e.key === 's') { if (!e.repeat) duck(); duckHold = true; e.preventDefault(); }
-    else if (e.key === 'Escape' || e.key === 'p') pauseGame();
-  } else if (state === 'paused' && (e.key === 'Escape' || e.key === 'p' || e.key === ' ')) resumeGame();
+    if (e.key === 'ArrowLeft' || e.code === 'KeyA') { setLane(lane - 1); e.preventDefault(); }
+    else if (e.key === 'ArrowRight' || e.code === 'KeyD') { setLane(lane + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || e.key === ' ' || e.code === 'KeyW') { jump(); e.preventDefault(); }
+    else if (e.key === 'ArrowDown' || e.code === 'KeyS') { if (!e.repeat) duck(); duckHold = true; e.preventDefault(); }
+    else if (e.key === 'Escape' || e.code === 'KeyP') pauseGame();
+  } else if (state === 'paused' && (e.key === 'Escape' || e.code === 'KeyP' || e.key === ' ')) resumeGame();
   else if ((state === 'menu' || state === 'over') && e.key === 'Enter' && $('settings').hidden) startGame();
 });
-addEventListener('keyup', e => { if (e.key === 'ArrowDown' || e.key === 's') duckHold = false; });
+addEventListener('keyup', e => { if (e.key === 'ArrowDown' || e.code === 'KeyS') duckHold = false; });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 $('pauseBtn').onclick = () => { sfx.click(); pauseGame(); };
 $('jumpBtn').addEventListener('pointerdown', e => { e.preventDefault(); ac(); jump(); });
@@ -1784,7 +1823,7 @@ function startPractice(){ ac(); if (cfg.voice) voiceEnable(); startGame({practic
 function modeText(){
   const cats = cfg.cats.map(c => CATS.find(x => x.id === c).name);
   let t = 'שאלות: ' + cats.join(', ');
-  if (cfg.cats.includes('math')) t += ' (' + cfg.ops.map(o => OPS.find(x => x.id === o).name).join(', ') + ', עד ' + cfg.range + ')';
+  if (cfg.cats.includes('math')) t += ' (' + cfg.ops.map(o => OPS.find(x => x.id === o).name).join(', ') + ', עד ' + cfg.range + (cfg.neg ? ', עם שליליים' : '') + ')';
   return t + ' · ' + SPEEDS.find(s => s.id === cfg.speed).name;
 }
 function renderMenu(){
@@ -1828,6 +1867,7 @@ function renderSettings(){
   chipRow($('catChips'), CATS.map(c => ({id:c.id, label:c.name})), id => cfg.cats.includes(id), id => toggle(cfg.cats, id));
   chipRow($('opChips'), OPS.map(o => ({id:o.id, label:o.name + ' <span class="num">' + SYM[o.id] + '</span>'})), id => cfg.ops.includes(id), id => { toggle(cfg.ops, id); if (!cfg.ops.length) cfg.ops.push(id); });
   chipRow($('rangeChips'), RANGES.map(r => ({id:r, label:'עד <span class="num">' + r + '</span>'})), id => cfg.range === id, id => cfg.range = id);
+  chipRow($('negChips'), [{id:false, label:'בלי'}, {id:true, label:'גם שליליים <span class="num">−5</span>'}], id => !!cfg.neg === id, id => cfg.neg = id);
   chipRow($('speedChips'), SPEEDS.map(s => ({id:s.id, label:s.name})), id => cfg.speed === id, id => cfg.speed = id);
   chipRow($('voiceChips'), [{id:true, label:'כן'}, {id:false, label:'לא'}], id => !!cfg.voice === id, id => { cfg.voice = id; if (id) voiceEnable(); else { try { ReadAloud.disable && ReadAloud.disable(); } catch(e){} } });
   voiceLabel();
