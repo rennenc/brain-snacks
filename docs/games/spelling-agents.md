@@ -25,12 +25,26 @@ fixed letter is highlighted and a short tip explains the trick.
   message is a review, so new words keep coming.
 - **More of what is hard.** Each trick has an accuracy score. The weaker it is, the more often the
   next messages use it, with new words that share the same trick, not the same list again.
+- **It gets harder as the agent gets better.** Five clearance levels. A perfect message (every error caught on the
+  first try, no hint) adds a quarter of a level and a miss takes away three quarters, so each player settles where about
+  three messages in four come out perfect. Players who already had 16+ messages at 85%+ start at level 2.
+  1. **שמור:** one error, three correction options.
+  2. **סודי:** longer words, 40 harder sentences (rarer words such as קברניט, טקטיקה, ארכיטקטית), four options.
+  3. **סודי ביותר:** sometimes two errors in one message; after fixing one, HQ says another is hiding.
+  4. **לעיניך בלבד:** up to three errors, and HQ no longer says how many: the agent presses "אין עוד שיבושים"
+     when they think the message is clean, and pressing it too early counts as a mistake.
+  5. **צופן אדום:** as level 4, but one wrong tap ends the message, and one option is the error plus a second wrong
+     letter.
+  Simulated players: one catching 95% of errors reaches level 5 in about 15 messages, 85% settles around level 4,
+  70% around level 2.
 - The agent can see all of it: a profile bar per trick, the watchlist with its progress dots, and
   a line before each mission saying what the next one will focus on.
 
 ## Notes
 
 - Everything is saved in the browser, per device.
+- Every misspelling the harder sentences can produce was checked by hand; about 35 that are real words
+  (נפתרה→נפטרה, במחבת→במחבט, רובוט→רובות) were added to the list of blocked words.
 - The engine is one DOM-free block at the top of the script. Simulated players were run against
   it: a player weak on ת/ט gets about 55–60% ת/ט messages, half of them new words, and each missed
   word returns about three times before it is released.

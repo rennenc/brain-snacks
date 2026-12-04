@@ -86,6 +86,9 @@ h1,h2,h3{margin:0;font-weight:400;font-family:var(--stencil);letter-spacing:.02e
 .fb.good{color:#7BE0A8}.fb.bad{color:#FF9389}.fb.info{color:var(--amber)}
 .rule{font-size:15px;color:var(--hud);background:var(--desk);border-inline-start:4px solid var(--amber);border-radius:0 8px 8px 0;padding:8px 12px}
 .why{font-size:12px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.lvlp{font:700 13px var(--ui);color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lvup{border:1px solid var(--amber);background:rgba(242,179,61,.12);border-radius:10px;padding:6px 10px;margin-bottom:6px;color:var(--amber);font-weight:700}
+.lvdn{color:var(--hud-soft);font-size:15px;margin-bottom:4px}
 .why.review{color:var(--amber)}.why.new{color:var(--cyan)}.why.again{color:var(--hud-soft)}
 .scan{position:absolute;inset:0;pointer-events:none;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(86,199,232,.25),transparent);background-size:30% 100%;background-repeat:no-repeat;animation:scan 1s ease-in-out}
 @keyframes scan{from{background-position:120% 0}to{background-position:-20% 0}}
@@ -110,12 +113,13 @@ input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px
   <section id="hq">
     <div class="kicker">סודי ביותר · מטה הפענוח</div>
     <h1 class="title">סוכני <span>הכתיב</span></h1>
-    <p class="lead">דוקטור שיבוש שותל שגיאות כתיב בהודעות שאנחנו מיירטים. המשימה שלכם: למצוא את המילה המשובשת, ולתקן אותה. כל מילה שתפספסו נכנסת לרשימת המעקב וחוזרת אליכם, עד שתתפסו אותה שלוש פעמים ברצף. והמטה לומד: הוא שולח יותר ממה שקשה לכם.</p>
+    <p class="lead">דוקטור שיבוש שותל שגיאות כתיב בהודעות שאנחנו מיירטים. המשימה שלכם: למצוא את המילה המשובשת, ולתקן אותה. כל מילה שתפספסו נכנסת לרשימת המעקב וחוזרת אליכם, עד שתתפסו אותה שלוש פעמים ברצף. והמטה לומד: הוא שולח יותר ממה שקשה לכם. וככל שתצליחו, רמת הסיווג עולה ודוקטור שיבוש מתחכם: מילים קשות יותר, כמה שיבושים בהודעה אחת, ובסוף גם בלי לגלות לכם כמה.</p>
     <div class="grid2">
       <div class="panel">
         <h3>תיק הסוכן</h3>
         <div class="row"><label for="code" class="note">שם קוד:</label><input class="code" id="code" maxlength="18" placeholder="למשל: נשר"></div>
         <div class="stat"><div><b id="sMsgs">0</b><small>הודעות פוענחו</small></div><div><b id="sAcc">–</b><small>דיוק</small></div><div><b id="sRank">ברונזה</b><small id="sNext">דרגה</small></div></div>
+        <div class="focus" id="lvlLine"></div>
         <div class="focus" id="focusLine"></div>
         <button class="btn big" id="start">משימה חדשה: 8 הודעות</button>
       </div>
@@ -133,7 +137,7 @@ input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px
   </section>
 
   <section id="mission" hidden>
-    <div class="mbar"><button class="btn ghost" id="abort">חזרה למטה</button><div class="dots" id="dots"></div></div>
+    <div class="mbar"><button class="btn ghost" id="abort">חזרה למטה</button><span class="lvlp" id="lvlPill"></span><div class="dots" id="dots"></div></div>
     <div class="file" id="file">
       <div class="fhead"><div><div id="fNum">הודעה מיורטת</div><div id="fWhy" style="margin-top:4px"></div></div><div class="stamp">יירוט</div></div>
       <div class="msg" id="msg"></div>
@@ -261,8 +265,52 @@ const SENTENCES=[
 'החשמל נפסק בכל השכונה בגלל הסערה.',
 'הסיפור על הנסיך האבוד ריגש את כולם.'
 ];
+/* harder messages, used from clearance level 2 on: longer sentences and rarer words */
+const HARD=SENTENCES.length;
+SENTENCES.push(
+'המעבדה התחילה לחקור תרופה חדשה נגד חיידקים עמידים.',
+'הטכנאי תיקן את המעלית התקועה בקומה העשרים.',
+'החוקרים תיעדו מנהגים עתיקים של שבטים נוודים במדבר.',
+'האקלים בעולם מתחמם, והקרחונים בקטבים נמסים במהירות.',
+'הטבחית הקפיצה ירקות טריים במחבת לוהטת.',
+'הקהל התלהב מהאקרובטים שקפצו מעל הטרמפולינה.',
+'התעמלות קרקע דורשת גמישות, כוח וסבלנות.',
+'המתאבקים התכוננו לקרב המכריע בתחרות האולימפית.',
+'הטלפון התחמם וכבה באמצע השיחה.',
+'הקברניט הכריז שהאונייה תעגון בנמל עם שחר.',
+'החשמלאי החליף את הכבלים הישנים בתקרת המטבח.',
+'העיתונאית חקרה את תעלומת האוצר שנעלם מהטירה.',
+'הפרחים הנדירים פורחים רק פעם אחת בעשר שנים.',
+'האסטרטגיה של המאמן הפתיעה את הקבוצה היריבה.',
+'הטירונים התאמנו בטקטיקה של הסוואה והתגנבות.',
+'המדריכה הסבירה איך חרקים מתקשרים בעזרת ריחות.',
+'הטכנולוגיה החדשה מאפשרת לשוחח עם אנשים בכל העולם.',
+'המכשפה בסיפור רקחה שיקוי מעשבים מרים.',
+'הקוסמונאוטים חזרו לקרקע אחרי חצי שנה בתחנת החלל.',
+'הארכיטקטית תכננה מגדל מזכוכית שמשקף את השקיעה.',
+'אחרי הסערה העצים הכבדים חסמו את הכביש הראשי.',
+'התעלומה נפתרה כשהבלש מצא את המפתח בתוך הקערה.',
+'הטווס פתח את זנבו הצבעוני והקהל מחא כפיים.',
+'המשקפת החדשה עזרה לנו לעקוב אחרי העטלפים בחושך.',
+'הקטטה בחצר הסתיימה כשהמחנכת הגיעה.',
+'בתערוכת המדע הציגו התלמידים רובוט שמנקה חלונות.',
+'התאומים התווכחו מי מהם יקבל את החדר הגדול.',
+'ההתנדבות בבית האבות מעשירה גם את המתנדבים עצמם.',
+'הנחיתה על הירח הייתה אחד ההישגים הגדולים של המאה העשרים.',
+'השליח עקף את הפקק והביא את המשלוח בזמן.',
+'בטקס הסיום חילקו תעודות הצטיינות לתלמידים המצטיינים.',
+'הצוללנים חקרו את שרידי הספינה הטבועה בקרקעית.',
+'הקרנף הענק התקרב לאט אל מקווה המים.',
+'אחרי האימון כאבו לי השרירים בכל הגוף.',
+'החקלאית השקתה את השתילים בטפטפות חכמות.',
+'התקלה במחשב גרמה לעיכוב בהמראה של כל הטיסות.',
+'המפקחת התפעלה מהעבודה המקורית של התלמידה.',
+'בחורבות המבצר מצאו הארכיאולוגים כתובת עתיקה.',
+'העטלפים יוצאים לצוד חרקים רק אחרי השקיעה.',
+'הכתב התעקש לראיין את הקפטן של הנבחרת.'
+);
 /* Real words a planted error must never turn into (checked together with every word above). */
-const REAL=`אם עם אל על אין עין עת את אתה עתה טל תל כל קל חל כלב חלב קלב חם כן חן קן חג כמה חמה קמה כוח קוח כוס חוס אח אך עד אד עור אור עז אז עזה אזה עלה אלה עלי אלי עבר אבר ערב ארב עמד אמד עוף אוף תם טם טוב תוב טוב בית בטח בתח טעם תעם מטה מתה שתה שטה קר כר חר קרה כרה חרה קול כול חול חלה כלה קלה תפס טפס תיק טיק כתב כתף קטן חטף קטף חתך כתם כתר כיתה כתה חיתה חטה חטא קטע חתול כתוב כרוב קרוב חרוב סוד שוד סם שם סל של ספר שפר סוף שוף סיר שיר סער שער סבל שבל סלע שלע מסה משה עשה אשה אשת עשת עשר אשר עשב אשב עשן אשן מעט מאט רעש ראש רעה ראה בעל באל שעל שאל נעל נאל לעג לאג כלי קלי חלי חלום כלום קלום חוף כוף קוף חיה כיה קיה כפה חפה קפה חום כום קום בכי בחי בקי זכה זחה זקה לחם לכם לקם מחר מכר מקר חרב כרב קרב תרה טרה שקט שכט סכה סוכה שוכה תוך טוך תות טות טטט מלח מלך מלכ רך רח שך סך תך תכ שלום שלומ ים ימ עם עמ גן גנ עץ עצ כף כפ אף אפ דף דפ קיץ קיצ חוץ חוצ ארץ ארצ סוף סופ מוצ גנה גינה גנב דבר דיבר דובר חבר חיבר חובר ספר סיפר סופר לבן לובן כתב כיתב כותב שמר שומר שימר שמרה שלחן שולחן דג דגם יד יום ים קם כם חם תה טה עט אט כת חת קת סת שת אמת אמט עמת גמל קמל חמל כמל טבע תבע תבח טבח טבה תבה תבל טבל תבלין מצע ערוכים אבודה עיבוד לעיבוד מארה נעם בכלל חדי חיקה כרים הכרים תיכן תביעת תבעה תביעה טבעת שבע חדשים גלו נחה חכה מהרה עבדה כלף חלף עצב עצבע אצבע עמוד עמד אמוד חזק כזק חלק כלק חסר כסר כסא כסה כיסא כיסה מכה מחה מקה חסה כסה קשה כשה חשה עצה אצה קצה קצא עלה עלא אלה אלא מלא מלה תלה טלה תלא טלא בטל בתל עתה אתה עטה תפוח טפוח כתבה חתבה קתבה מחלה מכלה מקלה חלה כלה קלה חם קם כם השאון שאון באולם אולם אנק לשאר שאר אצר ההודאה הודאה ביאר אשיר האצים מהכלל כלל מתכת מחירה לרחבת רחבת החי תחננו מצה סבה הוה אמה רבא שנא הבה הטחנה טחנה קשט מוטח חיקו הקובע קובע לחכות חוכר החוכר`.split(/\s+/);
+const REAL=`אם עם אל על אין עין עת את אתה עתה טל תל כל קל חל כלב חלב קלב חם כן חן קן חג כמה חמה קמה כוח קוח כוס חוס אח אך עד אד עור אור עז אז עזה אזה עלה אלה עלי אלי עבר אבר ערב ארב עמד אמד עוף אוף תם טם טוב תוב טוב בית בטח בתח טעם תעם מטה מתה שתה שטה קר כר חר קרה כרה חרה קול כול חול חלה כלה קלה תפס טפס תיק טיק כתב כתף קטן חטף קטף חתך כתם כתר כיתה כתה חיתה חטה חטא קטע חתול כתוב כרוב קרוב חרוב סוד שוד סם שם סל של ספר שפר סוף שוף סיר שיר סער שער סבל שבל סלע שלע מסה משה עשה אשה אשת עשת עשר אשר עשב אשב עשן אשן מעט מאט רעש ראש רעה ראה בעל באל שעל שאל נעל נאל לעג לאג כלי קלי חלי חלום כלום קלום חוף כוף קוף חיה כיה קיה כפה חפה קפה חום כום קום בכי בחי בקי זכה זחה זקה לחם לכם לקם מחר מכר מקר חרב כרב קרב תרה טרה שקט שכט סכה סוכה שוכה תוך טוך תות טות טטט מלח מלך מלכ רך רח שך סך תך תכ שלום שלומ ים ימ עם עמ גן גנ עץ עצ כף כפ אף אפ דף דפ קיץ קיצ חוץ חוצ ארץ ארצ סוף סופ מוצ גנה גינה גנב דבר דיבר דובר חבר חיבר חובר ספר סיפר סופר לבן לובן כתב כיתב כותב שמר שומר שימר שמרה שלחן שולחן דג דגם יד יום ים קם כם חם תה טה עט אט כת חת קת סת שת אמת אמט עמת גמל קמל חמל כמל טבע תבע תבח טבח טבה תבה תבל טבל תבלין מצע ערוכים אבודה עיבוד לעיבוד מארה נעם בכלל חדי חיקה כרים הכרים תיכן תביעת תבעה תביעה טבעת שבע חדשים גלו נחה חכה מהרה עבדה כלף חלף עצב עצבע אצבע עמוד עמד אמוד חזק כזק חלק כלק חסר כסר כסא כסה כיסא כיסה מכה מחה מקה חסה כסה קשה כשה חשה עצה אצה קצה קצא עלה עלא אלה אלא מלא מלה תלה טלה תלא טלא בטל בתל עתה אתה עטה תפוח טפוח כתבה חתבה קתבה מחלה מכלה מקלה חלה כלה קלה חם קם כם השאון שאון באולם אולם אנק לשאר שאר אצר ההודאה הודאה ביאר אשיר האצים מהכלל כלל מתכת מחירה לרחבת רחבת החי תחננו מצה סבה הוה אמה רבא שנא הבה הטחנה טחנה קשט מוטח חיקו הקובע קובע לחכות חוכר החוכר אמידים טרופה מחבט חוח התקוננו קבה חבה חבלים קבלים עוצר שוכח תחננה נפטרה אזרה רובות עבות הביע חכרו חכרה מכווה שקטה כמות התכלה אתיקה ירכות נאלם רעשי מנכה מצעו קברנית התירה חרכים חוכרים יכבל`.split(/\s+/);
 
 /* Spelling engine: no DOM here, so it can be tested on its own.
    An error is a real mistake pattern applied to a real word; the player's misses steer what comes next. */
@@ -312,39 +360,78 @@ const wordsFor=p=>Object.values(bank()).filter(x=>x.pats.includes(p));
 function freshState(){const pats={};for(const p of PKEYS)pats[p]={a:0,e:0};return{round:0,words:{},pats,recent:[],found:0,missed:0}}
 const GAPS=[2,5,9];
 function pick(arr,rnd){return arr[Math.floor(rnd()*arr.length)]}
-/* choose the next message: watchlist words that are due come first, then the weakest pattern gets the most practice, with new words before old ones */
-function nextRound(st,rnd=Math.random){
-  const B=bank(),recentS=new Set(st.recent);
-  const due=Object.entries(st.words).filter(([w,s])=>s.watch&&s.due<=st.round&&B[w]).sort((a,b)=>a[1].due-b[1].due);
-  if(due.length&&!st.lastReview){const[w,s]=due[0];const p=B[w].pats.includes(s.pat)?s.pat:pick(B[w].pats,rnd);return build(B[w],p,st,rnd,'review')}
-  if(st.round>2&&rnd()<.12){let si;for(let k=0;k<20;k++){si=Math.floor(rnd()*SENTENCES.length);if(!recentS.has(si))break}return{si,clean:true,words:SENTENCES[si].split(' ')}}
-  const weights=PKEYS.map(p=>{const s=st.pats[p];return .35+2.2*(s.e+1)/(s.a+2)+(s.a<2?.6:0)});
-  let r=rnd()*weights.reduce((a,b)=>a+b,0),p=PKEYS[0];for(let i=0;i<PKEYS.length;i++){r-=weights[i];if(r<=0){p=PKEYS[i];break}}
-  const cands=wordsFor(p).filter(x=>!(st.words[x.word]&&st.words[x.word].mastered));
-  const fresh=cands.filter(x=>!st.words[x.word]),pool=(fresh.length&&rnd()<.75?fresh:cands).filter(x=>x.sent.some(si=>!recentS.has(si)));
+/* clearance levels: four perfect messages move the agent up a level, and a miss costs as much as three of them,
+   so each player settles where about three messages in four come out perfect */
+const LVL=[null,
+  {name:'שמור',opts:3,errs:[1,0,0],taps:2,tell:true,clean:.12,hard:0,long:0,desc:'שיבוש אחד בהודעה ושלוש אפשרויות תיקון.'},
+  {name:'סודי',opts:4,errs:[1,0,0],taps:2,tell:true,clean:.15,hard:.35,long:.6,desc:'מילים ארוכות יותר, משפטים קשים יותר וארבע אפשרויות תיקון.'},
+  {name:'סודי ביותר',opts:4,errs:[.6,.4,0],taps:2,tell:true,clean:.12,hard:.55,long:.7,desc:'לפעמים מסתתרים שני שיבושים באותה הודעה.'},
+  {name:'לעיניך בלבד',opts:4,errs:[.4,.45,.15],taps:2,tell:false,clean:.15,hard:.65,long:.7,desc:'עד שלושה שיבושים, והמטה לא מגלה כמה. אתם מחליטים מתי ההודעה נקייה.'},
+  {name:'צופן אדום',opts:4,errs:[.25,.5,.25],taps:1,tell:false,clean:.15,hard:.75,long:.8,twin:true,desc:'עד שלושה שיבושים, טעות אחת בלבד, ותיקונים מבלבלים במיוחד.'}];
+const lvlOf=st=>Math.max(1,Math.min(5,Math.floor(st.lvl||1)));
+function climb(st,ok){st.lvl=ok?Math.min(5.99,(st.lvl||1)+.25):Math.max(1,(st.lvl||1)-.75);return lvlOf(st)}
+const weak=(st,p)=>{const s=st.pats[p];return(s.e+1)/(s.a+2)};
+function weightedPat(st,rnd){
+  const weights=PKEYS.map(p=>{const s=st.pats[p];return .35+2.2*weak(st,p)+(s.a<2?.6:0)});
+  let r=rnd()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<PKEYS.length;i++){r-=weights[i];if(r<=0)return PKEYS[i]}return PKEYS[0];
+}
+/* choose the next message: watchlist words that are due come first, then the weakest pattern gets the most practice, with new words before old ones.
+   The level decides how hard: longer words, the harder sentences, and how many errors hide in one message */
+function nextRound(st,rnd=Math.random,L=LVL[lvlOf(st)]){
+  const B=bank(),recentS=new Set(st.recent),okS=si=>L.hard>0||si<HARD;
+  const due=Object.entries(st.words).filter(([w,s])=>s.watch&&s.due<=st.round&&B[w]&&B[w].sent.some(okS)).sort((a,b)=>a[1].due-b[1].due);
+  if(due.length&&!st.lastReview){const[w,s]=due[0];const p=B[w].pats.includes(s.pat)?s.pat:pick(B[w].pats,rnd);return more(build(B[w],p,st,rnd,'review',L),st,rnd,L)}
+  if(st.round>2&&rnd()<L.clean){let si=0;for(let k=0;k<30;k++){si=Math.floor(rnd()*SENTENCES.length);if(okS(si)&&!recentS.has(si))break}if(!okS(si))si=Math.floor(rnd()*HARD);return{si,clean:true,words:SENTENCES[si].split(' '),errs:[]}}
+  const p=weightedPat(st,rnd);
+  let cands=wordsFor(p).filter(x=>!(st.words[x.word]&&st.words[x.word].mastered)&&x.sent.some(okS));
+  const narrow=f=>{const c=cands.filter(f);if(c.length)cands=c};
+  if(rnd()<L.long)narrow(x=>x.word.length>=5);
+  if(rnd()<L.hard)narrow(x=>x.sent.some(si=>si>=HARD));
+  const fresh=cands.filter(x=>!st.words[x.word]),pool=(fresh.length&&rnd()<.75?fresh:cands).filter(x=>x.sent.some(si=>okS(si)&&!recentS.has(si)));
   const item=pick(pool.length?pool:cands.length?cands:wordsFor(p),rnd);
-  return build(item,p,st,rnd,st.words[item.word]?'again':'new');
+  return more(build(item,p,st,rnd,st.words[item.word]?'again':'new',L),st,rnd,L);
 }
-function build(item,p,st,rnd,why){
-  const recentS=new Set(st.recent),ss=item.sent.filter(si=>!recentS.has(si)),si=pick(ss.length?ss:item.sent,rnd);
-  const words=SENTENCES[si].split(' '),idx=words.findIndex(t=>clean(t)===item.word);
-  const wrong=pick(misspellings(item.word,p),rnd),tail=words[idx].slice(clean(words[idx]).length);
-  const shown=words.slice();shown[idx]=wrong+tail;
-  const others=PKEYS.filter(q=>q!==p).flatMap(q=>misspellings(item.word,q)).filter(x=>x!==wrong);
-  const opts=[item.word,wrong];if(others.length)opts.push(pick(others,rnd));
-  return{si,idx,word:item.word,wrong,pat:p,why,words:shown,opts:opts.sort(()=>rnd()-.5)};
+function build(item,p,st,rnd,why,L=LVL[1]){
+  const recentS=new Set(st.recent),ok=item.sent.filter(si=>L.hard>0||si<HARD),ss=ok.filter(si=>!recentS.has(si)),si=pick(ss.length?ss:ok.length?ok:item.sent,rnd);
+  const r={si,words:SENTENCES[si].split(' '),errs:[]};
+  plant(r,r.words.findIndex(t=>clean(t)===item.word),item.word,p,why,rnd,L);
+  return r;
 }
-/* what happened: found on the first try and fixed, or not */
-function record(st,r,res){
-  st.round++;st.lastReview=r.why==='review';st.recent.push(r.si);if(st.recent.length>12)st.recent.shift();
+/* plant one error in the message, with its correction options: the right word, the error, and decoys from other tricks
+   (at the top level, also a decoy with the error plus a second wrong letter) */
+function plant(r,idx,word,p,why,rnd,L){
+  const tail=r.words[idx].slice(clean(r.words[idx]).length),wrong=pick(misspellings(word,p),rnd);r.words[idx]=wrong+tail;
+  const seen=new Set([word,wrong]),dec=[];
+  const add=(list,cap)=>{let n=0;for(const x of list.sort(()=>rnd()-.5))if(!seen.has(x)&&dec.length<L.opts-2&&n<cap){seen.add(x);dec.push(x);n++}};
+  if(L.twin)add(PKEYS.flatMap(q=>misspellings(wrong,q)),1);
+  add(PKEYS.filter(q=>q!==p).flatMap(q=>misspellings(word,q)),9);
+  add(misspellings(word,p),9);
+  add(PKEYS.flatMap(q=>misspellings(wrong,q)),9);   /* still short of options: the error plus a second wrong letter */
+  r.errs.push({idx,word,wrong,pat:p,why,opts:[word,wrong,...dec].sort(()=>rnd()-.5)});
+}
+/* higher levels hide more errors in the same message, in other words that are not next to each other */
+function more(r,st,rnd,L){
+  let n=1,x=rnd();for(let k=0;k<3;k++){x-=L.errs[k];if(x<=0){n=k+1;break}}
+  const B=bank(),used=new Set(r.errs.map(e=>e.idx));
+  for(let k=1;k<n;k++){
+    const can=r.words.map((t,i)=>[i,clean(t)]).filter(([i,w])=>!used.has(i)&&!used.has(i-1)&&!used.has(i+1)&&B[w]);
+    if(!can.length)break;const[i,w]=pick(can,rnd);used.add(i);
+    const pats=B[w].pats.slice().sort((a,b)=>weak(st,b)-weak(st,a)),p=rnd()<.6?pats[0]:pick(pats,rnd);
+    plant(r,i,w,p,st.words[w]?'again':'new',rnd,L);
+  }
+  return r;
+}
+/* what happened, error by error: found on the first try and fixed, or not */
+function record(st,r,res=[]){
+  st.round++;st.lastReview=!r.clean&&r.errs.some(e=>e.why==='review');st.recent.push(r.si);if(st.recent.length>12)st.recent.shift();
   if(r.clean)return st;
-  const ps=st.pats[r.pat];ps.a++;
-  const w=st.words[r.word]=st.words[r.word]||{seen:0,ok:0,streak:0,box:0,watch:false,due:0,pat:r.pat};
-  w.seen++;w.last=st.round;
-  if(res.found&&res.fixed){w.ok++;w.streak++;st.found++;
-    if(w.watch){w.box++;if(w.box>=3){w.watch=false;w.mastered=true}else w.due=st.round+GAPS[w.box]}
-    else if(w.streak>=2)w.mastered=true}
-  else{ps.e++;st.missed++;w.streak=0;w.box=0;w.watch=true;w.mastered=false;w.pat=r.pat;w.due=st.round+GAPS[0]}
+  r.errs.forEach((e,k)=>{const x=res[k]||{},ps=st.pats[e.pat];ps.a++;
+    const w=st.words[e.word]=st.words[e.word]||{seen:0,ok:0,streak:0,box:0,watch:false,due:0,pat:e.pat};
+    w.seen++;w.last=st.round;
+    if(x.found&&x.fixed){w.ok++;w.streak++;st.found++;
+      if(w.watch){w.box++;if(w.box>=3){w.watch=false;w.mastered=true}else w.due=st.round+GAPS[w.box]}
+      else if(w.streak>=2)w.mastered=true}
+    else{ps.e++;st.missed++;w.streak=0;w.box=0;w.watch=true;w.mastered=false;w.pat=e.pat;w.due=st.round+GAPS[0]}});
   return st;
 }
 const watchList=st=>Object.entries(st.words).filter(([,s])=>s.watch).map(([w,s])=>({word:w,box:s.box,due:s.due,pat:s.pat}));
@@ -353,7 +440,7 @@ const patAccuracy=st=>PKEYS.map(p=>({p,name:PATTERNS[p].name,a:st.pats[p].a,acc:
 /* Page behaviour */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='spellAgents';
-let ST=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.pats){for(const p of PKEYS)s.pats[p]=s.pats[p]||{a:0,e:0};return s}}catch(e){}return Object.assign(freshState(),{code:'',msgs:0})})();
+let ST=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.pats){for(const p of PKEYS)s.pats[p]=s.pats[p]||{a:0,e:0};if(s.lvl==null){const t=s.found+s.missed;s.lvl=t>=16&&s.found/t>=.85?2.5:1}return s}}catch(e){}return Object.assign(freshState(),{code:'',msgs:0,lvl:1})})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const RANKS=[[0,'ברונזה'],[16,'כסף'],[40,'זהב'],[80,'פלטינה'],[140,'יהלום'],[220,'ראש המטה']];
 const rankOf=n=>{let i=0;RANKS.forEach((r,k)=>{if(n>=r[0])i=k});return i};
@@ -379,6 +466,7 @@ function renderHQ(){
   const r=rankOf(ST.msgs);$('#rankBadge').textContent=r+1;$('#codeTop').textContent=ST.code||'—';$('#code').value=ST.code||'';
   $('#sMsgs').textContent=ST.msgs;const tot=ST.found+ST.missed;$('#sAcc').textContent=tot?Math.round(ST.found/tot*100)+'%':'–';
   $('#sRank').textContent=RANKS[r][1];$('#sNext').textContent=r<RANKS.length-1?'עוד '+(RANKS[r+1][0]-ST.msgs)+' לדרגה הבאה':'הדרגה הגבוהה ביותר';
+  const lv=lvlOf(ST);$('#lvlLine').innerHTML='רמת סיווג '+lv+' מתוך 5: <b>'+LVL[lv].name+'</b>. '+LVL[lv].desc+(lv<5?' הודעות מושלמות מעלות את הרמה, ופספוסים מורידים אותה.':'');
   bars($('#bars'));$('#focusLine').textContent=focusText();
   const wl=watchList(ST);$('#watch').innerHTML=wl.length?wl.map(x=>'<span class="wchip">'+x.word+'<i>'+[0,1,2].map(k=>'<u class="'+(k<x.box?'on':'')+'"></u>').join('')+'</i></span>').join(''):'<span class="empty">רשימת המעקב ריקה. אין מילים שמחכות לכם.</span>';
 }
@@ -387,50 +475,69 @@ function show(id){['hq','mission','debrief'].forEach(k=>$('#'+k).hidden=k!==id);
 
 /* mission: 8 messages, each one chosen by the engine from what it knows about the player */
 const PER=8;let M=null;
-function startMission(){M={i:0,res:[],watchBefore:new Set(watchList(ST).map(x=>x.word)),rankBefore:rankOf(ST.msgs),found:0};show('mission');nextMsg()}
+const elOf=i=>$('#msg .w[data-i="'+i+'"]');
+const showFixed=(r,e)=>{const el=elOf(e.idx);el.classList.remove('hit');el.classList.add('fixed');el.innerHTML=markup(e.word,letterDiff(e.word,e.wrong))+r.words[e.idx].slice(e.wrong.length)};
+function startMission(){M={i:0,res:[],watchBefore:new Set(watchList(ST).map(x=>x.word)),rankBefore:rankOf(ST.msgs),lvlBefore:lvlOf(ST),found:0};show('mission');nextMsg()}
 function dots(){$('#dots').innerHTML=Array.from({length:PER},(_,i)=>'<i class="'+(i<M.res.length?(M.res[i]?'ok':'bad'):i===M.i?'cur':'')+'"></i>').join('')}
 function nextMsg(){
-  M.r=nextRound(ST);M.tries=0;M.hinted=false;M.done=false;M.clicked=false;
+  M.L=LVL[lvlOf(ST)];M.r=nextRound(ST,Math.random,M.L);M.wrong=0;M.hinted=false;M.done=false;M.fixing=null;M.out=M.r.errs.map(()=>null);
   const r=M.r,f=$('#file');f.classList.remove('locked');$('#fix').hidden=true;$('#nextRow').hidden=true;$('#acts').hidden=false;say('');
+  $('#clean').textContent='אין כאן שיבוש';$('#lvlPill').textContent='סיווג: '+M.L.name;
   $('#fNum').textContent='הודעה מיורטת · '+String(1000+ST.round*7%9000).padStart(4,'0');
-  const why={review:['review','מרשימת המעקב'],new:['new','מילה חדשה'],again:['again','שוב בשטח']}[r.why];
-  $('#fWhy').innerHTML='';M.whyHtml=r.clean?'<span class="why again">הודעה נקייה</span>':why?'<span class="why '+why[0]+'">'+why[1]+'</span>':'';
+  const why=r.clean?null:{review:['review','מרשימת המעקב'],new:['new','מילה חדשה'],again:['again','שוב בשטח']}[r.errs[0].why];
+  $('#fWhy').innerHTML='';M.whyHtml=r.clean?'<span class="why again">הודעה נקייה</span>':(why?'<span class="why '+why[0]+'">'+why[1]+'</span>':'')+(r.errs.length>1?' <span class="why review">'+r.errs.length+' שיבושים</span>':'');
   $('#msg').innerHTML=r.words.map((t,i)=>'<span class="w" data-i="'+i+'">'+t+'</span>').join('');
   $$('#msg .w').forEach(e=>e.addEventListener('click',()=>tap(+e.dataset.i,e)));
   const s=document.createElement('div');s.className='scan';f.appendChild(s);setTimeout(()=>s.remove(),1100);dots();
 }
 const say=(t,c='')=>{const f=$('#fb');f.innerHTML=t;f.className='fb '+c};
 function tap(i,el){
-  if(M.done||M.fixing)return;const r=M.r;
-  if(!r.clean&&i===r.idx){M.fixing=true;el.classList.add('hit');$('#acts').hidden=true;say('');
-    $('#opts').innerHTML='';r.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.addEventListener('click',()=>fix(o,b));$('#opts').appendChild(b)});$('#fix').hidden=false;return}
-  M.tries++;el.classList.add('no');
-  if(r.clean){say('המילה הזאת תקינה. אולי ההודעה הזאת נקייה?','bad');return}
-  if(M.tries>=2){reveal(false);return}
-  say('המילה הזאת כתובה נכון. חפשו שוב.','bad');
+  if(M.done||M.fixing!=null||el.classList.contains('fixed'))return;const r=M.r,k=r.errs.findIndex((e,j)=>e.idx===i&&!M.out[j]);
+  if(k>=0){M.fixing=k;el.classList.add('hit');$('#acts').hidden=true;say('');
+    $('#opts').innerHTML='';r.errs[k].opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.addEventListener('click',()=>fix(o,b));$('#opts').appendChild(b)});$('#fix').hidden=false;return}
+  M.wrong++;el.classList.add('no');
+  if(M.wrong>=M.L.taps){reveal();return}
+  say(r.clean?'המילה הזאת תקינה. אולי ההודעה הזאת נקייה?':'המילה הזאת כתובה נכון. חפשו שוב.','bad');
 }
 function fix(o,b){
-  const r=M.r,right=o===r.word;$$('#opts .opt').forEach(x=>{x.disabled=true;if(x.textContent===r.word)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
-  finish(M.tries===0&&!M.hinted&&right,right);
+  const r=M.r,k=M.fixing,e=r.errs[k],right=o===e.word;
+  $$('#opts .opt').forEach(x=>{x.disabled=true;if(x.textContent===e.word)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  M.out[k]={found:right&&M.wrong===0&&!M.hinted,fixed:right};M.fixing=null;showFixed(r,e);
+  const left=M.out.filter(x=>!x).length,pre=right?'נכון! ':'כמעט: נכון לכתוב <b>'+e.word+'</b>. ';
+  if(!left&&M.L.tell){finish();return}
+  $('#fix').hidden=true;$('#acts').hidden=false;
+  if(M.L.tell)say(pre+'אבל דוקטור שיבוש הסתיר כאן עוד שיבוש. מצאו אותו.','info');
+  else{say(pre+'יש עוד שיבושים? אם לא, לחצו "אין עוד שיבושים".','info');$('#clean').textContent='אין עוד שיבושים'}
 }
-function reveal(){const r=M.r;const el=$('#msg .w[data-i="'+r.idx+'"]');el.classList.add('hit');say('השיבוש היה כאן: '+r.wrong+'. נכון לכתוב: '+r.word+'.','bad');finish(false,false)}
-function finish(found,fixed){
-  const r=M.r;M.done=true;M.fixing=false;$('#file').classList.add('locked');$('#fix').hidden=true;$('#acts').hidden=true;
-  const el=$('#msg .w[data-i="'+r.idx+'"]'),tail=r.words[r.idx].slice(r.wrong.length),d=letterDiff(r.word,r.wrong);
-  el.classList.remove('hit');el.classList.add('fixed');el.innerHTML=markup(r.word,d)+tail;
-  const wasWatched=ST.words[r.word]&&ST.words[r.word].watch;
-  record(ST,r,{found,fixed});ST.msgs++;M.res.push(found);if(found)M.found++;save();
-  const after=ST.words[r.word];
-  let t=found?'מצוין! '+(wasWatched?(after.watch?'עוד '+(3-after.box)+' פעמים והיא משתחררת מהמעקב.':'המילה <b>'+r.word+'</b> שוחררה מרשימת המעקב!'):'')
-    :(fixed?'תוקן, אבל לא בניסיון הראשון. ':'')+'<b>'+r.word+'</b> נכנסת לרשימת המעקב. היא תחזור בעוד 2 הודעות.';
-  say(t+'<div class="rule">'+TIPS[r.pat]+'</div>',found?'good':'info');
+/* too many wrong tries: show every error that is still hidden */
+function reveal(){const r=M.r;r.errs.forEach((e,k)=>{if(!M.out[k]){M.out[k]={found:false,fixed:false};elOf(e.idx).classList.add('hit')}});M.revealed=true;finish()}
+function finish(){
+  const r=M.r;M.done=true;M.fixing=null;$('#file').classList.add('locked');$('#fix').hidden=true;$('#acts').hidden=true;
+  const was=r.errs.map(e=>!!(ST.words[e.word]&&ST.words[e.word].watch));
+  r.errs.forEach((e,k)=>{if(!M.out[k])M.out[k]={found:false,fixed:false};showFixed(r,e)});
+  const ok=r.clean?M.wrong===0:M.out.every(x=>x.found);
+  const lvBefore=lvlOf(ST);record(ST,r,M.out);ST.msgs++;M.res.push(ok);if(ok)M.found++;const lv=climb(ST,ok);save();M.revealed=false;
+  let t='';
+  if(r.clean)t=ok?'נכון! ההודעה הזאת נקייה. דוקטור שיבוש לא נגע בה.':'ההודעה הזאת הייתה נקייה. דוקטור שיבוש לא נגע בה.';
+  else{
+    const missed=r.errs.filter((e,k)=>!M.out[k].found).map(e=>e.word),freed=r.errs.filter((e,k)=>was[k]&&!ST.words[e.word].watch).map(e=>e.word),
+      going=r.errs.filter((e,k)=>was[k]&&M.out[k].found&&ST.words[e.word].watch);
+    if(ok)t='מצוין! '+(r.errs.length>1?'תפסתם את כל '+r.errs.length+' השיבושים. ':'');
+    if(going.length===1&&r.errs.length===1)t+='עוד '+(3-ST.words[going[0].word].box)+' פעמים והיא משתחררת מהמעקב. ';
+    if(freed.length)t+='שוחררו מרשימת המעקב: <b>'+freed.join(', ')+'</b>! ';
+    if(missed.length)t+='<b>'+missed.join(', ')+'</b> '+(missed.length>1?'נכנסות לרשימת המעקב ויחזרו':'נכנסת לרשימת המעקב. היא תחזור')+' בעוד 2 הודעות.';
+    const tipE=r.errs.find((e,k)=>!M.out[k].found)||r.errs[0];t+='<div class="rule">'+TIPS[tipE.pat]+'</div>';
+  }
+  if(lv>lvBefore)t='<div class="lvup">⬆ רמת הסיווג עלתה: '+LVL[lv].name+'! '+LVL[lv].desc+'</div>'+t;
+  else if(lv<lvBefore)t='<div class="lvdn">רמת הסיווג ירדה ל'+LVL[lv].name+'. כמה הודעות טובות, והיא תעלה שוב.</div>'+t;
+  say(t,ok?'good':'info');$('#lvlPill').textContent='סיווג: '+LVL[lv].name;
   $('#fWhy').innerHTML=M.whyHtml;$('#nextRow').hidden=false;dots();
 }
-$('#clean').addEventListener('click',()=>{if(M.done)return;const r=M.r;
-  if(r.clean){M.done=true;record(ST,r,{});ST.msgs++;M.res.push(true);M.found++;save();say('נכון! ההודעה הזאת נקייה. דוקטור שיבוש לא נגע בה.','good');$('#fWhy').innerHTML=M.whyHtml;$('#acts').hidden=true;$('#nextRow').hidden=false;dots()}
-  else{M.tries++;say('יש כאן שיבוש. הסתכלו שוב, מילה אחר מילה.','bad');if(M.tries>=2)reveal()}});
-$('#hint').addEventListener('click',()=>{if(M.done)return;const r=M.r;M.hinted=true;
-  say(r.clean?'רמז: קראו לאט. לפעמים אין מה למצוא.':'רמז מהמטה: חפשו בעיה של '+PATTERNS[r.pat].name+'.','info')});
+$('#clean').addEventListener('click',()=>{if(M.done||M.fixing!=null)return;const r=M.r,left=M.out.filter(x=>!x).length;
+  if(!left){finish();return}
+  M.wrong++;say(left<r.errs.length?'יש כאן עוד שיבוש. הסתכלו שוב, מילה אחר מילה.':'יש כאן שיבוש. הסתכלו שוב, מילה אחר מילה.','bad');if(M.wrong>=M.L.taps)reveal()});
+$('#hint').addEventListener('click',()=>{if(M.done)return;const r=M.r,k=M.out.findIndex(x=>!x);M.hinted=true;
+  say(k<0?'רמז: קראו לאט. לפעמים אין מה למצוא.':'רמז מהמטה: חפשו בעיה של '+PATTERNS[r.errs[k].pat].name+'.','info')});
 $('#next').addEventListener('click',()=>{M.i++;if(M.i<PER)nextMsg();else debrief()});
 $('#abort').addEventListener('click',()=>{renderHQ();show('hq')});
 function debrief(){
@@ -438,12 +545,13 @@ function debrief(){
   const added=[...wl].filter(w=>!M.watchBefore.has(w)).length,freed=[...M.watchBefore].filter(w=>!wl.has(w)).length;
   $('#dFound').textContent=M.found+'/'+PER;$('#dWatch').textContent=added;$('#dFree').textContent=freed;
   $('#dTitle').textContent=M.found>=7?'משימה מושלמת':M.found>=5?'המשימה הושלמה':'דוקטור שיבוש התחכם';
-  const r=rankOf(ST.msgs);$('#dRank').hidden=r===M.rankBefore;if(r!==M.rankBefore)$('#dRank').textContent='עליתם דרגה: '+RANKS[r][1]+'!';
+  const r=rankOf(ST.msgs),lv=lvlOf(ST),ups=[];if(r!==M.rankBefore)ups.push('עליתם דרגה: '+RANKS[r][1]+'!');if(lv>M.lvlBefore)ups.push('רמת הסיווג עלתה: '+LVL[lv].name+'. '+LVL[lv].desc);
+  $('#dRank').hidden=!ups.length;$('#dRank').textContent=ups.join(' ');
   bars($('#dBars'));$('#dFocus').textContent=focusText();
 }
 $('#start').addEventListener('click',startMission);$('#again').addEventListener('click',startMission);$('#toHq').addEventListener('click',()=>{renderHQ();show('hq')});
 renderHQ();show('hq');
-if(location.search.includes('test'))window.__sp={get M(){return M},get ST(){return ST},tap,start:startMission};
+if(location.search.includes('test'))window.__sp={get M(){return M},get ST(){return ST},tap,fix,start:startMission};
 </script>
 </body>
 </html>
