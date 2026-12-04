@@ -131,8 +131,12 @@ button{font-family:var(--text); color:var(--ink); cursor:pointer; border:0; touc
 .fact b i{display:inline-block; width:14px; height:14px; border-radius:4px; margin-left:6px; vertical-align:1px}
 .fact .cap{font:700 14px var(--text); color:var(--ink-soft)}
 .fact p{margin:4px 0 0; font-size:15.5px; line-height:1.45}
+.fact.top{top:14px; bottom:auto}
+/* the card never blocks the map: touches go through it, except on its close button */
+.fact{pointer-events:none}
+.fact .x{pointer-events:auto}
 .fact .x{position:absolute; left:8px; top:8px; width:28px; height:28px; border-radius:50%; background:var(--mist); font:700 16px var(--text); line-height:28px; padding:0}
-.toast{position:absolute; z-index:4; left:50%; top:14px; transform:translateX(-50%); background:var(--ink); color:#fff; font:700 15px var(--text); padding:7px 14px; border-radius:999px; white-space:nowrap; animation:factin .3s ease-out; pointer-events:none}
+.toast{position:absolute; z-index:4; left:50%; top:14px; transform:translateX(-50%); background:var(--ink); color:#fff; font:700 15px var(--text); padding:7px 14px; border-radius:18px; white-space:normal; width:max-content; max-width:calc(100% - 28px); text-align:center; line-height:1.35; animation:factin .3s ease-out; pointer-events:none}
 
 /* results */
 .screen{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(46,58,85,.28); backdrop-filter:blur(2px); overflow-y:auto}
@@ -473,6 +477,7 @@ function ghostSVG(p, color){
 }
 const placeAt = (node, x, y) => { node.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; };
 function startDrag(p, b, e){
+  hideFact();
   const k = G.globe ? G.R / 100 : ctm().a, [x, y, w, h] = p.bbox, gw = w * k, gh = h * k;
   const g = document.createElement('div'); g.innerHTML = ghostSVG(p, colorOf(p.id));
   const s = g.firstChild; s.classList.add('ghost'); s.style.width = Math.max(gw, 6) + 'px'; s.style.height = Math.max(gh, 6) + 'px';
@@ -541,7 +546,7 @@ function place(id){
     return;
   }
   const path = el('path', {d:p.d, class:'placed pop', fill:color, 'data-id':id}, G.placedG);
-  path.addEventListener('click', () => showFact(id));
+  path.addEventListener('click', e => showFact(id, e.clientY));
   G.slotEls[id].style.display = 'none';
   /* label on bigger pieces */
   const size = Math.sqrt(p.area), fs = Math.max(G.m.w / 70, Math.min(G.m.w / 26, size * .16));
@@ -551,7 +556,7 @@ function place(id){
   G.hintG.innerHTML = '';
   progress(); sfx.drop(G.placed.size / G.m.pieces.length);
   const [sx, sy] = toScreen(p.label[0], p.label[1]); burst(sx, sy, 22);
-  showFact(id);
+  showFact(id, sy);
   if (G.placed.size === G.m.pieces.length) setTimeout(finish, 900);
 }
 function miss(id, cx, cy){
@@ -582,18 +587,21 @@ $('hintBtn').onclick = () => {
 
 /* ---------- fact card ---------- */
 let factTimer = 0;
-function showFact(id){
-  const inf = G.info[id];
-  $('factHost').innerHTML = '<div class="fact">' + turtleSmall() + '<div class="tx"><b><i style="background:' + colorOf(id) + '"></i>' + inf.n + '</b><span class="cap">' + inf.c + '</span><p>' + inf.f + '</p></div><button class="x" aria-label="סגירה">✕</button></div>';
+/* the fact card goes on the other half of the map from the piece, and leaves as soon as the child moves on */
+function hideFact(){ clearTimeout(factTimer); $('factHost').innerHTML = ''; }
+function showFact(id, sy){
+  const inf = G.info[id], wr = $('boardwrap').getBoundingClientRect(), top = sy != null && sy > wr.top + wr.height / 2;
+  $('factHost').innerHTML = '<div class="fact' + (top ? ' top' : '') + '">' + turtleSmall() + '<div class="tx"><b><i style="background:' + colorOf(id) + '"></i>' + inf.n + '</b><span class="cap">' + inf.c + '</span><p>' + inf.f + '</p></div><button class="x" aria-label="סגירה">✕</button></div>';
   $('factHost').querySelector('.x').onclick = () => { $('factHost').innerHTML = ''; };
-  clearTimeout(factTimer); factTimer = setTimeout(() => { $('factHost').innerHTML = ''; }, 7000);
+  clearTimeout(factTimer); factTimer = setTimeout(hideFact, 5000);
 }
 
 /* ---------- board: tap to place, pan, zoom ---------- */
 let pan = null;
 const bw = $('boardwrap');
 bw.addEventListener('pointerdown', e => {
-  if (drag || e.target.closest('.zoom') || e.target.closest('.fact')) return;
+  if (drag || e.target.closest('.zoom') || e.target.closest('.fact .x')) return;
+  hideFact();
   pan = {x:e.clientX, y:e.clientY, vb:{...G.vb}, rot:{...G.rot}, moved:false, id:e.pointerId, lx:e.clientX, ly:e.clientY, lt:performance.now()};
   if (G.globe) { G.vel = {lon:0, lat:0}; G.anim = null; }
   try { bw.setPointerCapture(e.pointerId); } catch(_){}
