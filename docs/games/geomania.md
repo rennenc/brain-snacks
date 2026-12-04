@@ -28,6 +28,7 @@ Play: https://brainsnacks.pages.dev/games/geomania/ · Code: [`site/games/geoman
   and tricky capitals. Half of a round's maximum unlocks the next stage.
 - **Level up:** fireworks, the globe flies to the stage just finished and a plane flies along the
   great circle to the next stage's region, with the new stage's name and, if earned, the new rank.
+- **Close-up stages:** a stage confined to one area opens every question already centred and zoomed on it, fitted to the screen (Israel at up to 32×, European capitals on Europe); world-wide stages start from a wide view. Close up, the satellite photo is blended smoothly instead of showing blocks, and phones fetch the sharper 4096 image in the background.
 - **Zoom after a drop:** the globe flies to show both marks. A close guess zooms in, a far one
   zooms out; the next question goes back to a wide view.
 - **Ranks** (from the best score of every stage): תייר מתחיל, מטייל, נווט, חוקר עולמות, and
