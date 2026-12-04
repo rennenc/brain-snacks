@@ -101,6 +101,94 @@ h1,h2,h3{margin:0;font-weight:400;font-family:var(--stencil);letter-spacing:.02e
 .rankup{background:linear-gradient(90deg,rgba(242,179,61,.2),transparent);border:1px solid var(--amber);border-radius:12px;padding:12px 16px;color:var(--amber);font-size:18px;font-weight:700}
 input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px;color:var(--paper);font:700 16px var(--ui);padding:8px 10px;width:180px;max-width:100%}
 @media (prefers-reduced-motion:reduce){.scan,.w.no{animation:none}}
+/* the campaign: characters, the chase map, story scenes, the evidence strip and the code-word puzzle */
+.cham .skin{fill:var(--chc,#4CC37A);transition:fill .6s}.cham .tail{stroke:var(--chc,#4CC37A);transition:stroke .6s}
+.cham .crest{stroke:var(--chd,#2E8A55)}.cham .leg{stroke:var(--chd,#2E8A55)}
+.cham .hat{fill:#2A2F3C}.cham .band{fill:var(--amber)}
+.cham .lid{fill:var(--chc,#4CC37A);transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);animation:blink 4.5s infinite}
+.cham .pupil{animation:look 6s ease-in-out infinite}
+.cham .tongue{stroke-dasharray:22;stroke-dashoffset:22}
+.cham.lick .tongue{animation:lick .55s ease-out}
+.cham.happy{animation:hop .5s ease-out 2}.cham.happy .body{animation:hues 1.2s linear}
+.cham.sad .body{transform:translateY(4px) rotate(-3deg);transition:transform .3s}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@keyframes look{0%,40%{transform:translateX(0)}50%,70%{transform:translateX(-4px)}80%,100%{transform:translateX(0)}}
+@keyframes lick{0%{stroke-dashoffset:22}45%{stroke-dashoffset:0}100%{stroke-dashoffset:22}}
+@keyframes hop{50%{transform:translateY(-10px)}}
+@keyframes hues{to{filter:hue-rotate(360deg)}}
+.rac .ey{animation:shifty 3s ease-in-out infinite}
+@keyframes shifty{0%,45%{transform:translateX(0)}55%,90%{transform:translateX(2px)}}
+/* the chase map on the HQ */
+.camp{background:linear-gradient(160deg,#1E2A44,#151B29);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin-top:18px}
+@media (max-width:560px){.camp{grid-template-columns:84px 1fr;padding:12px}}
+.camp .cham{width:100%;height:auto}
+.camp h3{font-size:30px;color:var(--paper)}
+.camp p{margin:4px 0 10px;font-size:15px;line-height:1.5;color:var(--hud)}
+.map{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1px;padding:6px 0}
+.map .n{position:relative;width:clamp(28px,8.2vw,38px);height:clamp(28px,8.2vw,38px);border-radius:50%;display:grid;place-items:center;font-size:clamp(14px,4.4vw,19px);background:var(--desk);border:2px solid var(--line);flex:none}
+.map .n.done{border-color:var(--green);background:#16342A}.map .n.cur{border-color:var(--amber);animation:pulse 1.6s infinite}
+.map .n.lock{color:transparent}.map .n.lock::after{content:"?";color:var(--hud-soft);font:700 17px var(--ui);position:absolute}
+.map .n small{position:absolute;bottom:-15px;font-size:10px;color:var(--amber);letter-spacing:-1px;white-space:nowrap}
+.map .p{flex:1;height:0;border-top:2px dashed var(--line);min-width:4px}.map .p.done{border-color:var(--green)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(242,179,61,.25)}}
+.kit{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.kit span{background:var(--desk);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}.kit span.no{opacity:.35}
+/* story scenes */
+.story{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;padding-top:10px}
+.scene{position:relative;width:min(420px,100%);height:170px}
+.scene .cham{position:absolute;right:4%;bottom:0;width:48%}
+.scene .rac{position:absolute;left:4%;bottom:0;width:36%}
+.scene .rac.run{animation:run 1.8s ease-in forwards}
+.scene .rac.peek{animation:peekin .8s ease-out}
+.scene .cage{position:absolute;left:2%;bottom:0;width:42%;height:88%;border:4px solid #8A93A8;border-top-width:8px;border-radius:8px 8px 2px 2px;background:repeating-linear-gradient(90deg,transparent 0 16px,#8A93A8 16px 20px);animation:drop .6s cubic-bezier(.4,1.6,.6,1) .5s both}
+@keyframes run{30%{transform:translateX(-4%) rotate(-4deg)}100%{transform:translateX(-140%) rotate(-8deg);opacity:0}}
+@keyframes peekin{from{transform:translateY(60%);opacity:0}}
+@keyframes drop{from{transform:translateY(-160%)}}
+.bubble{position:relative;background:var(--paper);color:var(--ink);font:500 19px/1.6 var(--ui);border-radius:16px;padding:14px 18px;max-width:560px;text-align:start;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.bubble b{color:#B5321F}
+.st{font-size:clamp(40px,9vw,64px)}
+.reward{display:flex;gap:12px;align-items:center;background:rgba(242,179,61,.12);border:1px solid var(--amber);border-radius:14px;padding:10px 16px;color:var(--amber);font-weight:700;text-align:start;max-width:560px;animation:popin .6s cubic-bezier(.3,1.6,.5,1) .3s both}
+.reward i{font-size:38px;font-style:normal}
+.stars3{font-size:34px;letter-spacing:4px;color:var(--amber)}.stars3 u{text-decoration:none;opacity:.25}
+@keyframes popin{from{transform:scale(.5);opacity:0}}
+/* the evidence strip during a mission */
+.strip{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.strip .cham{width:64px;height:auto;flex:none}
+.strip .lab{font-size:12px;color:var(--hud-soft);font-weight:700;letter-spacing:.08em}
+.slots{display:flex;gap:6px;flex-wrap:wrap}
+.slot{width:38px;height:44px;border-radius:8px;border:2px dashed var(--line);display:grid;place-items:center;font:700 26px var(--type);color:var(--paper)}
+.slot.cur{border-color:var(--amber)}
+.slot.got{border:2px solid var(--amber);background:rgba(242,179,61,.15);color:var(--amber);animation:popin .4s cubic-bezier(.3,1.6,.5,1)}
+.slot.cipher{border-style:solid;color:#9FD8FF;border-color:#5AA9E6;background:rgba(90,169,230,.14)}
+.slot.burn{border:2px solid var(--red);color:var(--red);background:rgba(216,70,59,.12)}
+.fly{position:fixed;z-index:50;font:700 34px var(--type);color:var(--amber);pointer-events:none;text-shadow:0 0 12px rgba(242,179,61,.8)}
+.racpeek{position:absolute;left:10px;bottom:-4px;width:84px;pointer-events:none;transform:translateY(110%);opacity:0}
+.racpeek.show{animation:peek 1.7s ease-out}
+.racpeek b{position:absolute;top:4px;left:56px;background:#fff;color:var(--ink);font:800 14px var(--ui);border-radius:12px;padding:3px 9px;white-space:nowrap}
+@keyframes peek{0%{transform:translateY(110%);opacity:1}20%,75%{transform:translateY(8%);opacity:1}35%{transform:translateY(8%) rotate(-5deg)}50%{transform:translateY(8%) rotate(5deg)}100%{transform:translateY(110%);opacity:1}}
+.file{overflow:hidden}
+.gad{font-size:15px}.gad[disabled]{opacity:.35}
+.w.mag{box-shadow:inset 0 -3px 0 #5AA9E6;background:rgba(90,169,230,.15)}
+/* the code-word puzzle */
+.pz{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.riddle{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 16px;font:500 20px/1.5 var(--type);max-width:560px}
+.riddle small{display:block;font:700 12px var(--ui);letter-spacing:.1em;color:#B5321F;margin-bottom:4px}
+.pzslots,.pzpool{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:56px}
+.pzslots .t{border:2px dashed var(--amber);background:transparent}
+.t{width:50px;height:56px;border-radius:10px;display:grid;place-items:center;font:700 32px var(--type);background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--paper2)}
+.t.sus{background:#C9CED8;box-shadow:0 4px 0 #9AA1B0}
+.t.ci{background:#1E3A55;color:#9FD8FF;box-shadow:0 4px 0 #0E2236;border:2px solid #5AA9E6}
+.t.sel{outline:3px solid var(--amber);transform:translateY(-3px)}
+.pzslots .t.full{border:2px solid var(--amber);background:var(--paper)}
+.pzslots .t.lockd{border-color:var(--green)}
+.pzslots.bad{animation:nope .4s}
+.pzslots.win .t{background:var(--green);color:#fff;border-color:var(--green);animation:popin .4s}
+.wheel{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;width:min(520px,100%);background:var(--desk2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.wheel button{font:700 20px var(--type);background:var(--desk);color:var(--paper);border-radius:6px;padding:6px 0;border:1px solid var(--line)}
+.wheel button.top{border-bottom:2px solid #5AA9E6}
+.wheel button.no{animation:nope .4s;background:#4A1F1F}
+.wcap{font-size:13px;color:var(--hud-soft)}
+.fb .key{font:800 15px var(--ui);color:var(--amber);margin-bottom:6px}.fb .key b{font-size:20px;color:#fff;background:var(--desk2);border:2px solid var(--amber);border-radius:8px;padding:0 8px;margin-inline-start:4px}.fb .key.no{color:var(--red)}
 </style>
 </head>
 <body>
@@ -113,6 +201,7 @@ input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px
   <section id="hq">
     <div class="kicker">סודי ביותר · מטה הפענוח</div>
     <h1 class="title">סוכני <span>הכתיב</span></h1>
+    <div class="camp" id="camp"></div>
     <p class="lead">דוקטור שיבוש שותל שגיאות כתיב בהודעות שאנחנו מיירטים. המשימה שלכם: למצוא את המילה המשובשת, ולתקן אותה. כל מילה שתפספסו נכנסת לרשימת המעקב וחוזרת אליכם, עד שתתפסו אותה שלוש פעמים ברצף. והמטה לומד: הוא שולח יותר ממה שקשה לכם. וככל שתצליחו, רמת הסיווג עולה ודוקטור שיבוש מתחכם: מילים קשות יותר, כמה שיבושים בהודעה אחת, ובסוף גם בלי לגלות לכם כמה.</p>
     <div class="grid2">
       <div class="panel">
@@ -121,7 +210,6 @@ input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px
         <div class="stat"><div><b id="sMsgs">0</b><small>הודעות פוענחו</small></div><div><b id="sAcc">–</b><small>דיוק</small></div><div><b id="sRank">ברונזה</b><small id="sNext">דרגה</small></div></div>
         <div class="focus" id="lvlLine"></div>
         <div class="focus" id="focusLine"></div>
-        <button class="btn big" id="start">משימה חדשה: 8 הודעות</button>
       </div>
       <div class="panel">
         <h3>פרופיל השיבושים</h3>
@@ -138,26 +226,56 @@ input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px
 
   <section id="mission" hidden>
     <div class="mbar"><button class="btn ghost" id="abort">חזרה למטה</button><span class="lvlp" id="lvlPill"></span><div class="dots" id="dots"></div></div>
+    <div class="strip" id="strip"><span id="stripCham"></span><div><div class="lab">אותיות הקוד</div><div class="slots" id="slots"></div></div></div>
     <div class="file" id="file">
       <div class="fhead"><div><div id="fNum">הודעה מיורטת</div><div id="fWhy" style="margin-top:4px"></div></div><div class="stamp">יירוט</div></div>
       <div class="msg" id="msg"></div>
+      <div class="racpeek" id="racPeek"><b></b></div>
     </div>
-    <div class="actions" id="acts"><button class="btn ghost" id="clean">אין כאן שיבוש</button><button class="btn ghost" id="hint">רמז מהמטה</button></div>
+    <div class="actions" id="acts"><button class="btn ghost" id="clean">אין כאן שיבוש</button><span class="row" style="gap:6px"><button class="btn ghost gad" id="gMag" hidden>🔍 זכוכית מגדלת</button><button class="btn ghost gad" id="gNight" hidden>🥽 משקפי לילה</button><button class="btn ghost" id="hint">רמז מהמטה</button></span></div>
     <div class="fb" id="fb" aria-live="polite"></div>
     <div class="fix" id="fix" hidden>
       <h3>תפסתם אותה! איך כותבים נכון?</h3>
       <div class="opts" id="opts"></div>
+      <div><button class="btn ghost gad" id="gScan" hidden>📡 סורק אותיות: למחוק אפשרות שגויה</button></div>
     </div>
     <div class="row" id="nextRow" hidden><button class="btn" id="next">להודעה הבאה ←</button></div>
   </section>
 
+  <section id="story" hidden class="story">
+    <div class="kicker" id="stKick"></div>
+    <h1 class="title st" id="stTitle"></h1>
+    <div class="scene" id="stScene"></div>
+    <div class="bubble" id="stText"></div>
+    <div class="row" style="justify-content:center"><button class="btn big" id="stGo">יוצאים לשטח!</button><button class="btn ghost" id="stBack">חזרה למטה</button></div>
+  </section>
+
+  <section id="puzzle" hidden class="pz">
+    <div class="kicker" id="pzKick">פענוח מילת הקוד</div>
+    <h1 class="title st">איפה הוא מסתתר?</h1>
+    <div class="riddle" id="pzRiddle"></div>
+    <div id="pzCipher" hidden style="display:flex;flex-direction:column;gap:10px;align-items:center">
+      <div class="note" id="pzCiNote"></div>
+      <div class="pzpool" id="pzCiTiles"></div>
+      <div class="wheel" id="pzWheel"></div>
+      <div class="wcap">לוח אתב״ש: כל אות בשורה העליונה מתחלפת באות שמתחתיה, ולהפך.</div>
+    </div>
+    <div id="pzBuild" style="display:flex;flex-direction:column;gap:12px;align-items:center">
+      <div class="pzslots" id="pzSlots"></div>
+      <div class="pzpool" id="pzPool"></div>
+    </div>
+    <div class="fb" id="pzFb" aria-live="polite"></div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="pzHint">רמז מזיקי</button><button class="btn ghost" id="pzClear">לנקות</button></div>
+  </section>
+
   <section id="debrief" hidden class="deb">
+    <div class="story" id="dStory"></div>
     <div class="kicker">תחקיר משימה</div>
-    <h1 class="title" id="dTitle" style="font-size:clamp(44px,9vw,72px)">המשימה הושלמה</h1>
-    <div class="big3"><div><b id="dFound">0</b><small>שיבושים שנתפסו</small></div><div><b id="dWatch">0</b><small>מילים חדשות במעקב</small></div><div><b id="dFree">0</b><small>מילים שוחררו מהמעקב</small></div></div>
+    
+    <div class="big3"><div><b id="dFound">0</b><small>הודעות מושלמות</small></div><div><b id="dWatch">0</b><small>מילים חדשות במעקב</small></div><div><b id="dFree">0</b><small>מילים שוחררו מהמעקב</small></div></div>
     <div class="rankup" id="dRank" hidden></div>
     <div class="panel"><h3>מה המטה למד עליכם</h3><div class="bars" id="dBars"></div><div class="focus" id="dFocus"></div></div>
-    <div class="row"><button class="btn big" id="again">משימה נוספת</button><button class="btn ghost" id="toHq">חזרה למטה</button></div>
+    <div class="row"><button class="btn big" id="again">לתיק הבא</button><button class="btn ghost" id="toHq">חזרה למטה</button></div>
   </section>
 </div>
 <script>
@@ -463,6 +581,7 @@ function bars(el){el.innerHTML=PKEYS.map(p=>{const a=accOf(p),n=ST.pats[p].a,cls
 const words=n=>n===1?'מילה אחת':n+' מילים';
 function focusText(){const w=weakest(),n=watchList(ST).length;return w?'המטה ישלח לכם עוד הודעות עם '+PATTERNS[w].name+', כי שם דוקטור שיבוש הכי מצליח להפתיע אתכם.'+(n?' וגם '+words(n)+' מרשימת המעקב.':''):n?'במשימה הבאה '+(n===1?'תחזור מילה אחת':'יחזרו '+n+' מילים')+' מרשימת המעקב, ועוד מילים חדשות.':'המטה עדיין לומד אתכם. כל הודעה מלמדת אותו עוד משהו.'}
 function renderHQ(){
+  renderCamp();
   const r=rankOf(ST.msgs);$('#rankBadge').textContent=r+1;$('#codeTop').textContent=ST.code||'—';$('#code').value=ST.code||'';
   $('#sMsgs').textContent=ST.msgs;const tot=ST.found+ST.missed;$('#sAcc').textContent=tot?Math.round(ST.found/tot*100)+'%':'–';
   $('#sRank').textContent=RANKS[r][1];$('#sNext').textContent=r<RANKS.length-1?'עוד '+(RANKS[r+1][0]-ST.msgs)+' לדרגה הבאה':'הדרגה הגבוהה ביותר';
@@ -471,14 +590,207 @@ function renderHQ(){
   const wl=watchList(ST);$('#watch').innerHTML=wl.length?wl.map(x=>'<span class="wchip">'+x.word+'<i>'+[0,1,2].map(k=>'<u class="'+(k<x.box?'on':'')+'"></u>').join('')+'</i></span>').join(''):'<span class="empty">רשימת המעקב ריקה. אין מילים שמחכות לכם.</span>';
 }
 $('#code').addEventListener('input',e=>{ST.code=e.target.value.trim();save();$('#codeTop').textContent=ST.code||'—'});
-function show(id){['hq','mission','debrief'].forEach(k=>$('#'+k).hidden=k!==id);window.scrollTo(0,0)}
+function show(id){['hq','story','mission','puzzle','debrief'].forEach(k=>$('#'+k).hidden=k!==id);window.scrollTo(0,0)}
 
-/* mission: 8 messages, each one chosen by the engine from what it knows about the player */
-const PER=8;let M=null;
+/* ---------------- the campaign: the chase after Doctor Shibush ----------------
+   Every message decoded earns one secret letter of the case's code word, the place where the raccoon hides.
+   After the messages the agent assembles the word (some cases arrive encrypted in Atbash and must be decoded first).
+   Solving it tells the story on, gives stars, and every second case leaves behind a gadget that helps in the field. */
+const chamSVG=(cls='')=>'<svg class="cham '+cls+'" viewBox="0 0 140 110" aria-hidden="true"><g class="body">'+
+  '<path class="tail" d="M30 72C8 72 4 46 20 42c11-3 16 11 7 15-6 2-8-5-3-6" fill="none" stroke-width="9" stroke-linecap="round"/>'+
+  '<path class="skin" d="M26 72c4-22 32-32 58-28 20 3 32 14 34 26-8 12-28 16-48 16-22 0-40-4-44-14z"/>'+
+  '<path class="crest" d="M40 52l6-8 6 6 6-8 6 6 6-7 6 6 6-5 6 6" fill="none" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path class="leg" d="M96 84l-6 14h8M58 84l-6 14h8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<circle class="skin" cx="104" cy="60" r="22"/>'+
+  '<path class="hat" d="M82 42h46l-5-4h-6l-3-15h-18l-3 15h-6z"/><rect class="band" x="96" y="32" width="18" height="4"/>'+
+  '<circle class="skin" cx="108" cy="58" r="12"/><circle cx="108" cy="58" r="8" fill="#fff"/><circle class="pupil" cx="110" cy="58" r="4" fill="#1D2230"/>'+
+  '<path class="lid" d="M98 58a10 10 0 0 1 20 0z"/>'+
+  '<path d="M110 72q8 3 13-2" fill="none" stroke="#1D2230" stroke-width="2.2" stroke-linecap="round"/>'+
+  '<path class="tongue" d="M122 70l16-5" stroke="#FF6F91" stroke-width="3.5" stroke-linecap="round"/></g></svg>';
+const racSVG=(cls='')=>'<svg class="rac '+cls+'" viewBox="0 0 120 112" aria-hidden="true">'+
+  '<path d="M22 100C2 84 8 60 30 66" fill="none" stroke="#8A90A0" stroke-width="13" stroke-linecap="round"/>'+
+  '<path d="M22 100C2 84 8 60 30 66" fill="none" stroke="#2A2E38" stroke-width="13" stroke-dasharray="7 9"/>'+
+  '<path d="M26 112c0-26 14-38 34-38s34 12 34 38z" fill="#F3F4F7"/><path d="M60 76v36" stroke="#C9CED8" stroke-width="2"/>'+
+  '<path d="M30 36l6-24 14 16zM90 36l-6-24-14 16z" fill="#7E8492"/><path d="M34 30l3-11 7 8zM86 30l-3-11-7 8z" fill="#2A2E38"/>'+
+  '<ellipse cx="60" cy="50" rx="35" ry="29" fill="#9AA0AD"/>'+
+  '<path d="M34 58q26 34 52 0-26 10-52 0z" fill="#F3F4F7"/>'+
+  '<path d="M27 46q17-13 33-3 16-10 33 3-6 15-21 11-12-4-24 0-15 4-21-11z" fill="#23262E"/>'+
+  '<g class="ey"><circle cx="46" cy="48" r="5.5" fill="#fff"/><circle cx="74" cy="48" r="5.5" fill="#fff"/><circle cx="47" cy="49" r="2.8" fill="#111"/><circle cx="75" cy="49" r="2.8" fill="#111"/></g>'+
+  '<circle cx="74" cy="48" r="9" fill="none" stroke="#F2B33D" stroke-width="2.2"/><path d="M83 50q6 10 2 22" fill="none" stroke="#F2B33D" stroke-width="1.5"/>'+
+  '<ellipse cx="60" cy="62" rx="5.5" ry="4" fill="#23262E"/><path d="M49 69q11 9 22 0" fill="none" stroke="#23262E" stroke-width="2.5" stroke-linecap="round"/></svg>';
+
+const CASES=[
+  {code:'רכבת',icon:'🚂',name:'תחנת הרכבת',riddle:'היא נוסעת על פסים, יש לה קרונות, והיא צופרת כשהיא יוצאת מהתחנה.',
+   brief:'אזעקה במטה! <b>דוקטור שיבוש</b>, הדביבון הכי ערמומי בעולם, ברח מהמעבדה שלו ושותל שגיאות כתיב בכל ההודעות בעיר. אני זיקי, הזיקית של יחידת הכתיב, ואני צריך אתכם. כל הודעה שתפענחו תיתן לנו <b>אות סודית</b> אחת. מהאותיות נרכיב מילת קוד: המקום שבו הוא מסתתר.',
+   out:'כמעט! הגענו בדיוק כשהרכבת יצאה, ודוקטור שיבוש נופף לנו מהקרון האחרון. על הרציף הוא השאיר פתק שמריח ממים מלוחים. נראה שהוא בורח אל הים.'},
+  {code:'מגדלור',icon:'🌊',name:'המגדלור',riddle:'מגדל גבוה על חוף הים. בלילה האור שלו מראה לספינות את הדרך.',
+   brief:'הפתק מהרציף מוביל אל החוף. המטה יירט עוד הודעות של דוקטור שיבוש. פענחו אותן, אספו את האותיות, וגלו לאן הוא טיפס.',
+   out:'טיפסנו 120 מדרגות עד לראש המגדלור. הדביבון כבר ברח, אבל בבהלה הוא שכח את <b>הזכוכית המגדלת</b> שלו. מעכשיו היא שלכם!',gadget:'mag'},
+  {code:'צוללת',icon:'🐠',name:'הצוללת',cipher:true,riddle:'כלי שיט שיכול לצלול עמוק מתחת למים, ולהציץ החוצה עם פריסקופ.',
+   brief:'בעזרת הזכוכית המגדלת גילינו בועות חשודות במים. ועוד משהו: דוקטור שיבוש התחיל <b>להצפין</b>! הוא משתמש בצופן <b>אתב״ש</b>, צופן עתיק שמופיע כבר בתנ״ך: א מתחלפת ב-ת, ב מתחלפת ב-ש, וכן הלאה. אל דאגה, אתן לכם את לוח הפענוח.',
+   out:'הצוללת עלתה מהמים בדיוק כשהגענו, והדביבון קפץ ממנה לסירת מנוע. על הסיפון מצאנו מפה עם עיגול אדום סביב הרים חשוכים.'},
+  {code:'מערה',icon:'🦇',name:'המערה',riddle:'חור גדול וחשוך בתוך הר. גרים בו עטלפים, ופעם גרו בו גם אנשים.',
+   brief:'המפה מראה הרים, ובתוכם נקודה חשוכה מאוד. קחו פנס, ופענחו את ההודעות לפני שדוקטור שיבוש ייעלם בחושך.',
+   out:'בתוך המערה ישנו מאות עטלפים, ודוקטור שיבוש ניסה להעיר אותם כדי שיפריעו לנו. לא הלך לו! הוא ברח ביציאה האחורית ושכח שם את <b>סורק האותיות</b> שלו. מעכשיו הוא שלכם!',gadget:'scan'},
+  {code:'קרקס',icon:'🎪',name:'הקרקס',riddle:'אוהל ענק עם ליצנים, לוליינים, להטוטנים ומוזיקה רועשת.',
+   brief:'מישהו ראה דביבון עם מונוקל קונה כרטיס להופעה. בשביל מה דביבון צריך הופעה? אולי כדי להתחבא בתוך קהל גדול...',
+   out:'הוא התחפש לליצן! כמעט תפסנו אותו על הטרפז, אבל הוא קפץ אל הרשת ונעלם. מאחורי הקלעים נשאר כרטיס כניסה למקום מלא בפסלים ובדברים עתיקים.'},
+  {code:'מוזיאון',icon:'🏛️',name:'המוזיאון',cipher:true,riddle:'מציגים בו פסלים, ציורים ועצמות של דינוזאורים, ואסור לגעת בכלום.',
+   brief:'הכרטיס מוביל למקום שבו אסור לגעת. דוקטור שיבוש רוצה לגנוב משם את <b>המילון העתיק</b>, הספר שקובע איך כותבים כל מילה! וגם הפעם הוא מצפין באתב״ש.',
+   out:'הגענו בזמן! המילון העתיק בטוח בוויטרינה. הדביבון ברח דרך חלון בגג והפיל את <b>משקפי הלילה</b> שלו. מעכשיו הם שלכם!',gadget:'night'},
+  {code:'טירה',icon:'🏰',name:'הטירה',riddle:'יש לה חומות, מגדלים ותעלה עם גשר, ופעם גרו בה מלכים.',
+   brief:'עם משקפי הלילה ראינו עקבות של כפות קטנות שמובילות אל גבעה עם חומות ומגדלים. מישהו שם הוריד את הגשר מעל התעלה...',
+   out:'בחדר הכתר מצאנו את התוכניות של דוקטור שיבוש: הוא חוזר למקום שבו הכול התחיל, כדי להפעיל את <b>מכונת השיבושים</b> שתבלבל את כל המילים בעולם!'},
+  {code:'מעבדה',icon:'🧪',name:'המעבדה הסודית',cipher:true,final:true,riddle:'חדר עם מבחנות, מיקרוסקופים ובועות, שבו עורכים ניסויים.',
+   brief:'זה התיק האחרון. אם לא נעצור אותו עכשיו, מכונת השיבושים תהפוך כל ט ל-ת וכל א ל-ע, בכל העולם. פענחו את ההודעות האחרונות ומצאו את הדרך למקום הסודי שלו.',
+   out:'<b>תפסנו אותו!</b> דוקטור שיבוש בכלוב, ומכונת השיבושים כבויה. כל המילים בעולם בטוחות, בזכותכם. המטה מעניק לכם את <b>אות סוכני הכתיב המצטיינים</b>!'}
+];
+/* after the big case: his little helpers are still out there */
+const EXTRA=[
+  ['חללית','🚀','כלי טיס שטס אל הכוכבים, עם אסטרונאוטים בתוכו.'],['ספרייה','📚','מקום מלא ספרים, ושם צריך לדבר בשקט.'],
+  ['פירמידה','🔺','מבנה עתיק ענק במצרים, והקירות שלו משולשים.'],['כספת','🔐','ארגז ברזל עם מנעול סודי, ששומרים בו כסף ותכשיטים.'],
+  ['חווה','🐄','גרים בה פרות, תרנגולות וחקלאים.'],['ספינה','⛵','כלי שיט גדול עם מפרשים או מנוע.'],
+  ['מדבר','🐪','מקום חם ויבש, עם חול, דיונות וגמלים.'],['אצטדיון','🏟️','מגרש ענק עם אלפי מושבים לאוהדים.'],
+  ['קניון','🛍️','בניין ענק מלא חנויות.'],['מסעדה','🍝','מזמינים בה אוכל מתפריט, ומלצר מביא אותו לשולחן.']];
+const GADGETS={mag:['🔍','זכוכית מגדלת','מסמנת שלוש מילים, ואחת מהן משובשת'],scan:['📡','סורק אותיות','מוחק אפשרות תיקון שגויה אחת'],night:['🥽','משקפי לילה','מגלים כמה שיבושים מסתתרים בהודעה']};
+const caseOf=n=>n<CASES.length?{...CASES[n],n}:(()=>{const k=n-CASES.length,[code,icon,riddle]=EXTRA[k%EXTRA.length];
+  return{code,icon,riddle,n,extra:true,cipher:k%2===1,name:'תיק מיוחד '+(k+1),
+    brief:'דוקטור שיבוש בכלא, אבל <b>העוזרים שלו</b>, דביבונים קטנים עם מונוקל, עדיין שותלים שגיאות. תיק מיוחד מספר '+(k+1)+': גלו איפה מסתתר אחד מהם.'+(k%2===1?' הוא מצפין באתב״ש!':''),
+    out:'עוד עוזר של דוקטור שיבוש נתפס! המטה כבר מיירט הודעות של הבא בתור.'}})();
+const camp=()=>ST.camp=ST.camp||{c:0,stars:[]};
+const hasG=g=>CASES.some((c,i)=>c.gadget===g&&i<camp().c);
+/* Atbash: א↔ת, ב↔ש... final letters count as their regular form */
+const ABC='אבגדהוזחטיכלמנסעפצקרשת',FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'},base=c=>FIN[c]||c,atb=c=>ABC[21-ABC.indexOf(base(c))];
+const chars=w=>[...w];
+
+/* HQ: the chase map, the agent and the gadget kit */
+function renderCamp(){
+  const c=camp(),k=caseOf(c.c),done=c.c>=CASES.length;
+  const nodes=CASES.map((x,i)=>(i?'<span class="p'+(i<=c.c?' done':'')+'"></span>':'')+'<span class="n'+(i<c.c?' done':i===c.c?' cur':' lock')+'" title="'+(i<c.c?x.name:'?')+'">'+(i<c.c?x.icon:i===c.c?'🔎':'?')+(i<c.c?'<small>'+'★'.repeat(c.stars[i]||1)+'</small>':'')+'</span>').join('');
+  $('#camp').innerHTML=chamSVG()+'<div><h3>'+(done?'דוקטור שיבוש בכלוב!':'המרדף אחרי דוקטור שיבוש')+'</h3><p>'+(done?'תפסתם אותו. עכשיו נשארו העוזרים שלו: '+(c.c-CASES.length)+' כבר נתפסו.':'תיק '+(c.c+1)+' מתוך '+CASES.length+'. כל הודעה שתפענחו נותנת אות סודית, ומהאותיות מרכיבים את המקום שבו הוא מסתתר.')+'</p>'+
+    '<button class="btn big" id="start">'+(done?'לתיק מיוחד '+(c.c-CASES.length+1)+' 🔎':'לפתוח את תיק '+(c.c+1)+' 🕵️')+'</button></div>'+
+    '<div class="map">'+nodes+'</div><div class="kit">'+Object.entries(GADGETS).map(([g,[ic,nm]])=>'<span class="'+(hasG(g)?'':'no')+'">'+ic+' '+(hasG(g)?nm:'???')+'</span>').join('')+'</div>';
+  $('#start').addEventListener('click',openCase);
+}
+/* story scenes before and after a case */
+function openCase(){
+  const k=caseOf(camp().c);
+  $('#stKick').textContent=k.extra?'תיק מיוחד':'תיק '+(k.n+1)+' מתוך '+CASES.length;$('#stTitle').textContent=k.extra?'🔎 '+k.name:'🔎 תיק מספר '+(k.n+1);
+  $('#stScene').innerHTML=chamSVG('happy')+racSVG('peek');$('#stText').innerHTML=k.brief+'<br><br>במשימה הזאת יש <b>'+chars(k.code).length+' הודעות</b>, אחת לכל אות.';
+  $('#stGo').textContent='יוצאים לשטח!';$('#stGo').onclick=startMission;$('#stBack').hidden=false;
+  show('story');
+}
+/* the evidence strip: one slot per letter of the code word */
+function renderStrip(){
+  const k=M.k,L=chars(k.code);
+  $('#slots').innerHTML=L.map((ch,i)=>{const g=M.got[i];return'<span class="slot'+(g===true?(k.cipher?' cipher':' got'):g===false?' burn':i===M.i?' cur':'')+'" data-s="'+i+'">'+(g===true?(k.cipher?atb(ch):ch):g===false?'?':'')+'</span>'}).join('');
+}
+function flyLetter(i,ch){
+  const to=$('#slots .slot[data-s="'+i+'"]'),from=$('#file').getBoundingClientRect(),t=to.getBoundingClientRect(),f=document.createElement('span');
+  f.className='fly';f.textContent=ch;document.body.appendChild(f);
+  const x0=from.left+from.width/2,y0=from.top+from.height/2;f.style.left=x0+'px';f.style.top=y0+'px';
+  const a=f.animate([{transform:'translate(-50%,-50%) scale(2.4)',opacity:0},{transform:'translate(-50%,-50%) scale(2.4)',opacity:1,offset:.25},{transform:'translate('+(t.left+t.width/2-x0)+'px,'+(t.top+t.height/2-y0)+'px) translate(-50%,-50%) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)'});
+  a.onfinish=()=>{f.remove();renderStrip()};
+}
+const mood=c=>{const el=$('#strip .cham');if(!el)return;el.classList.remove('happy','sad','lick');void el.getBoundingClientRect();el.classList.add(c);if(c!=='sad')setTimeout(()=>el.classList.remove(c),1100)};
+function racLaugh(t){const r=$('#racPeek');r.querySelector('b').textContent=t||pick(['חה חה!','נפלתם בפח!','הי הי הי!','תתאמצו יותר!'],Math.random);r.classList.remove('show');void r.offsetWidth;r.classList.add('show')}
+/* after each message: a letter for the strip, or a burned slot */
+function award(got){
+  const i=M.i,ch=chars(M.k.code)[i];M.got[i]=got;
+  const L=M.k.cipher?atb(ch):ch;$('#fb').insertAdjacentHTML('afterbegin',got?'<div class="key">🔑 הרווחתם אות'+(M.k.cipher?' מוצפנת':'')+': <b>'+L+'</b></div>':'<div class="key no">🦝 דוקטור שיבוש חטף את האות הזאת. בפאזל תצטרכו לנחש אותה.</div>');
+  if(got){mood('happy');flyLetter(i,L)}else{renderStrip();racLaugh('האות הזאת שלי!');mood('sad')}
+}
+/* gadgets: each one once a mission */
+function renderGadgets(){
+  $('#gMag').hidden=!hasG('mag');$('#gNight').hidden=!hasG('night');$('#gScan').hidden=!hasG('scan');
+  $('#gMag').disabled=!!M.used.mag;$('#gNight').disabled=!!M.used.night;$('#gScan').disabled=!!M.used.scan;
+}
+function useMag(){if(M.done||M.used.mag)return;M.used.mag=true;renderGadgets();
+  const r=M.r,k=M.out.findIndex(x=>!x),idx=r.words.map((t,i)=>i).filter(i=>!$('#msg .w[data-i="'+i+'"]').classList.contains('fixed'));
+  const pickN=[];if(k>=0)pickN.push(r.errs[k].idx);const rest=idx.filter(i=>!pickN.includes(i)).sort(()=>Math.random()-.5);while(pickN.length<3&&rest.length)pickN.push(rest.pop());
+  pickN.forEach(i=>$('#msg .w[data-i="'+i+'"]').classList.add('mag'));say('🔍 הזכוכית המגדלת סימנה שלוש מילים.'+(k>=0?' אחת מהן משובשת.':' אולי אף אחת מהן לא משובשת...'),'info')}
+function useNight(){if(M.done||M.used.night)return;M.used.night=true;renderGadgets();const n=M.out.filter(x=>!x).length;
+  say('🥽 משקפי הלילה רואים '+(n===0?'הודעה נקייה: אין כאן אף שיבוש.':n===1?'שיבוש אחד בהודעה.':n+' שיבושים בהודעה.'),'info')}
+function useScan(){if(M.used.scan||M.fixing==null)return;M.used.scan=true;renderGadgets();const e=M.r.errs[M.fixing];
+  const bad=$$('#opts .opt').filter(b=>b.textContent!==e.word&&!b.disabled);if(bad.length>1){const b=bad.find(x=>x.textContent!==e.wrong)||bad[0];b.disabled=true;b.classList.add('wrong')}else if(bad.length){bad[0].disabled=true;bad[0].classList.add('wrong')}}
+
+/* the code-word puzzle */
+let PZ=null;
+function goPuzzle(){
+  $$('.fly').forEach(f=>f.remove());
+  const k=M.k,L=chars(k.code);
+  PZ={L,k,hints:0,slots:L.map(()=>null),lock:L.map(()=>false),dec:L.map((c,i)=>!k.cipher||M.got[i]!==true),sel:null};
+  /* the pool: earned letters, and for each burned one the right letter among two suspicious decoys */
+  const pool=[];L.forEach((c,i)=>{if(M.got[i])pool.push({ch:c,sus:false});else{pool.push({ch:c,sus:true});
+    const fake=ABC.split('').filter(x=>!L.map(base).includes(x)).sort(()=>Math.random()-.5).slice(0,2);fake.forEach(x=>pool.push({ch:x,sus:true}))}});
+  PZ.pool=pool.sort(()=>Math.random()-.5).map((t,j)=>({...t,id:j,used:false}));
+  $('#pzKick').textContent=k.extra?k.name:'תיק '+(k.n+1)+' · פענוח מילת הקוד';
+  const burned=M.got.filter(g=>!g).length;
+  $('#pzRiddle').innerHTML='<small>הרמז של זיקי</small>'+k.riddle+(burned?'<br><span class="note" style="color:#6B6A60">'+(burned===1?'אות אחת נשרפה, והיא מסתתרת בין האותיות האפורות.':burned+' אותיות נשרפו, והן מסתתרות בין האותיות האפורות.')+'</span>':'');
+  $('#pzFb').textContent='';show('puzzle');
+  if(PZ.dec.every(Boolean))startBuild();else startCipher();
+}
+function startCipher(){
+  $('#pzCipher').hidden=false;$('#pzBuild').hidden=true;$('#pzCiNote').textContent='האותיות הגיעו מוצפנות. בחרו אות כחולה, ואז לחצו בלוח על האות שהיא מסתירה.';
+  $('#pzWheel').innerHTML=[...ABC.slice(0,11)].map(c=>'<button class="top" data-c="'+c+'">'+c+'</button>').join('')+[...ABC.slice(11)].reverse().map(c=>'<button data-c="'+c+'">'+c+'</button>').join('');
+  $$('#pzWheel button').forEach(b=>b.onclick=()=>pickWheel(b));renderCipher();
+}
+function renderCipher(){
+  $('#pzCiTiles').innerHTML=PZ.L.map((c,i)=>M.got[i]!==true?'':'<button class="t '+(PZ.dec[i]?'':'ci')+(PZ.sel===i?' sel':'')+'" data-i="'+i+'">'+(PZ.dec[i]?c:atb(c))+'</button>').join('');
+  $$('#pzCiTiles .t.ci').forEach(b=>b.onclick=()=>{PZ.sel=+b.dataset.i;renderCipher()});
+}
+function pickWheel(b){
+  if(PZ.sel==null){$('#pzFb').textContent='קודם בחרו אות כחולה.';$('#pzFb').className='fb info';return}
+  const i=PZ.sel;if(b.dataset.c===base(PZ.L[i])){PZ.dec[i]=true;PZ.sel=null;sfxOk();renderCipher();$('#pzFb').textContent='';
+    if(PZ.dec.every(Boolean)){$('#pzFb').textContent='פוענח! עכשיו סדרו את האותיות.';$('#pzFb').className='fb good';setTimeout(startBuild,700)}}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#pzFb').textContent='לא זאת. חפשו בלוח את האות הכחולה, והאות שמולה היא התשובה.';$('#pzFb').className='fb bad'}
+}
+function startBuild(){$('#pzCipher').hidden=true;$('#pzBuild').hidden=false;renderBuild()}
+function renderBuild(){
+  $('#pzSlots').className='pzslots';
+  $('#pzSlots').innerHTML=PZ.slots.map((s,i)=>'<button class="t'+(s!=null?' full':'')+(PZ.lock[i]?' lockd':'')+'" data-i="'+i+'">'+(s!=null?PZ.pool[s].ch:'')+'</button>').join('');
+  $('#pzPool').innerHTML=PZ.pool.map(t=>t.used?'':'<button class="t'+(t.sus?' sus':'')+'" data-id="'+t.id+'">'+t.ch+'</button>').join('');
+  $$('#pzSlots .t').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(PZ.slots[i]==null||PZ.lock[i])return;PZ.pool[PZ.slots[i]].used=false;PZ.slots[i]=null;renderBuild()});
+  $$('#pzPool .t').forEach(b=>b.onclick=()=>{const i=PZ.slots.indexOf(null);if(i<0)return;const t=PZ.pool[+b.dataset.id];t.used=true;PZ.slots[i]=t.id;renderBuild();check()});
+}
+function check(){
+  if(PZ.slots.includes(null))return;
+  const w=PZ.slots.map(s=>PZ.pool[s].ch).join('');
+  if(w===PZ.k.code){$('#pzSlots').classList.add('win');$('#pzFb').innerHTML='<b>'+PZ.k.code+'!</b> מצאנו את המקום.';$('#pzFb').className='fb good';sfxOk();setTimeout(solved,1200)}
+  else{$('#pzSlots').classList.remove('bad');void $('#pzSlots').offsetWidth;$('#pzSlots').classList.add('bad');$('#pzFb').textContent='זה לא מקום שאני מכיר. נסו סדר אחר, או החליפו אות.';$('#pzFb').className='fb bad'}
+}
+function pzHint(){
+  if(!$('#pzCipher').hidden){const i=PZ.dec.findIndex(d=>!d);if(i<0)return;PZ.hints++;PZ.sel=i;renderCipher();$('#pzFb').innerHTML='רמז: האות הכחולה <b>'+atb(PZ.L[i])+'</b> מסתירה את <b>'+base(PZ.L[i])+'</b>.';$('#pzFb').className='fb info';return}
+  const i=PZ.L.findIndex((c,j)=>!PZ.lock[j]);if(i<0)return;PZ.hints++;
+  if(PZ.slots[i]!=null){PZ.pool[PZ.slots[i]].used=false;PZ.slots[i]=null}
+  const j=PZ.slots.findIndex((s,x)=>s!=null&&!PZ.lock[x]&&PZ.pool[s].ch===PZ.L[i]);if(j>=0){PZ.slots[i]=PZ.slots[j];PZ.slots[j]=null}
+  else{const t=PZ.pool.find(t=>!t.used&&t.ch===PZ.L[i]);t.used=true;PZ.slots[i]=t.id}
+  PZ.lock[i]=true;$('#pzFb').textContent='זיקי שם את האות '+(i+1)+' במקום.';$('#pzFb').className='fb info';renderBuild();check();
+}
+function pzClear(){PZ.slots.forEach((s,i)=>{if(s!=null&&!PZ.lock[i]){PZ.pool[s].used=false;PZ.slots[i]=null}});renderBuild();$('#pzFb').textContent=''}
+const sfxOk=()=>{try{const A=sfxOk.a=sfxOk.a||new (window.AudioContext||window.webkitAudioContext)();[660,880].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.06,A.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+i*.09+.18);o.connect(g).connect(A.destination);o.start(A.currentTime+i*.09);o.stop(A.currentTime+i*.09+.2)})}catch(e){}};
+/* the case is solved: stars, the story goes on, maybe a gadget */
+function solved(){
+  const c=camp(),k=PZ.k,burned=M.got.filter(g=>!g).length,stars=Math.max(1,3-burned-Math.min(1,PZ.hints));
+  if(c.c===k.n){c.stars[k.n]=stars;c.c++}save();
+  M.caseStars=stars;debrief();
+}
+
+/* the story after a case: the raccoon gets away (or into the cage), stars, and maybe a gadget */
+function outro(){
+  const k=M.k,g=k.gadget&&GADGETS[k.gadget],st=M.caseStars||1,caught=k.final||k.extra;
+  $('#dStory').innerHTML='<div class="kicker">'+(k.extra?k.name+' נפתר':'תיק '+(k.n+1)+' נפתר')+'</div><h1 class="title st">'+k.icon+' '+k.code+'</h1>'+
+    '<div class="stars3">'+'★'.repeat(st)+'<u>'+'★'.repeat(3-st)+'</u></div>'+
+    '<div class="scene">'+chamSVG('happy')+racSVG(caught?'':'run')+(caught?'<div class="cage"></div>':'')+'</div>'+
+    '<div class="bubble">'+k.out+'</div>'+(g?'<div class="reward"><i>'+g[0]+'</i><div>קיבלתם: '+g[1]+'<br><span style="font-weight:500;color:var(--hud)">'+g[2]+'. אפשר להשתמש בו פעם אחת בכל משימה.</span></div></div>':'');
+  $('#again').textContent=k.final?'לתיקים המיוחדים':camp().c>=CASES.length?'לתיק המיוחד הבא':'לתיק הבא';
+}
+/* mission: one message for each letter of the case's code word, each one chosen by the engine from what it knows about the player */
+let M=null;
 const elOf=i=>$('#msg .w[data-i="'+i+'"]');
 const showFixed=(r,e)=>{const el=elOf(e.idx);el.classList.remove('hit');el.classList.add('fixed');el.innerHTML=markup(e.word,letterDiff(e.word,e.wrong))+r.words[e.idx].slice(e.wrong.length)};
-function startMission(){M={i:0,res:[],watchBefore:new Set(watchList(ST).map(x=>x.word)),rankBefore:rankOf(ST.msgs),lvlBefore:lvlOf(ST),found:0};show('mission');nextMsg()}
-function dots(){$('#dots').innerHTML=Array.from({length:PER},(_,i)=>'<i class="'+(i<M.res.length?(M.res[i]?'ok':'bad'):i===M.i?'cur':'')+'"></i>').join('')}
+function startMission(){const k=caseOf(camp().c);M={k,per:chars(k.code).length,got:[],used:{},i:0,res:[],watchBefore:new Set(watchList(ST).map(x=>x.word)),rankBefore:rankOf(ST.msgs),lvlBefore:lvlOf(ST),found:0};$('#stripCham').innerHTML=chamSVG();$('#racPeek').innerHTML=racSVG()+'<b></b>';show('mission');nextMsg()}
+function dots(){$('#dots').innerHTML=Array.from({length:M.per},(_,i)=>'<i class="'+(i<M.res.length?(M.res[i]?'ok':'bad'):i===M.i?'cur':'')+'"></i>').join('')}
 function nextMsg(){
   M.L=LVL[lvlOf(ST)];M.r=nextRound(ST,Math.random,M.L);M.wrong=0;M.hinted=false;M.done=false;M.fixing=null;M.out=M.r.errs.map(()=>null);
   const r=M.r,f=$('#file');f.classList.remove('locked');$('#fix').hidden=true;$('#nextRow').hidden=true;$('#acts').hidden=false;say('');
@@ -488,21 +800,22 @@ function nextMsg(){
   $('#fWhy').innerHTML='';M.whyHtml=r.clean?'<span class="why again">הודעה נקייה</span>':(why?'<span class="why '+why[0]+'">'+why[1]+'</span>':'')+(r.errs.length>1?' <span class="why review">'+r.errs.length+' שיבושים</span>':'');
   $('#msg').innerHTML=r.words.map((t,i)=>'<span class="w" data-i="'+i+'">'+t+'</span>').join('');
   $$('#msg .w').forEach(e=>e.addEventListener('click',()=>tap(+e.dataset.i,e)));
+  renderStrip();renderGadgets();
   const s=document.createElement('div');s.className='scan';f.appendChild(s);setTimeout(()=>s.remove(),1100);dots();
 }
 const say=(t,c='')=>{const f=$('#fb');f.innerHTML=t;f.className='fb '+c};
 function tap(i,el){
   if(M.done||M.fixing!=null||el.classList.contains('fixed'))return;const r=M.r,k=r.errs.findIndex((e,j)=>e.idx===i&&!M.out[j]);
   if(k>=0){M.fixing=k;el.classList.add('hit');$('#acts').hidden=true;say('');
-    $('#opts').innerHTML='';r.errs[k].opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.addEventListener('click',()=>fix(o,b));$('#opts').appendChild(b)});$('#fix').hidden=false;return}
-  M.wrong++;el.classList.add('no');
+    $('#opts').innerHTML='';r.errs[k].opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.addEventListener('click',()=>fix(o,b));$('#opts').appendChild(b)});$('#fix').hidden=false;mood('lick');return}
+  M.wrong++;el.classList.add('no');mood('sad');racLaugh();
   if(M.wrong>=M.L.taps){reveal();return}
   say(r.clean?'המילה הזאת תקינה. אולי ההודעה הזאת נקייה?':'המילה הזאת כתובה נכון. חפשו שוב.','bad');
 }
 function fix(o,b){
   const r=M.r,k=M.fixing,e=r.errs[k],right=o===e.word;
   $$('#opts .opt').forEach(x=>{x.disabled=true;if(x.textContent===e.word)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
-  M.out[k]={found:right&&M.wrong===0&&!M.hinted,fixed:right};M.fixing=null;showFixed(r,e);
+  M.out[k]={found:right&&M.wrong===0&&!M.hinted,fixed:right};M.fixing=null;showFixed(r,e);if(!right)racLaugh();
   const left=M.out.filter(x=>!x).length,pre=right?'נכון! ':'כמעט: נכון לכתוב <b>'+e.word+'</b>. ';
   if(!left&&M.L.tell){finish();return}
   $('#fix').hidden=true;$('#acts').hidden=false;
@@ -532,26 +845,29 @@ function finish(){
   else if(lv<lvBefore)t='<div class="lvdn">רמת הסיווג ירדה ל'+LVL[lv].name+'. כמה הודעות טובות, והיא תעלה שוב.</div>'+t;
   say(t,ok?'good':'info');$('#lvlPill').textContent='סיווג: '+LVL[lv].name;
   $('#fWhy').innerHTML=M.whyHtml;$('#nextRow').hidden=false;dots();
+  award(r.clean?M.wrong<M.L.taps:M.out.every(x=>x.fixed));
 }
 $('#clean').addEventListener('click',()=>{if(M.done||M.fixing!=null)return;const r=M.r,left=M.out.filter(x=>!x).length;
   if(!left){finish();return}
   M.wrong++;say(left<r.errs.length?'יש כאן עוד שיבוש. הסתכלו שוב, מילה אחר מילה.':'יש כאן שיבוש. הסתכלו שוב, מילה אחר מילה.','bad');if(M.wrong>=M.L.taps)reveal()});
 $('#hint').addEventListener('click',()=>{if(M.done)return;const r=M.r,k=M.out.findIndex(x=>!x);M.hinted=true;
   say(k<0?'רמז: קראו לאט. לפעמים אין מה למצוא.':'רמז מהמטה: חפשו בעיה של '+PATTERNS[r.errs[k].pat].name+'.','info')});
-$('#next').addEventListener('click',()=>{M.i++;if(M.i<PER)nextMsg();else debrief()});
+$('#next').addEventListener('click',()=>{M.i++;if(M.i<M.per)nextMsg();else goPuzzle()});
+$('#gMag').addEventListener('click',useMag);$('#gNight').addEventListener('click',useNight);$('#gScan').addEventListener('click',useScan);
+$('#pzHint').addEventListener('click',pzHint);$('#pzClear').addEventListener('click',pzClear);$('#stBack').addEventListener('click',()=>{renderHQ();show('hq')});
 $('#abort').addEventListener('click',()=>{renderHQ();show('hq')});
 function debrief(){
   show('debrief');const wl=new Set(watchList(ST).map(x=>x.word));
   const added=[...wl].filter(w=>!M.watchBefore.has(w)).length,freed=[...M.watchBefore].filter(w=>!wl.has(w)).length;
-  $('#dFound').textContent=M.found+'/'+PER;$('#dWatch').textContent=added;$('#dFree').textContent=freed;
-  $('#dTitle').textContent=M.found>=7?'משימה מושלמת':M.found>=5?'המשימה הושלמה':'דוקטור שיבוש התחכם';
+  outro();
+  $('#dFound').textContent=M.found+'/'+M.per;$('#dWatch').textContent=added;$('#dFree').textContent=freed;
   const r=rankOf(ST.msgs),lv=lvlOf(ST),ups=[];if(r!==M.rankBefore)ups.push('עליתם דרגה: '+RANKS[r][1]+'!');if(lv>M.lvlBefore)ups.push('רמת הסיווג עלתה: '+LVL[lv].name+'. '+LVL[lv].desc);
   $('#dRank').hidden=!ups.length;$('#dRank').textContent=ups.join(' ');
   bars($('#dBars'));$('#dFocus').textContent=focusText();
 }
-$('#start').addEventListener('click',startMission);$('#again').addEventListener('click',startMission);$('#toHq').addEventListener('click',()=>{renderHQ();show('hq')});
+$('#again').addEventListener('click',openCase);$('#toHq').addEventListener('click',()=>{renderHQ();show('hq')});
 renderHQ();show('hq');
-if(location.search.includes('test'))window.__sp={get M(){return M},get ST(){return ST},tap,fix,start:startMission};
+if(location.search.includes('test'))window.__sp={get M(){return M},get ST(){return ST},get PZ(){return PZ},tap,fix,start:startMission,goPuzzle,openCase};
 </script>
 </body>
 </html>

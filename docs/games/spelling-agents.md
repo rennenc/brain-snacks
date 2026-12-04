@@ -10,9 +10,32 @@ stamp; headings are stencilled (Karantina), messages are set in a book face (Fra
 
 ## How it plays
 
-A mission is 8 messages. Most hide exactly one error; some are clean, and the agent has to say so.
-A wrong tap shakes the word; two wrong tries and the game shows the error. After every message the
-fixed letter is highlighted and a short tip explains the trick.
+The game is a chase after Doctor Shibush, a raccoon with a monocle, told in **8 cases**. Zikki the
+chameleon, the agent's partner, reacts to every tap: a lick when an error is caught, a droop on a
+miss, and the raccoon pops up to laugh at wrong taps.
+
+1. **Briefing.** Each case opens with a short story scene that says where the raccoon was seen.
+2. **Messages, one per letter.** The case's code word (רכבת, מגדלור, צוללת, מערה, קרקס, מוזיאון, טירה,
+   מעבדה) has one message per letter, so a mission is 4–7 messages. Most hide one error, some are clean.
+   Fixing a message correctly earns that letter, which flies into the evidence strip above the file.
+   A message the agent could not fix "burns" its letter: the raccoon grabs it.
+3. **The puzzle.** With a riddle from Zikki, the agent arranges the earned letters into the code
+   word. Each burned letter hides among two grey decoys, so the agent has to work out which one fits.
+   In cases 3, 6 and 8 the letters arrive encrypted in Atbash (א↔ת, ב↔ש...), and the agent decodes
+   them first on an Atbash board.
+4. **Outro.** The story continues: the raccoon escapes and leaves a clue to the next case. Stars: 3,
+   minus one per burned letter, minus one if Zikki's hint was used (at least 1).
+
+**Gadgets.** Cases 2, 4 and 6 leave behind a gadget, usable once per mission: a magnifying glass
+(marks three words, one of them wrong), a letter scanner (removes one wrong correction option), and
+night goggles (say how many errors the message hides).
+
+**After case 8** the raccoon is caged. Endless special cases follow (his little helpers), with code
+words such as חללית and ספרייה, every other one encrypted.
+
+The HQ shows the chase map with stars per case, the gadget kit, and the button to the next case.
+A wrong tap shakes the word; too many wrong tries and the game shows the error. After every
+message the fixed letter is highlighted and a short tip explains the trick.
 
 ## How it learns
 
@@ -42,7 +65,7 @@ fixed letter is highlighted and a short tip explains the trick.
 
 ## Notes
 
-- Everything is saved in the browser, per device.
+- Everything is saved in the browser, per device, including the case progress (`camp`: the current case and its stars).
 - Every misspelling the harder sentences can produce was checked by hand; about 35 that are real words
   (נפתרה→נפטרה, במחבת→במחבט, רובוט→רובות) were added to the list of blocked words.
 - The engine is one DOM-free block at the top of the script. Simulated players were run against
