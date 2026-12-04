@@ -473,7 +473,9 @@ function draw(){
   gx.setTransform(DPR, 0, 0, DPR, 0, 0); gx.clearRect(0, 0, W, H); gx.drawImage(layers.u, 0, 0, W, H);
   gx.save(); gx.beginPath(); gx.arc(cx, cy, R, 0, 7); gx.clip();
   if (game.sky) { drawSkyGlobe(s); if (reveal) drawReveal(); gx.restore(); gx.drawImage(layers.o, 0, 0, W, H); return; }
-  const tex = s.tex && TEX[s.tex], fine = !moving && GEO50, countries = fine ? GEO50 : GEO.countries;
+  /* borders stay detailed while the globe moves: 1:50m always (about as cheap as the coarse set), and the 1:10m squares
+     only when zoomed in past 14x (the Israel stage), where so few are on screen that they cost no more than the 1:50m */
+  const tex = s.tex && TEX[s.tex], countries = GEO50 || GEO.countries, near10 = zoom > (moving ? 14 : 3);
   if (s.tex) loadTex(s.tex);
   if (tex && tex !== 'loading') drawTexture(tex, moving);
   else if (s.tex) countries.forEach(c => { trace(c.r); gx.fillStyle = s.land[0]; gx.fill(); });
@@ -481,12 +483,12 @@ function draw(){
   const line = pts => { if (!s.grid) return; let on = false; gx.beginPath(); pts.forEach(q => { const p = proj(q[0], q[1]); if (p[2]) { on ? gx.lineTo(p[0], p[1]) : gx.moveTo(p[0], p[1]); on = true; } else on = false; }); gx.stroke(); };
   for (let lo = -180; lo < 180; lo += 20) { const p = []; for (let la = -90; la <= 90; la += 4) p.push([lo, la]); line(p); }
   for (let la = -80; la <= 80; la += 20) { const p = []; for (let lo = -180; lo <= 180; lo += 4) p.push([lo, la]); line(p); }
-  if (!s.tex) { const t10 = !moving && zoom > 3 ? lines10() : null;
+  if (!s.tex) { const t10 = near10 ? lines10() : null;
     countries.forEach(c => { trace(c.r); gx.fillStyle = s.land[c.c % s.land.length]; gx.fill(); if (s.border && !t10) { gx.strokeStyle = s.border; gx.lineWidth = .8; gx.stroke(); } });
     if (t10 && s.border) { gx.strokeStyle = s.border; gx.lineWidth = 1; gx.lineJoin = 'round'; t10.forEach(t => { strokeLines(t.b); strokeLines(t.c); strokeLines(t.l); }); } }
   else if (s.border) {
     if (zoom > 6 && inReg(rot.lon, rot.lat)) loadRegion();
-    const t10 = !moving && zoom > 3 ? lines10() : null;
+    const t10 = near10 ? lines10() : null;
     gx.strokeStyle = s.border;
     if (t10) { gx.lineWidth = 1; gx.lineJoin = 'round'; t10.forEach(t => { strokeLines(t.b); strokeLines(t.c); strokeLines(t.l); }); }
     else { gx.lineWidth = .7; countries.forEach(c => { trace(c.r); gx.stroke(); }); }
