@@ -25,3 +25,8 @@ folders under `<src>/ne/`: `python3 -I tools/geomania/borders-10m.py <src> site/
 `FACTS` in the template holds, for every place by its English name, a short description shown with the question
 (`dh`/`de`) and a fact shown with the result (`fh`/`fe`). A new place needs an entry there. `EGGS` and `CONST` hold the
 space secrets: constellations, the Moon, the space station, shooting stars, Halley's comet and a rare UFO.
+
+The secret night-sky stage lives in the block that starts with `SKY_STARS`: star positions (right ascension, declination,
+magnitude, colour), `SKY_LINES` for the constellation figures, `SKY_Q` for the questions (one star, a group of stars whose
+centre is the target, or a deep-sky object), and their clues and facts added to `FACTS`. A sky position becomes a globe
+position as lat = declination and lon = minus right ascension, so the patterns look as they do from the ground.

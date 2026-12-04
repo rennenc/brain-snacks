@@ -32,7 +32,14 @@ Play: https://brainsnacks.pages.dev/games/geomania/ · Code: [`site/games/geoman
   northern Israel") and a "Did you know?" fact in the result card, in Hebrew and English.
 - **Space secrets:** the sky around the globe hides six things to tap: real constellations (the Big Dipper, Cassiopeia,
   Orion, the Southern Cross), the Moon, the space station orbiting the globe, shooting stars (a caught one is worth
-  50 points), Halley's comet and, very rarely, a UFO. Each shows a fact; the menu counts how many were found.
+  50 points), Halley's comet and, very rarely, a UFO. Each shows a fact; the menu counts how many were found. The
+  stars, constellations and Moon sit on a sky sphere, so they turn with the globe.
+- **Secret stage, the night sky:** finding all six space secrets opens a hidden stage. The globe turns into the sky,
+  with about 140 real stars, constellation lines, the Milky Way and two fuzzy wonders, laid out as seen from the ground.
+  Each question asks for a bright star (Sirius, Betelgeuse, Polaris), a star pattern (Orion's Belt, the Big Dipper, the
+  Pleiades) or a deep-sky object (the Andromeda Galaxy, the Orion Nebula). A clue under the question tells how to find it
+  ("follow Orion's Belt down and to the left"), and a fact follows the answer. Distances are in degrees: full points within
+  1.5°, none beyond 35°, 30 seconds a question. The best score is kept on the menu card.
 - **Detailed borders:** zoomed in, the globe draws Natural Earth 1:10m borders, coastline and lakes, fetched in 10°
   squares for the area on screen.
 - **Close-up stages:** a stage confined to one area opens every question already centred and zoomed on it, fitted to the screen (Israel at up to 32×, European capitals on Europe); world-wide stages start from a wide view. Close up, the satellite photo is blended smoothly instead of showing blocks, and phones fetch the sharper 4096 image in the background. Around Israel the game switches to a 500 m NASA image and lets players zoom in to 64×.

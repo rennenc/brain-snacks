@@ -94,6 +94,9 @@ button{font-family:var(--text); color:inherit; cursor:pointer; border:0; touch-a
 .stg span{font-size:12px; color:var(--soft)}
 .stg .st{color:var(--gold); letter-spacing:2px; font-size:15px}
 .stg.lock{opacity:.4; cursor:default}
+.stg.secret{grid-column:1/-1; text-align:center; background:linear-gradient(135deg,#1B1356,#3B1F78); border-color:rgba(255,201,60,.55); box-shadow:0 0 18px rgba(150,120,255,.35)}
+.stg.secret.lock{opacity:.7}
+.stg.secret:not(.lock):hover{background:linear-gradient(135deg,#251A70,#4A2894)}
 .stg:not(.lock):hover{background:rgba(255,255,255,.12)}
 .seg{display:flex; gap:4px; background:rgba(255,255,255,.08); border-radius:999px; padding:4px; flex-wrap:wrap; justify-content:center}
 .seg button{background:transparent; color:var(--soft); border-radius:999px; padding:7px 12px; font:700 14px var(--text)}
@@ -428,16 +431,17 @@ const STY = {
   political:{sea:['#5FB4F0','#2D6FC0','#163E86'], land:['#F6D58A','#A8DB8F','#F3A6B9','#B7A6F0','#8FD3C9','#F7B98A','#E5E37E'], border:'rgba(255,255,255,.85)', grid:'rgba(255,255,255,.25)'},
   sat:{sea:['#1E4F8F','#0F2E66','#071A40'], land:['#6E8E4E'], border:'rgba(255,255,255,.55)', grid:'rgba(255,255,255,.12)', tex:'day'},
   night:{sea:['#0C1A3A','#081232','#030816'], land:['#1B2440'], border:'rgba(140,170,255,.28)', grid:'rgba(120,160,255,.08)', tex:'night'},
-  plain:{sea:['#1E4F8F','#0F2E66','#071A40'], land:['#6E8E4E'], border:null, grid:null, tex:'day'}
+  plain:{sea:['#1E4F8F','#0F2E66','#071A40'], land:['#6E8E4E'], border:null, grid:null, tex:'day'},
+  sky:{sea:['#1A2766','#0D1645','#060B2A'], land:[], border:null, grid:'rgba(140,170,255,.12)'}
 };
 function makeLayers(){
   const mk = () => { const c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR; const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return [c, x]; };
-  const s = STY[style], cx = W / 2, cy = H / 2, [u, a] = mk(), [o, b] = mk();
-  let g = a.createRadialGradient(cx, cy, R * .95, cx, cy, R * 1.2); g.addColorStop(0, style === 'night' ? 'rgba(90,140,255,.45)' : 'rgba(120,200,255,.55)'); g.addColorStop(1, 'rgba(120,200,255,0)');
+  const s = STY[curSty()], dark = style === 'night' || game.sky, cx = W / 2, cy = H / 2, [u, a] = mk(), [o, b] = mk();
+  let g = a.createRadialGradient(cx, cy, R * .95, cx, cy, R * 1.2); g.addColorStop(0, dark ? 'rgba(90,140,255,.45)' : 'rgba(120,200,255,.55)'); g.addColorStop(1, 'rgba(120,200,255,0)');
   a.fillStyle = g; a.beginPath(); a.arc(cx, cy, R * 1.2, 0, 7); a.fill();
   g = a.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); s.sea.forEach((c, i) => g.addColorStop(i / 2, c)); a.fillStyle = g; a.beginPath(); a.arc(cx, cy, R, 0, 7); a.fill();
   b.save(); b.beginPath(); b.arc(cx, cy, R, 0, 7); b.clip();
-  g = b.createRadialGradient(cx - R * .4, cy - R * .45, 0, cx - R * .4, cy - R * .45, R * .8); g.addColorStop(0, style === 'night' ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(255,255,255,0)'); b.fillStyle = g; b.fillRect(0, 0, W, H);
+  g = b.createRadialGradient(cx - R * .4, cy - R * .45, 0, cx - R * .4, cy - R * .45, R * .8); g.addColorStop(0, dark ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(255,255,255,0)'); b.fillStyle = g; b.fillRect(0, 0, W, H);
   g = b.createRadialGradient(cx, cy, R * .7, cx, cy, R); g.addColorStop(0, 'rgba(0,10,40,0)'); g.addColorStop(1, 'rgba(0,10,40,.4)'); b.fillStyle = g; b.fillRect(0, 0, W, H); b.restore();
   return {u, o};
 }
@@ -465,9 +469,10 @@ function draw(){
   if (W !== innerWidth || H !== innerHeight) size();
   if (W < 2 || H < 2) return;
   if (!layers) layers = makeLayers();
-  const s = STY[style], cx = W / 2, cy = H / 2;
+  const s = STY[curSty()], cx = W / 2, cy = H / 2;
   gx.setTransform(DPR, 0, 0, DPR, 0, 0); gx.clearRect(0, 0, W, H); gx.drawImage(layers.u, 0, 0, W, H);
   gx.save(); gx.beginPath(); gx.arc(cx, cy, R, 0, 7); gx.clip();
+  if (game.sky) { drawSkyGlobe(s); if (reveal) drawReveal(); gx.restore(); gx.drawImage(layers.o, 0, 0, W, H); return; }
   const tex = s.tex && TEX[s.tex], fine = !moving && GEO50, countries = fine ? GEO50 : GEO.countries;
   if (s.tex) loadTex(s.tex);
   if (tex && tex !== 'loading') drawTexture(tex, moving);
@@ -500,7 +505,7 @@ function draw(){
 let flight = null;
 function centre(places){ let x = 0, y = 0, z = 0; places.forEach(p => { const a = p[2] * D2R, b = p[3] * D2R; x += Math.cos(a) * Math.cos(b); y += Math.cos(a) * Math.sin(b); z += Math.sin(a); }); return [Math.atan2(y, x) / D2R, Math.atan2(z, Math.hypot(x, y)) / D2R]; }
 /* a stage confined to one area (Israel, Europe) opens already zoomed on it: the zoom that fits its farthest place, or null for world-wide stages */
-function stageView(s){ const pl = STAGES[s].places, c = centre(pl), far = Math.max(...pl.map(p => km(c, [p[3], p[2]])));
+function stageView(s){ if (s === 'sky') return null; const pl = STAGES[s].places, c = centre(pl), far = Math.max(...pl.map(p => km(c, [p[3], p[2]])));
   if (far > 3000) return null;
   /* fit the north-south spread to the screen's height and the east-west spread to its width */
   const ns = Math.max(...pl.map(p => Math.abs(p[2] - c[1]))) * 111.2, ew = Math.max(...pl.map(p => Math.abs(p[3] - c[0]))) * 111.2 * Math.cos(c[1] * D2R);
@@ -619,7 +624,7 @@ function issPos(t){ const a = t / 70 * 2 * Math.PI, i = 51.6 * D2R, x = Math.cos
   return [((Math.atan2(y, x) / D2R - t * 1.5 + 540) % 360) - 180, Math.asin(z) / D2R]; }
 function projK(lon, lat, k){ const p = proj(lon, lat); return [W / 2 + (p[0] - W / 2) * k, H / 2 + (p[1] - H / 2) * k, p[2]]; }
 function eggStep(dt){
-  eggTimer += dt; const showSky = zoom < 2.2 && game.state !== 'end';
+  eggTimer += dt; const showSky = zoom < 2.2 && game.state !== 'end' && !game.sky;
   sk.setTransform(DPR, 0, 0, DPR, 0, 0); sk.clearRect(0, 0, W, H); ok.setTransform(DPR, 0, 0, DPR, 0, 0); ok.clearRect(0, 0, W, H);
   if (!showSky) { meteor = null; return; }
   /* the Moon, a crescent */
@@ -648,11 +653,13 @@ function eggStep(dt){
 const eggToast = (icon, title, text) => { const t = $('eggToast'); t.innerHTML = '<span class="ei">' + icon + '</span><div><b>' + esc(title) + '</b><p>' + esc(text) + '</p></div>'; t.hidden = false; t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); clearTimeout(eggToast.h); eggToast.h = setTimeout(() => { t.hidden = true; }, 6500); };
 function findEgg(k, title, text, icon){
   const fresh = !eggFound.has(k); eggFound.add(k); store.set('eggs', [...eggFound]);
+  /* the last secret opens the secret stage */
+  if (fresh && skyOpen()) { text += lang === 'he' ? ' 🌌 מצאתם את כל הסודות! בתפריט נפתח שלב סודי.' : ' 🌌 You found every secret! A secret stage is open in the menu.'; if (game.state === 'menu') renderMenu(); }
   eggToast(icon || EGGS[k].icon, (fresh ? (lang === 'he' ? 'סוד חדש! ' : 'New secret! ') : '') + title, text); fresh ? sfx.good(3) : sfx.good(1);
 }
 /* a short tap that did not spin the globe: is there a secret under the finger? */
 function eggTap(x, y){
-  if (zoom >= 2.2) return false;
+  if (zoom >= 2.2 || game.sky) return false;
   const near = (ax, ay, r) => Math.hypot(x - ax, y - ay) < r, he = lang === 'he';
   if (orbc.issVis && near(orbc.issX, orbc.issY, 22)) { const e = EGGS.iss; findEgg('iss', e[lang], he ? e.fh : e.fe); return true; }
   if (onGlobe(x, y)) return false;
@@ -680,6 +687,185 @@ $('zIn').onclick = () => { setZoom(zoom * 1.5); sfx.click(); }; $('zOut').onclic
 addEventListener('keydown', e => { if (game.state === 'q' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dropTarget(); } else if (game.state === 'r' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nextQ(); }
   else if (game.state === 'q') { const st = 4 / zoom; if (e.key === 'ArrowLeft') rot.lon -= st; else if (e.key === 'ArrowRight') rot.lon += st; else if (e.key === 'ArrowUp') rot.lat = Math.min(85, rot.lat + st); else if (e.key === 'ArrowDown') rot.lat = Math.max(-85, rot.lat - st); else if (e.key === '+' || e.key === '=') setZoom(zoom * 1.3); else if (e.key === '-') setZoom(zoom / 1.3); dirty = true; } });
 
+/* ---------------- the secret stage: the night sky ----------------
+   Opens once all the space secrets are found. The globe turns into the sky: stars sit where they really are
+   (lat = declination, lon = minus right ascension, so the patterns look as they do from the ground) and the
+   questions ask for bright stars, star patterns and two deep-sky wonders. A clue tells how to find each one. */
+/* [name, RA hours, RA minutes, declination°, magnitude, colour] (positions J2000, rounded) */
+const SKY_STARS = [
+  ['Dubhe',11,3.7,61.75,1.8],['Merak',11,1.8,56.38,2.4],['Phecda',11,53.8,53.70,2.4],['Megrez',12,15.4,57.03,3.3],['Alioth',12,54.0,55.96,1.8],['Mizar',13,23.9,54.93,2.2],['Alkaid',13,47.5,49.31,1.9],
+  ['Polaris',2,31.8,89.26,2.0],['Yildun',17,32.2,86.58,4.4],['epsUMi',16,46.0,82.04,4.2],['zetUMi',15,44.1,77.79,4.3],['Kochab',14,50.7,74.16,2.1,'o'],['Pherkad',15,20.7,71.83,3.0],['etaUMi',16,17.5,75.76,5.0],
+  ['Caph',0,9.2,59.15,2.3],['Schedar',0,40.5,56.54,2.2,'o'],['gamCas',0,56.7,60.72,2.2],['Ruchbah',1,25.8,60.24,2.7],['Segin',1,54.4,63.67,3.4],
+  ['Betelgeuse',5,55.2,7.41,0.5,'r'],['Rigel',5,14.5,-8.20,0.1,'b'],['Bellatrix',5,25.1,6.35,1.6,'b'],['Saiph',5,47.8,-9.67,2.1,'b'],['Alnitak',5,40.8,-1.94,1.8,'b'],['Alnilam',5,36.2,-1.20,1.7,'b'],['Mintaka',5,32.0,-0.30,2.2,'b'],['Meissa',5,35.1,9.93,3.4],
+  ['Sirius',6,45.1,-16.72,-1.46,'b'],['Mirzam',6,22.7,-17.96,2.0],['Adhara',6,58.6,-28.97,1.5,'b'],['Wezen',7,8.4,-26.39,1.8],['Aludra',7,24.1,-29.30,2.4],
+  ['Procyon',7,39.3,5.22,0.34],['Gomeisa',7,27.2,8.29,2.9],
+  ['Castor',7,34.6,31.89,1.6],['Pollux',7,45.3,28.03,1.1,'o'],['Alhena',6,37.7,16.40,1.9],['Mebsuta',6,43.9,25.13,3.0],['Tejat',6,22.9,22.51,2.9,'o'],['Wasat',7,20.1,21.98,3.5],
+  ['Aldebaran',4,35.9,16.51,0.85,'o'],['Elnath',5,26.3,28.61,1.65,'b'],['zetTau',5,37.6,21.14,3.0],['gamTau',4,19.8,15.63,3.6],['epsTau',4,28.6,19.18,3.5],
+  ['Alcyone',3,47.5,24.11,2.9,'b'],['Atlas',3,49.2,24.05,3.6,'b'],['Electra',3,44.9,24.11,3.7,'b'],['Maia',3,45.8,24.37,3.9,'b'],['Merope',3,46.3,23.95,4.2,'b'],['Taygeta',3,45.2,24.47,4.3,'b'],
+  ['Regulus',10,8.4,11.97,1.35,'b'],['Denebola',11,49.1,14.57,2.1],['Algieba',10,20.0,19.84,2.0,'o'],['Zosma',11,14.1,20.52,2.6],['Chertan',11,14.2,15.43,3.3],['etaLeo',10,7.3,16.76,3.5],['Adhafera',10,16.7,23.42,3.4],['epsLeo',9,45.9,23.77,3.0],
+  ['Arcturus',14,15.7,19.18,-0.05,'o'],['Izar',14,45.0,27.07,2.4],['Muphrid',13,54.7,18.40,2.7],['gamBoo',14,32.1,38.31,3.0],['delBoo',15,15.5,33.31,3.5],['Nekkar',15,1.9,40.39,3.5],
+  ['Spica',13,25.2,-11.16,1.0,'b'],
+  ['Vega',18,36.9,38.78,0.03,'b'],['Sheliak',18,50.1,33.36,3.5],['Sulafat',18,59.0,32.69,3.3],['delLyr',18,54.5,36.90,4.3],['zetLyr',18,44.8,37.61,4.3],
+  ['Deneb',20,41.4,45.28,1.25],['Sadr',20,22.2,40.26,2.2],['Albireo',19,30.7,27.96,3.1,'o'],['Gienah',20,46.2,33.97,2.5],['delCyg',19,45.0,45.13,2.9],
+  ['Altair',19,50.8,8.87,0.77],['Tarazed',19,46.3,10.61,2.7,'o'],['Alshain',19,55.3,6.41,3.7],
+  ['Antares',16,29.4,-26.43,1.0,'r'],['Acrab',16,5.4,-19.81,2.6],['Dschubba',16,0.3,-22.62,2.3],['piSco',15,58.9,-26.11,2.9],['sigSco',16,21.2,-25.59,2.9],['tauSco',16,35.9,-28.22,2.8],['epsSco',16,50.2,-34.29,2.3],['muSco',16,51.9,-38.05,3.0],
+  ['zetSco',16,54.6,-42.36,3.6],['etaSco',17,12.2,-43.24,3.3],['Sargas',17,37.3,-43.00,1.9],['iotSco',17,47.6,-40.13,3.0],['kapSco',17,42.5,-39.03,2.4],['Shaula',17,33.6,-37.10,1.6,'b'],
+  ['KausAus',18,24.2,-34.38,1.8],['Nunki',18,55.3,-26.30,2.0],['Ascella',19,2.6,-29.88,2.6],['KausMed',18,21.0,-29.83,2.7],['KausBor',18,28.0,-25.42,2.8],['phiSgr',18,45.7,-26.99,3.2],['Alnasl',18,5.8,-30.42,3.0],['tauSgr',19,6.9,-27.67,3.3],
+  ['Acrux',12,26.6,-63.10,0.8,'b'],['Mimosa',12,47.7,-59.69,1.25,'b'],['Gacrux',12,31.2,-57.11,1.6,'r'],['delCru',12,15.1,-58.75,2.8],
+  ['AlphaCen',14,39.6,-60.83,-0.27],['Hadar',14,3.8,-60.37,0.6,'b'],['Canopus',6,24.0,-52.70,-0.74],['Achernar',1,37.7,-57.24,0.46,'b'],['Fomalhaut',22,57.6,-29.62,1.16],
+  ['Capella',5,16.7,46.00,0.08],['Menkalinan',5,59.5,44.95,1.9],['thAur',5,59.7,37.21,2.6],['iotAur',4,57.0,33.17,2.7,'o'],
+  ['Mirfak',3,24.3,49.86,1.8],['Algol',3,8.2,40.96,2.1],['delPer',3,42.9,47.79,3.0],['epsPer',3,57.9,40.01,2.9],['gamPer',3,4.8,53.51,2.9],
+  ['Alpheratz',0,8.4,29.09,2.06],['delAnd',0,39.3,30.86,3.3,'o'],['Mirach',1,9.7,35.62,2.05,'r'],['Almach',2,3.9,42.33,2.1,'o'],
+  ['Markab',23,4.8,15.21,2.5],['Scheat',23,3.8,28.08,2.4,'r'],['Algenib',0,13.2,15.18,2.8],['Enif',21,44.2,9.87,2.4,'o'],['Homam',22,41.5,10.83,3.4],['thPeg',22,10.2,6.20,3.5],
+  ['Alphecca',15,34.7,26.71,2.2],['betCrB',15,27.8,29.11,3.7],['thCrB',15,32.9,31.36,4.1],['gamCrB',15,42.7,26.30,3.8],['delCrB',15,49.6,26.07,4.6],['epsCrB',15,57.6,26.88,4.2]
+];
+const SKY_LINES = ('Dubhe-Merak Merak-Phecda Phecda-Megrez Megrez-Dubhe Megrez-Alioth Alioth-Mizar Mizar-Alkaid ' +
+  'Polaris-Yildun Yildun-epsUMi epsUMi-zetUMi zetUMi-Kochab Kochab-Pherkad Pherkad-etaUMi etaUMi-zetUMi ' +
+  'Caph-Schedar Schedar-gamCas gamCas-Ruchbah Ruchbah-Segin ' +
+  'Meissa-Betelgeuse Meissa-Bellatrix Betelgeuse-Alnitak Bellatrix-Mintaka Mintaka-Alnilam Alnilam-Alnitak Alnitak-Saiph Mintaka-Rigel ' +
+  'Mirzam-Sirius Sirius-Wezen Wezen-Adhara Wezen-Aludra Procyon-Gomeisa ' +
+  'Castor-Pollux Castor-Mebsuta Mebsuta-Tejat Pollux-Wasat Wasat-Alhena ' +
+  'gamTau-Aldebaran Aldebaran-zetTau gamTau-epsTau epsTau-Elnath ' +
+  'Regulus-etaLeo etaLeo-Algieba Algieba-Adhafera Adhafera-epsLeo Algieba-Zosma Zosma-Denebola Denebola-Chertan Chertan-Regulus Zosma-Chertan ' +
+  'Arcturus-Izar Izar-delBoo delBoo-Nekkar Nekkar-gamBoo gamBoo-Arcturus Arcturus-Muphrid ' +
+  'Vega-zetLyr zetLyr-delLyr delLyr-Sulafat Sulafat-Sheliak Sheliak-zetLyr ' +
+  'Deneb-Sadr Sadr-Albireo delCyg-Sadr Sadr-Gienah Tarazed-Altair Altair-Alshain ' +
+  'Acrab-Dschubba Dschubba-piSco Dschubba-sigSco sigSco-Antares Antares-tauSco tauSco-epsSco epsSco-muSco muSco-zetSco zetSco-etaSco etaSco-Sargas Sargas-iotSco iotSco-kapSco kapSco-Shaula ' +
+  'Alnasl-KausMed KausMed-KausAus KausAus-Alnasl KausMed-KausBor KausBor-phiSgr phiSgr-KausMed phiSgr-Nunki Nunki-tauSgr tauSgr-Ascella Ascella-phiSgr KausAus-Ascella ' +
+  'Acrux-Gacrux Mimosa-delCru AlphaCen-Hadar ' +
+  'Capella-Menkalinan Menkalinan-thAur thAur-Elnath Elnath-iotAur iotAur-Capella ' +
+  'gamPer-Mirfak Mirfak-delPer delPer-epsPer Mirfak-Algol ' +
+  'Alpheratz-delAnd delAnd-Mirach Mirach-Almach ' +
+  'Markab-Scheat Scheat-Alpheratz Alpheratz-Algenib Algenib-Markab Markab-Homam Homam-thPeg thPeg-Enif ' +
+  'thCrB-betCrB betCrB-Alphecca Alphecca-gamCrB gamCrB-delCrB delCrB-epsCrB').split(' ').map(s => s.split('-'));
+/* sky position → globe position: [lon, lat] */
+const skyLL = (h, m, dec) => [((-(h + m / 60) * 15 + 540) % 360) - 180, dec];
+const SKYPOS = {}; SKY_STARS.forEach(s => SKYPOS[s[0]] = skyLL(s[1], s[2], s[3]));
+const SKY_DEEP = {m31:skyLL(0, 42.7, 41.27), m42:skyLL(5, 35.3, -5.39)};
+/* dim background stars, scattered evenly over the sphere */
+const SKY_DIM = (() => { let s = 11; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280, out = [];
+  for (let i = 0; i < 1400; i++) out.push([r() * 360 - 180, Math.asin(r() * 2 - 1) / D2R, .5 + r() * .5, .22 + r() * .4]); return out; })();
+/* the Milky Way: a band along the galactic equator */
+const SKY_MW = (() => { const aG = 192.8595 * D2R, dG = 27.1283 * D2R, lN = 122.932 * D2R, out = [];
+  for (let l = 0; l <= 360; l += 3) { const d = lN - l * D2R, dec = Math.asin(Math.cos(dG) * Math.cos(d)), ra = aG + Math.atan2(Math.sin(d), -Math.sin(dG) * Math.cos(d));
+    out.push([((-ra / D2R + 540) % 360 + 360) % 360 - 180, dec / D2R]); } return out; })();
+/* a question target: one star, the middle of a group of stars, or a deep-sky object */
+const skyAt = who => { if (typeof who === 'string') return SKY_DEEP[who] || SKYPOS[who]; const c = centre(who.map(n => [0, 0, SKYPOS[n][1], SKYPOS[n][0]])); return c; };
+const SKY_Q = [
+  ['כוכב הצפון (פולריס)','Polaris, the North Star','Polaris'],['סיריוס','Sirius','Sirius'],['בטלגז','Betelgeuse','Betelgeuse'],['ריגל','Rigel','Rigel'],
+  ['וגה','Vega','Vega'],['ארקטורוס','Arcturus','Arcturus'],['אנטארס','Antares','Antares'],['אלדבראן','Aldebaran','Aldebaran'],
+  ['קפלה','Capella','Capella'],['פרוקיון','Procyon','Procyon'],['קנופוס','Canopus','Canopus'],['דנב','Deneb','Deneb'],
+  ['אלטאיר','Altair','Altair'],['ספיקה','Spica','Spica'],['רגולוס','Regulus','Regulus'],['אלפא קנטאורי','Alpha Centauri','AlphaCen'],
+  ['פומלהוט','Fomalhaut','Fomalhaut'],['פולוקס','Pollux','Pollux'],
+  ['החגורה של אוריון','Orion\'s Belt',['Alnitak','Alnilam','Mintaka']],['העגלה הגדולה','the Big Dipper',['Dubhe','Merak','Phecda','Megrez','Alioth','Mizar','Alkaid']],
+  ['קסיופאה','Cassiopeia',['Caph','Schedar','gamCas','Ruchbah','Segin']],['הצלב הדרומי','the Southern Cross',['Acrux','Mimosa','Gacrux','delCru']],
+  ['כימה (הפליאדות)','the Pleiades',['Alcyone','Atlas','Electra','Maia','Merope','Taygeta']],['קבוצת העקרב','Scorpius, the Scorpion',['Antares','Acrab','Dschubba','sigSco','tauSco','epsSco','muSco','zetSco','etaSco','Sargas','iotSco','kapSco','Shaula']],
+  ['קבוצת האריה','Leo, the Lion',['Regulus','Denebola','Algieba','Zosma','Chertan','etaLeo','Adhafera','epsLeo']],['משולש הקיץ','the Summer Triangle',['Vega','Deneb','Altair']],
+  ['גלקסיית אנדרומדה','the Andromeda Galaxy','m31'],['ערפילית אוריון','the Orion Nebula','m42']
+];
+const SKYST = {he:'שמי הלילה', en:'The night sky', sky:true, places:SKY_Q.map(([he, en, who]) => { const p = skyAt(who); return [he, en, p[1], p[0]]; })};
+/* dh/de: how to find it (shown with the question); fh/fe: a fact (shown with the result) */
+Object.assign(FACTS, {
+  'Polaris, the North Star':{dh:'בקצה הידית של העגלה הקטנה. שני הכוכבים בקצה העגלה הגדולה מצביעים עליו.', de:'At the end of the Little Dipper\'s handle. The two end stars of the Big Dipper point to it.',
+    fh:'כוכב הצפון נמצא כמעט בדיוק מעל הקוטב הצפוני, ולכן הוא כמעט לא זז כל הלילה. מטיילים ומלחים מצאו בעזרתו את הצפון.', fe:'Polaris sits almost exactly above the North Pole, so it hardly moves all night. Travellers and sailors used it to find north.'},
+  'Sirius':{dh:'ממשיכים את החגורה של אוריון למטה ושמאלה, עד הכוכב הבהיר ביותר.', de:'Follow Orion\'s Belt down and to the left, to the brightest star of all.',
+    fh:'סיריוס הוא הכוכב הבהיר ביותר בשמי הלילה. הוא גם קרוב יחסית: האור שלו מגיע אלינו תוך 8.6 שנים בלבד.', fe:'Sirius is the brightest star in the night sky. It is also close: its light reaches us in only 8.6 years.'},
+  'Betelgeuse':{dh:'הכתף האדומה של אוריון, למעלה משמאל לחגורה.', de:'Orion\'s red shoulder, up and to the left of the belt.',
+    fh:'בטלגז הוא ענק אדום שמתקרב לסוף חייו. יום אחד הוא יתפוצץ כסופרנובה, כל כך בהירה שאפשר יהיה לראות אותה גם ביום.', fe:'Betelgeuse is a red giant near the end of its life. One day it will explode as a supernova bright enough to see in daylight.'},
+  'Rigel':{dh:'הרגל הכחולה-לבנה של אוריון, למטה מימין לחגורה.', de:'Orion\'s blue-white foot, down and to the right of the belt.',
+    fh:'ריגל מאיר בערך פי 120,000 מהשמש שלנו. הוא נראה חלש יותר רק כי הוא רחוק מאוד.', fe:'Rigel shines about 120,000 times brighter than our Sun. It only looks dimmer because it is very far away.'},
+  'Vega':{dh:'כוכב כחלחל ובהיר מאוד בקבוצת הנבל, באחת הפינות של משולש הקיץ.', de:'A very bright bluish star in Lyra, at one corner of the Summer Triangle.',
+    fh:'כדור הארץ מתנדנד לאט כמו סביבון, ולכן בעוד כ-12,000 שנה וגה יהיה כוכב הצפון.', fe:'The Earth wobbles slowly like a spinning top, so in about 12,000 years Vega will be the North Star.'},
+  'Arcturus':{dh:'ממשיכים בקשת את הידית של העגלה הגדולה, עד כוכב כתום ובהיר.', de:'Follow the curve of the Big Dipper\'s handle on to a bright orange star.',
+    fh:'ארקטורוס הוא הכוכב הבהיר ביותר בחצי הצפוני של השמיים, והוא טס בחלל במהירות של כ-122 ק״מ בכל שנייה.', fe:'Arcturus is the brightest star in the northern half of the sky, and it races through space at about 122 km every second.'},
+  'Antares':{dh:'הלב האדום של העקרב, נמוך בשמי הקיץ הדרומיים.', de:'The red heart of the Scorpion, low in the southern summer sky.',
+    fh:'השם אנטארס פירושו ״היריב של מאדים״, כי הוא אדום כמו מאדים. הוא ענק: אילו עמד במקום השמש, הוא היה בולע גם את מאדים.', fe:'Antares means "rival of Mars", because it is red like Mars. It is huge: put in place of the Sun, it would swallow even Mars.'},
+  'Aldebaran':{dh:'העין האדומה של השור. ממשיכים את החגורה של אוריון למעלה וימינה.', de:'The red eye of Taurus the Bull. Follow Orion\'s Belt up and to the right.',
+    fh:'החללית פיוניר 10, ששוגרה ב-1972, טסה בכיוון של אלדבראן. היא תגיע לשם רק בעוד כשני מיליון שנה.', fe:'The Pioneer 10 spacecraft, launched in 1972, is flying toward Aldebaran. It will get there in about two million years.'},
+  'Capella':{dh:'כוכב צהוב ובהיר גבוה מעל אוריון, בקבוצת העגלון.', de:'A bright yellow star high above Orion, in Auriga the Charioteer.',
+    fh:'קפלה נראה כמו כוכב אחד, אבל הוא בעצם ארבעה כוכבים: שני זוגות שמסתובבים זה סביב זה.', fe:'Capella looks like one star, but it is really four stars: two pairs circling each other.'},
+  'Procyon':{dh:'משמאל לאוריון. יחד עם סיריוס ובטלגז הוא יוצר את משולש החורף.', de:'To the left of Orion. With Sirius and Betelgeuse it makes the Winter Triangle.',
+    fh:'השם פרוקיון פירושו ״לפני הכלב״: הוא עולה בשמיים קצת לפני סיריוס, כוכב הכלב.', fe:'Procyon means "before the dog": it rises a little before Sirius, the Dog Star.'},
+  'Canopus':{dh:'רחוק בדרום, הרבה מתחת לסיריוס. זה הכוכב השני בבהירותו בשמיים.', de:'Far to the south, well below Sirius. It is the second brightest star in the sky.',
+    fh:'מישראל רואים את קנופוס רק נמוך מאוד מעל האופק הדרומי. חלליות משתמשות בו כדי לשמור על הכיוון שלהן.', fe:'From Israel, Canopus is seen only very low above the southern horizon. Spacecraft use it to keep their direction.'},
+  'Deneb':{dh:'הזנב של הברבור, בפינה העליונה של משולש הקיץ.', de:'The tail of Cygnus the Swan, at the top corner of the Summer Triangle.',
+    fh:'דנב הוא אחד הכוכבים הרחוקים ביותר שאפשר לראות בעיניים: האור שלו יצא לדרך לפני כ-2,600 שנה.', fe:'Deneb is one of the farthest stars you can see by eye: its light set out about 2,600 years ago.'},
+  'Altair':{dh:'העין של הנשר, בפינה התחתונה של משולש הקיץ.', de:'The eye of Aquila the Eagle, at the bottom corner of the Summer Triangle.',
+    fh:'אלטאיר מסתובב סביב עצמו כל כך מהר, פעם בכ-9 שעות, שהוא נמעך לצורה של כדור פחוס.', fe:'Altair spins so fast, once in about 9 hours, that it is squashed into a flattened ball.'},
+  'Spica':{dh:'ממשיכים את הקשת מהעגלה הגדולה לארקטורוס, ומשם ישר הלאה עד כוכב כחלחל.', de:'Follow the arc from the Big Dipper to Arcturus, then keep going straight to a bluish star.',
+    fh:'ספיקה הוא בעצם שני כוכבים שמקיפים זה את זה בכל 4 ימים בלבד.', fe:'Spica is really two stars that circle each other every 4 days.'},
+  'Regulus':{dh:'הלב של האריה, בתחתית סימן השאלה ההפוך שבראשו.', de:'The heart of Leo, at the bottom of the backwards question mark that makes its head.',
+    fh:'רגולוס מסתובב כל כך מהר, שאילו הסתובב קצת יותר מהר הוא היה מתפרק.', fe:'Regulus spins so fast that if it spun a little faster it would fly apart.'},
+  'Alpha Centauri':{dh:'כוכב בהיר מאוד בדרום הרחוק, ליד הצלב הדרומי.', de:'A very bright star in the far south, next to the Southern Cross.',
+    fh:'זו מערכת הכוכבים הקרובה ביותר לשמש: האור שלה מגיע אלינו תוך כ-4.4 שנים.', fe:'It is the closest star system to the Sun: its light reaches us in about 4.4 years.'},
+  'Fomalhaut':{dh:'כוכב בהיר ובודד בשמי הסתיו הדרומיים, בלי שכנים בהירים.', de:'A bright, lonely star in the southern autumn sky, with no bright neighbours.',
+    fh:'מסביב לפומלהוט יש טבעת ענקית של אבק וקרח, כמו גרסה ענקית של חגורת השביטים שלנו.', fe:'A giant ring of dust and ice circles Fomalhaut, like a huge version of our own comet belt.'},
+  'Pollux':{dh:'אחד משני הראשים של התאומים, הבהיר מביניהם, משמאל ולמעלה מאוריון.', de:'One of the two heads of Gemini, the brighter one, up and to the left of Orion.',
+    fh:'סביב פולוקס מסתובב כוכב לכת גדול יותר מצדק.', fe:'A planet bigger than Jupiter circles Pollux.'},
+  'Orion\'s Belt':{dh:'שלושה כוכבים בהירים בשורה ישרה, באמצע של אוריון הצייד.', de:'Three bright stars in a straight row, in the middle of Orion the Hunter.',
+    fh:'בתנ״ך אוריון נקרא ״כסיל״, ובספר איוב הוא מופיע יחד עם כימה.', fe:'In the Hebrew Bible Orion is called "Kesil", and in the Book of Job it appears together with the Pleiades.'},
+  'the Big Dipper':{dh:'שבעה כוכבים בצורת סיר עם ידית, רחוק בצפון.', de:'Seven stars shaped like a pot with a handle, far in the north.',
+    fh:'ליד מיצר, באמצע הידית, יש כוכב חלש בשם אלקור. פעם בדקו ראייה לפי היכולת לראות את שניהם.', fe:'Next to Mizar, in the middle of the handle, is a faint star called Alcor. People once tested eyesight by seeing both.'},
+  'Cassiopeia':{dh:'חמישה כוכבים בצורת W, בצד השני של כוכב הצפון מול העגלה הגדולה.', de:'Five stars shaped like a W, across the North Star from the Big Dipper.',
+    fh:'ב-1572 הופיע בקסיופאה ״כוכב חדש״ בהיר מאוד: פיצוץ של כוכב, שהאסטרונום טיכו ברהה תיאר.', fe:'In 1572 a very bright "new star" appeared in Cassiopeia: an exploding star described by the astronomer Tycho Brahe.'},
+  'the Southern Cross':{dh:'צלב קטן ובהיר בדרום הרחוק, ליד אלפא קנטאורי.', de:'A small bright cross in the far south, next to Alpha Centauri.',
+    fh:'הצלב הדרומי מופיע על הדגלים של אוסטרליה, ניו זילנד, ברזיל, סמואה ופפואה גינאה החדשה.', fe:'The Southern Cross is on the flags of Australia, New Zealand, Brazil, Samoa and Papua New Guinea.'},
+  'the Pleiades':{dh:'צביר קטן של כוכבים כחלחלים מעל השור, נראה כמו מצקת זעירה.', de:'A tiny cluster of bluish stars above Taurus, like a little ladle.',
+    fh:'ביפן הם נקראים ״סובארו״, והסמל של חברת המכוניות סובארו מראה אותם.', fe:'In Japan they are called "Subaru", and the logo of the Subaru car company shows them.'},
+  'Scorpius, the Scorpion':{dh:'שרשרת ארוכה של כוכבים עם עוקץ מעוקל, נמוך בדרום. באמצע: אנטארס האדום.', de:'A long chain of stars with a curled sting, low in the south. In the middle: red Antares.',
+    fh:'לפי המיתולוגיה היוונית העקרב עקץ את אוריון, ולכן הם בצדדים מנוגדים של השמיים: כשהעקרב עולה, אוריון שוקע.', fe:'In Greek myth the Scorpion stung Orion, so they sit on opposite sides of the sky: when Scorpius rises, Orion sets.'},
+  'Leo, the Lion':{dh:'סימן שאלה הפוך (הראש) ומשולש (הגב והזנב), ליד רגולוס.', de:'A backwards question mark (the head) and a triangle (the back and tail), around Regulus.',
+    fh:'בכל נובמבר יש מטר מטאורים, הלאונידים, שנראה כאילו הוא יוצא מקבוצת האריה.', fe:'Every November a meteor shower, the Leonids, seems to fly out of Leo.'},
+  'the Summer Triangle':{dh:'משולש גדול של שלושה כוכבים בהירים: וגה, דנב ואלטאיר.', de:'A big triangle of three bright stars: Vega, Deneb and Altair.',
+    fh:'לפי אגדה סינית וגה ואלטאיר הם זוג אוהבים שנהר שביל החלב מפריד ביניהם, והם נפגשים רק פעם בשנה.', fe:'In a Chinese legend Vega and Altair are two lovers parted by the river of the Milky Way, who meet only once a year.'},
+  'the Andromeda Galaxy':{dh:'כתם אור חלש ומטושטש ליד שרשרת הכוכבים של אנדרומדה, מתחת לקסיופאה.', de:'A faint, fuzzy patch next to the chain of stars of Andromeda, below Cassiopeia.',
+    fh:'זה הדבר הרחוק ביותר שאפשר לראות בעיניים: 2.5 מיליון שנות אור. בעוד כ-4.5 מיליארד שנה הגלקסיה הזו תתנגש בשביל החלב שלנו.', fe:'It is the farthest thing you can see by eye: 2.5 million light-years away. In about 4.5 billion years it will crash into our Milky Way.'},
+  'the Orion Nebula':{dh:'כתם מטושטש ב״חרב״ שתלויה מתחת לחגורה של אוריון.', de:'A fuzzy patch in the "sword" hanging below Orion\'s Belt.',
+    fh:'זה ענן ענק של גז ואבק שבו נולדים כוכבים חדשים ממש עכשיו.', fe:'It is a giant cloud of gas and dust where new stars are being born right now.'}
+});
+const skyOpen = () => Object.keys(EGGS).every(k => eggFound.has(k));
+const SKYCOL = {r:'255,170,130', o:'255,214,160', b:'200,220,255'};
+/* paint the sky sphere: grid, Milky Way, constellation lines, stars, the two fuzzy wonders */
+function drawSkyGlobe(s){
+  const line = pts => { let on = false; gx.beginPath(); pts.forEach(q => { const p = proj(q[0], q[1]); if (p[2]) { on ? gx.lineTo(p[0], p[1]) : gx.moveTo(p[0], p[1]); on = true; } else on = false; }); gx.stroke(); };
+  gx.strokeStyle = s.grid; gx.lineWidth = 1;
+  for (let lo = -180; lo < 180; lo += 30) { const p = []; for (let la = -90; la <= 90; la += 4) p.push([lo, la]); line(p); }
+  for (let la = -60; la <= 60; la += 30) { const p = []; for (let lo = -180; lo <= 180; lo += 4) p.push([lo, la]); line(p); }
+  gx.lineCap = 'round'; gx.lineJoin = 'round'; gx.globalCompositeOperation = 'lighter';
+  [[.30, .035], [.18, .045], [.08, .05]].forEach(([w, a]) => { gx.strokeStyle = 'rgba(170,190,255,' + a + ')'; gx.lineWidth = R * w; line(SKY_MW); });
+  gx.globalCompositeOperation = 'source-over';
+  const k = Math.pow(Math.max(1, zoom), .35);
+  for (const [lo, la, r, a] of SKY_DIM) { const p = proj(lo, la); if (!p[2]) continue; gx.fillStyle = 'rgba(255,255,255,' + a + ')'; gx.fillRect(p[0] - r * k / 2, p[1] - r * k / 2, r * k, r * k); }
+  gx.strokeStyle = 'rgba(140,180,255,.38)'; gx.lineWidth = 1.2;
+  gx.beginPath(); for (const [a, b] of SKY_LINES) { const p = proj(...SKYPOS[a]), q = proj(...SKYPOS[b]); if (p[2] && q[2]) { gx.moveTo(p[0], p[1]); gx.lineTo(q[0], q[1]); } } gx.stroke();
+  for (const [x, y, rx, ry, rot0] of [[...SKY_DEEP.m31, 9, 3, -.6], [...SKY_DEEP.m42, 4, 3.5, 0]]) { const p = proj(x, y); if (!p[2]) continue;
+    gx.save(); gx.translate(p[0], p[1]); gx.rotate(rot0); gx.scale(rx * k, ry * k); const g = gx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(225,215,255,.75)'); g.addColorStop(1, 'rgba(180,170,255,0)'); gx.fillStyle = g; gx.beginPath(); gx.arc(0, 0, 1, 0, 7); gx.fill(); gx.restore(); }
+  for (const st of SKY_STARS) { const p = proj(...SKYPOS[st[0]]); if (!p[2]) continue; const m = st[4], r = Math.max(.8, (4.7 - m) * .62) * k, c = SKYCOL[st[5]] || '255,255,255';
+    if (m < 1.6) { const g = gx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 3.2); g.addColorStop(0, 'rgba(' + c + ',.55)'); g.addColorStop(1, 'rgba(' + c + ',0)'); gx.fillStyle = g; gx.fillRect(p[0] - r * 3.2, p[1] - r * 3.2, r * 6.4, r * 6.4); }
+    gx.fillStyle = 'rgb(' + c + ')'; gx.beginPath(); gx.arc(p[0], p[1], r, 0, 7); gx.fill(); }
+}
+const curSty = () => game.sky ? 'sky' : style;
+const qtime = () => game.sky ? 30 : QTIME;   /* finding a star takes a little longer than finding a city */
+/* distances: km on Earth, degrees in the sky */
+const dU = d => game.sky ? (Math.round(d / 111.195 * 10) / 10).toLocaleString() + '°' : Math.round(d).toLocaleString();
+const uU = () => game.sky ? (lang === 'he' ? 'מעלות' : 'degrees') : L().km;
+function skyCard(){
+  const open = skyOpen(), he = lang === 'he', sb = store.get('skyBest', 0), n = Object.keys(EGGS).length;
+  return '<button class="stg secret' + (open ? '' : ' lock') + '" data-s="sky"' + (open ? '' : ' disabled') + '><b>' + (open ? '🌌 ' + (he ? 'שלב סודי: ' : 'Secret stage: ') + SKYST[lang] : '🔒 ' + (he ? 'שלב סודי' : 'Secret stage')) + '</b><span>' +
+    (open ? (sb ? L().score + ': <span class="num">' + sb + '</span>' : (he ? 'מוצאים כוכבים וקבוצות כוכבים בשמיים' : 'Find stars and star patterns in the sky')) : (he ? 'מצאו את כל ' + n + ' סודות החלל כדי לפתוח אותו' : 'Find all ' + n + ' space secrets to open it')) + '</span></button>';
+}
+function endSky(){
+  game.state = 'end'; reveal = null; ['res', 'cross', 'qbar', 'zoomBox', 'dropBox'].forEach(id => show(id, false));
+  const l = L(), he = lang === 'he', best = store.get('skyBest', 0), isBest = game.score > best; if (isBest) store.set('skyBest', game.score);
+  sfx.win();
+  let h = '<h2 class="logo ' + (he ? 'he' : '') + '" style="font-size:40px">' + SKYST[lang] + '</h2><div class="big num" style="font:700 54px var(--display);color:var(--gold)">' + game.score + '</div>';
+  h += '<p class="sub">' + (isBest ? (he ? '⭐ שיא חדש בשמי הלילה!' : '⭐ New night-sky record!') : (he ? 'השיא שלכם: ' : 'Your record: ') + '<span class="num">' + best + '</span>') + '</p>';
+  h += '<table class="hs">' + game.results.map(r => '<tr><td>' + esc(he ? r.p[0] : r.p[1]) + '</td><td class="n">' + dU(r.d) + '</td><td class="n">+' + r.pts + '</td></tr>').join('') + '</table>';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn gold" id="againBtn">' + l.again + '</button><button class="btn ghost" id="menuBtn">' + l.menu + '</button></div>';
+  $('endCard').innerHTML = h; show('end', true);
+  $('againBtn').onclick = () => { sfx.click(); startStage('sky'); }; $('menuBtn').onclick = () => { sfx.click(); toMenu(); };
+}
+
 /* ---------------- the game ---------------- */
 const game = {state:'menu', stage:0, i:0, score:0, qs:[], timeLeft:QTIME, results:[]};
 function show(id, on){ $(id).toggleAttribute('hidden', !on); }  /* works for the SVG crosshair too */
@@ -689,14 +875,14 @@ function renderMenu(){
   applyLang(); const l = L();
   let h = '<h1 class="logo ' + (lang === 'he' ? 'he' : '') + '">' + l.title + '</h1><p class="sub">' + l.sub + '</p>';
   h += '<div class="lbl">' + l.stages + '</div><div class="stages">' + STAGES.map((s, i) => { const lock = i + 1 > unlocked, b = bestStage[i] || 0, st = b ? (b >= stageMax(i) * .8 ? 3 : b >= stageMax(i) * .65 ? 2 : 1) : 0;
-    return '<button class="stg' + (lock ? ' lock' : '') + '" data-s="' + i + '"' + (lock ? ' disabled' : '') + '><b>' + (i + 1) + '. ' + s[lang] + '</b><span>' + (lock ? '🔒 ' + l.locked : (b ? l.score + ': <span class="num">' + b + '</span>' : s.places.length + ' ' + l.places)) + '</span><span class="st">' + '★'.repeat(st) + '<span style="opacity:.25">' + '★'.repeat(3 - st) + '</span></span></button>'; }).join('') + '</div>';
+    return '<button class="stg' + (lock ? ' lock' : '') + '" data-s="' + i + '"' + (lock ? ' disabled' : '') + '><b>' + (i + 1) + '. ' + s[lang] + '</b><span>' + (lock ? '🔒 ' + l.locked : (b ? l.score + ': <span class="num">' + b + '</span>' : s.places.length + ' ' + l.places)) + '</span><span class="st">' + '★'.repeat(st) + '<span style="opacity:.25">' + '★'.repeat(3 - st) + '</span></span></button>'; }).join('') + skyCard() + '</div>';
   h += '<div class="lbl">' + l.map + '</div><div class="seg">' + ['sat', 'political', 'night', 'plain'].map(k => '<button data-style="' + k + '" aria-pressed="' + (style === k) + '">' + l[k] + '</button>').join('') + '</div>';
   h += '<div class="lbl">' + l.lang + '</div><div class="seg"><button data-lang="he" aria-pressed="' + (lang === 'he') + '">עברית</button><button data-lang="en" aria-pressed="' + (lang === 'en') + '">English</button></div>';
   h += '<button class="btn gold" id="playBtn">' + l.play + '</button>';
   h += '<div class="lbl">' + (lang === 'he' ? 'סודות החלל' : 'Space secrets') + ' ' + eggFound.size + '/' + Object.keys(EGGS).length + '</div><div class="eggs">' + Object.entries(EGGS).map(([k, e]) => '<i class="' + (eggFound.has(k) ? '' : 'no') + '" title="' + (eggFound.has(k) ? e[lang] : '?') + '">' + (eggFound.has(k) ? e.icon : '?') + '</i>').join('') + '<span>' + (eggFound.size < Object.keys(EGGS).length ? (lang === 'he' ? 'מסתתרים בשמיים מסביב לכדור. נסו להקיש עליהם!' : 'They hide in the sky around the globe. Try tapping them!') : (lang === 'he' ? 'מצאתם את כולם!' : 'You found them all!')) + '</span></div>';
   h += '<div class="lbl">🏆 ' + l.hs + '</div>' + (hs.length ? '<table class="hs">' + hs.slice(0, 10).map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(r.n) + '</td><td>' + RANKS[lang][r.r] + '</td><td class="n">' + r.s + '</td></tr>').join('') + '</table>' : '<p class="sub">' + l.none + '</p>');
   $('menuCard').innerHTML = h;
-  $('menuCard').querySelectorAll('.stg:not(.lock)').forEach(b => b.onclick = () => { sfx.click(); startStage(+b.dataset.s); });
+  $('menuCard').querySelectorAll('.stg:not(.lock)').forEach(b => b.onclick = () => { sfx.click(); startStage(b.dataset.s === 'sky' ? 'sky' : +b.dataset.s); });
   $('menuCard').querySelectorAll('[data-style]').forEach(b => b.onclick = () => { style = b.dataset.style; store.set('style', style); layers = null; dirty = true; sfx.click(); renderMenu(); });
   $('menuCard').querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); sfx.click(); renderMenu(); });
   $('playBtn').onclick = () => { sfx.click(); startStage(Math.min(unlocked, STAGES.length) - 1); };
@@ -704,17 +890,19 @@ function renderMenu(){
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 function startStage(s){
   game.stage = s; game.i = 0; game.score = 0; game.results = []; game.celebrated = false; flight = null;
+  $('eggToast').hidden = true;
+  if ((s === 'sky') !== !!game.sky) { game.sky = s === 'sky'; layers = null; if (game.sky) { rot = {lon:-85, lat:15}; vel = {lon:0, lat:0}; setZoom(1); } }
   game.rankAtStart = rankOf(Object.values(bestStage).reduce((a, b) => a + b, 0));
-  const miss = store.get('miss', {}), pool = STAGES[s].places.slice().sort(() => Math.random() - .5);
+  const miss = store.get('miss', {}), pool = (game.sky ? SKYST : STAGES[s]).places.slice().sort(() => Math.random() - .5);
   const back = pool.filter(p => miss[p[1]]).slice(0, 3);
   game.qs = [...back, ...pool.filter(p => !back.includes(p))].slice(0, QPER).sort(() => Math.random() - .5);
   show('menu', false); show('end', false); ['scorePill', 'qPill', 'cross', 'qbar', 'zoomBox'].forEach(id => show(id, true));
   $('scoreN').textContent = 0; askQ();
 }
 function askQ(){
-  const p = game.qs[game.i]; game.state = 'q'; game.timeLeft = QTIME; reveal = null; show('res', false); show('dropBox', true);
+  const p = game.qs[game.i]; game.state = 'q'; game.timeLeft = qtime(); reveal = null; show('res', false); show('dropBox', true);
   $('qN').textContent = (game.i + 1) + '/' + game.qs.length;
-  $('qStage').textContent = (game.stage + 1) + '. ' + STAGES[game.stage][lang];
+  $('qStage').textContent = game.sky ? '🌌 ' + SKYST[lang] : (game.stage + 1) + '. ' + STAGES[game.stage][lang];
   $('qText').innerHTML = L().where + '<span>' + (lang === 'he' ? p[0] : p[1]) + '</span>?';
   /* a short description with the question, and a surprising fact once it is answered */
   const fa = FACTS[p[1]]; $('qDesc').textContent = fa ? (lang === 'he' ? fa.dh : fa.de) : ''; $('qDesc').hidden = !fa;
@@ -728,7 +916,7 @@ function askQ(){
 }
 function tickTimer(dt){
   const before = Math.ceil(game.timeLeft); game.timeLeft = Math.max(0, game.timeLeft - dt);
-  $('timerBar').style.width = (game.timeLeft / QTIME * 100) + '%'; $('timerBar').style.backgroundPosition = (game.timeLeft / QTIME * 100) + '% 0';
+  $('timerBar').style.width = (game.timeLeft / qtime() * 100) + '%'; $('timerBar').style.backgroundPosition = (game.timeLeft / qtime() * 100) + '% 0';
   $('qTime').textContent = Math.ceil(game.timeLeft) + 's';
   if (Math.ceil(game.timeLeft) !== before && game.timeLeft < 5) sfx.tick();
   if (game.timeLeft <= 0) dropTarget(true);
@@ -737,10 +925,10 @@ function dropTarget(timeUp){
   if (game.state !== 'q') return;
   game.state = 'r'; $('cross').classList.remove('pulse'); show('dropBox', false);
   const p = game.qs[game.i], ans = [p[3], p[2]], guess = inv(W / 2, H / 2) || [rot.lon, rot.lat];
-  const d = km(guess, ans), Rk = STAGES[game.stage].R;
+  const d = km(guess, ans), Rk = game.sky ? 35 * 111.195 : STAGES[game.stage].R, full = game.sky ? 1.5 * 111.195 : 25;   /* in the sky: full points within 1.5°, none beyond 35° */
   /* points: accuracy up to 1000 (full within 25 km, nothing beyond the stage's range), speed up to 300 */
-  const acc = timeUp ? 0 : Math.round(1000 * Math.max(0, Math.min(1, 1 - (d - 25) / Rk)));
-  const spd = timeUp || acc === 0 ? 0 : Math.round(300 * game.timeLeft / QTIME * acc / 1000);
+  const acc = timeUp ? 0 : Math.round(1000 * Math.max(0, Math.min(1, 1 - (d - full) / Rk)));
+  const spd = timeUp || acc === 0 ? 0 : Math.round(300 * game.timeLeft / qtime() * acc / 1000);
   const pts = acc + spd; game.score += pts; game.results.push({p, d, pts});
   /* remember places that were far off; a good answer clears them */
   const miss = store.get('miss', {}); if (acc < 500) miss[p[1]] = (miss[p[1]] || 0) + 1; else delete miss[p[1]]; store.set('miss', miss);
@@ -750,15 +938,16 @@ function dropTarget(timeUp){
   /* fly so both pins are visible */
   const mid = [(guess[0] + ans[0]) / 2 + (Math.abs(guess[0] - ans[0]) > 180 ? 180 : 0), (guess[1] + ans[1]) / 2], zt = Math.max(.9, Math.min(6, 2400 / Math.max(300, d)));
   anim = {from:{...rot}, to:{lon:((mid[0] + 540) % 360) - 180, lat:Math.max(-70, Math.min(70, mid[1]))}, t:0, d:.9, z0:zoom, z1:zt};
-  const l = L(), msg = timeUp ? l.timeup : d < 40 ? l.perfect : acc >= 850 ? l.great : acc >= 600 ? l.good : acc > 0 ? l.ok : l.far;
+  const l = L(), msg = timeUp ? l.timeup : d < (game.sky ? 2 * 111.195 : 40) ? l.perfect : acc >= 850 ? l.great : acc >= 600 ? l.good : acc > 0 ? l.ok : l.far;
   const r = $('res'); r.hidden = false;
-  r.innerHTML = '<div class="msg">' + msg + '</div><div class="big num">+' + pts + '</div><div class="row3"><div><b class="num">' + (timeUp ? '—' : Math.round(d).toLocaleString()) + '</b>' + l.dist + ' (' + l.km + ')</div><div><b class="num">' + acc + '</b>' + l.acc + '</div><div><b class="num">' + spd + '</b>' + l.speed + '</div></div>' + (FACTS[p[1]] ? '<div class="fact"><b>' + l.didYou + '</b> ' + esc(lang === 'he' ? FACTS[p[1]].fh : FACTS[p[1]].fe) + '</div>' : '') + '<button class="btn" id="nextBtn">' + (game.i + 1 < game.qs.length ? l.next : l.stageDone) + '</button>';
+  r.innerHTML = '<div class="msg">' + msg + '</div><div class="big num">+' + pts + '</div><div class="row3"><div><b class="num">' + (timeUp ? '—' : dU(d)) + '</b>' + l.dist + ' (' + uU() + ')</div><div><b class="num">' + acc + '</b>' + l.acc + '</div><div><b class="num">' + spd + '</b>' + l.speed + '</div></div>' + (FACTS[p[1]] ? '<div class="fact"><b>' + l.didYou + '</b> ' + esc(lang === 'he' ? FACTS[p[1]].fh : FACTS[p[1]].fe) + '</div>' : '') + '<button class="btn" id="nextBtn">' + (game.i + 1 < game.qs.length ? l.next : l.stageDone) + '</button>';
   $('nextBtn').onclick = () => { sfx.click(); nextQ(); };
 }
 function nextQ(){ if (game.state !== 'r') return; game.i++; if (game.i < game.qs.length) askQ(); else endStage(); }
 function rankOf(total){ const max = STAGES.reduce((a, s, i) => a + stageMax(i), 0), f = total / max; return f >= .7 && unlocked > STAGES.length ? 4 : f >= .5 ? 3 : f >= .3 ? 2 : f >= .12 ? 1 : 0; }
 function endStage(){
   if (game.state === 'end' && !game.celebrated) return;
+  if (game.sky) return endSky();
   game.state = 'end'; reveal = null; ['res', 'cross', 'qbar', 'zoomBox', 'dropBox'].forEach(id => show(id, false));
   const l = L(), s = game.stage, max = stageMax(s), passed = game.score >= max * PASS;
   if (game.score > (bestStage[s] || 0)) { bestStage[s] = game.score; store.set('bestStage', bestStage); }
@@ -782,7 +971,7 @@ function endStage(){
   $('againBtn').onclick = () => { sfx.click(); startStage(s); };
   $('menuBtn').onclick = () => { sfx.click(); toMenu(); };
 }
-function toMenu(){ game.state = 'menu'; reveal = null; ['res', 'cross', 'qbar', 'zoomBox', 'dropBox', 'scorePill', 'qPill', 'end'].forEach(id => show(id, false)); setZoom(1); renderMenu(); show('menu', true); }
+function toMenu(){ game.state = 'menu'; reveal = null; if (game.sky) { game.sky = false; layers = null; } ['res', 'cross', 'qbar', 'zoomBox', 'dropBox', 'scorePill', 'qPill', 'end'].forEach(id => show(id, false)); setZoom(1); renderMenu(); show('menu', true); }
 $('dropBtn').onclick = () => dropTarget();
 
 size(); applyLang(); renderMenu(); requestAnimationFrame(loop);
