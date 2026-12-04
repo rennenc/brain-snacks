@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סוכני הכתיב</title>
+<meta name="description" content="משחק כתיב לגילאי 10–11: מוצאים ומתקנים שגיאות כתיב שדוקטור שיבוש שתל בהודעות. מילים שפספסתם חוזרות, והמשחק שולח יותר ממה שקשה לכם.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Karantina:wght@700&family=Rubik:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a field agent's desk at night. Intercepted messages arrive as paper files on a dark desk; everything else (dossier, watchlist, rank) sits around them. */
+:root{--desk:#141A26;--desk2:#1C2433;--line:#2C3850;--paper:#F3EEDD;--paper2:#E7DFC6;--ink:#1D2230;--ink-soft:#6B6A60;--hud:#C9D3E6;--hud-soft:#8593AE;--amber:#F2B33D;--red:#D8463B;--green:#2FA86B;--cyan:#56C7E8;
+  --stencil:"Karantina","Rubik",system-ui,sans-serif;--type:"Frank Ruhl Libre","David Libre",Georgia,serif;--ui:"Rubik","Arial Hebrew",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--desk);color:var(--hud);font-family:var(--ui)}
+body{background-image:radial-gradient(circle at 20% 0%,#22304A 0,transparent 55%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,28px 28px,28px 28px}
+[hidden]{display:none!important}
+button{font-family:var(--ui);cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.home{font-size:14px;font-weight:700;color:var(--hud-soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.home:hover{color:var(--hud);border-color:var(--hud-soft)}
+.agent{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--hud-soft);min-width:0}
+.agent b{color:var(--amber);font-weight:700}
+.badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;font:700 15px var(--stencil)}
+h1,h2,h3{margin:0;font-weight:400;font-family:var(--stencil);letter-spacing:.02em;line-height:1}
+.title{font-size:clamp(54px,12vw,96px);color:var(--paper)}
+.title span{color:var(--amber)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--red);text-transform:uppercase}
+.lead{font-size:18px;line-height:1.6;color:var(--hud);max-width:36em;margin:10px 0 0}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:22px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--desk2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel h3{font-size:30px;color:var(--paper)}
+.btn{background:var(--amber);color:#1A1405;font-weight:800;font-size:18px;padding:12px 22px;border-radius:10px;box-shadow:0 4px 0 #9C6F14}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #9C6F14}
+.btn.ghost{background:transparent;color:var(--hud);border:1px solid var(--line);box-shadow:none;font-size:15px;padding:8px 14px}
+.btn.big{font-size:22px;padding:14px 26px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat div{background:var(--desk);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font:400 34px var(--stencil);color:var(--paper);line-height:1}
+.stat small{font-size:12px;color:var(--hud-soft)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;font-size:14px}
+.bar .t{height:10px;border-radius:5px;background:var(--desk);border:1px solid var(--line);overflow:hidden}
+.bar .f{height:100%;background:var(--green);border-radius:5px;transition:width .4s}
+.bar.weak .f{background:var(--red)}.bar.mid .f{background:var(--amber)}
+.bar output{text-align:end;font-variant-numeric:tabular-nums;color:var(--hud-soft)}
+.bar.none .f{width:0!important}
+.watch{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{background:var(--paper);color:var(--ink);font:700 17px var(--type);border-radius:6px;padding:3px 10px;display:flex;align-items:center;gap:6px}
+.wchip i{display:flex;gap:2px}.wchip i u{width:7px;height:7px;border-radius:50%;background:#CFC6AC;display:block}.wchip i u.on{background:var(--green)}
+.empty{color:var(--hud-soft);font-size:15px}
+.note{font-size:14px;color:var(--hud-soft);line-height:1.5}
+.focus{border:1px dashed var(--amber);color:var(--amber);border-radius:10px;padding:8px 12px;font-size:15px}
+/* mission */
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:3px;background:var(--line);display:block}.dots i.ok{background:var(--green)}.dots i.bad{background:var(--red)}.dots i.cur{background:var(--amber)}
+.file{position:relative;background:var(--paper);color:var(--ink);border-radius:6px 6px 10px 10px;padding:22px clamp(16px,4vw,34px) 26px;box-shadow:0 18px 40px rgba(0,0,0,.45),0 2px 0 var(--paper2);background-image:linear-gradient(transparent 31px,rgba(29,34,48,.06) 32px);background-size:100% 32px}
+.file::before{content:"";position:absolute;top:-12px;right:28px;width:120px;height:14px;background:var(--paper2);border-radius:6px 6px 0 0}
+.fhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--ink-soft)}
+.stamp{font:400 26px var(--stencil);color:var(--red);border:3px solid var(--red);border-radius:6px;padding:0 10px;transform:rotate(-6deg);opacity:.85;letter-spacing:.06em;white-space:nowrap}
+.msg{font:500 clamp(24px,5.4vw,34px)/1.7 var(--type);display:flex;flex-wrap:wrap;gap:4px 10px}
+.w{border-radius:6px;padding:0 4px;cursor:pointer;transition:background .15s;position:relative}
+.w:hover{background:rgba(242,179,61,.25)}
+.w.no{animation:nope .4s;background:rgba(29,34,48,.08);cursor:default}
+@keyframes nope{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+.w.hit{background:rgba(216,70,59,.18);box-shadow:inset 0 -3px 0 var(--red)}
+.w.fixed{background:rgba(47,168,107,.18);box-shadow:inset 0 -3px 0 var(--green)}
+.w .L{color:var(--red);font-weight:700}.w.fixed .L{color:var(--green)}
+.locked .w{cursor:default}.locked .w:hover{background:none}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fix{margin-top:14px;background:var(--desk2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.fix h3{font-size:28px;color:var(--paper)}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{background:var(--paper);color:var(--ink);font:700 26px var(--type);padding:8px 18px;border-radius:10px;box-shadow:0 4px 0 var(--paper2);min-width:110px}
+.opt.right{background:var(--green);color:#fff;box-shadow:0 4px 0 #1C7A4B}
+.opt.wrong{opacity:.45}
+.fb{min-height:26px;font-size:17px;line-height:1.5}
+.fb.good{color:#7BE0A8}.fb.bad{color:#FF9389}.fb.info{color:var(--amber)}
+.rule{font-size:15px;color:var(--hud);background:var(--desk);border-inline-start:4px solid var(--amber);border-radius:0 8px 8px 0;padding:8px 12px}
+.why{font-size:12px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.why.review{color:var(--amber)}.why.new{color:var(--cyan)}.why.again{color:var(--hud-soft)}
+.scan{position:absolute;inset:0;pointer-events:none;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(86,199,232,.25),transparent);background-size:30% 100%;background-repeat:no-repeat;animation:scan 1s ease-in-out}
+@keyframes scan{from{background-position:120% 0}to{background-position:-20% 0}}
+/* debrief */
+.deb{display:flex;flex-direction:column;gap:14px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.big3 div{background:var(--desk2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.big3 b{display:block;font:400 48px var(--stencil);color:var(--paper);line-height:1}
+.big3 small{color:var(--hud-soft);font-size:13px}
+.rankup{background:linear-gradient(90deg,rgba(242,179,61,.2),transparent);border:1px solid var(--amber);border-radius:12px;padding:12px 16px;color:var(--amber);font-size:18px;font-weight:700}
+input.code{background:var(--desk);border:1px solid var(--line);border-radius:8px;color:var(--paper);font:700 16px var(--ui);padding:8px 10px;width:180px;max-width:100%}
+@media (prefers-reduced-motion:reduce){.scan,.w.no{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+    <div class="agent"><span class="badge" id="rankBadge">1</span><span>סוכן/ת <b id="codeTop">—</b></span></div>
+  </div>
+
+  <section id="hq">
+    <div class="kicker">סודי ביותר · מטה הפענוח</div>
+    <h1 class="title">סוכני <span>הכתיב</span></h1>
+    <p class="lead">דוקטור שיבוש שותל שגיאות כתיב בהודעות שאנחנו מיירטים. המשימה שלכם: למצוא את המילה המשובשת, ולתקן אותה. כל מילה שתפספסו נכנסת לרשימת המעקב וחוזרת אליכם, עד שתתפסו אותה שלוש פעמים ברצף. והמטה לומד: הוא שולח יותר ממה שקשה לכם.</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>תיק הסוכן</h3>
+        <div class="row"><label for="code" class="note">שם קוד:</label><input class="code" id="code" maxlength="18" placeholder="למשל: נשר"></div>
+        <div class="stat"><div><b id="sMsgs">0</b><small>הודעות פוענחו</small></div><div><b id="sAcc">–</b><small>דיוק</small></div><div><b id="sRank">ברונזה</b><small id="sNext">דרגה</small></div></div>
+        <div class="focus" id="focusLine"></div>
+        <button class="btn big" id="start">משימה חדשה: 8 הודעות</button>
+      </div>
+      <div class="panel">
+        <h3>פרופיל השיבושים</h3>
+        <p class="note">באילו טריקים של דוקטור שיבוש אתם הכי חזקים, ובאילו פחות:</p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3>רשימת המעקב</h3>
+      <p class="note">מילים שפספסתם. כל מילה חוזרת אחרי 2, 5 ו-9 הודעות. שלוש נקודות ירוקות, והיא משוחררת מהמעקב.</p>
+      <div class="watch" id="watch"></div>
+    </div>
+  </section>
+
+  <section id="mission" hidden>
+    <div class="mbar"><button class="btn ghost" id="abort">חזרה למטה</button><div class="dots" id="dots"></div></div>
+    <div class="file" id="file">
+      <div class="fhead"><div><div id="fNum">הודעה מיורטת</div><div id="fWhy" style="margin-top:4px"></div></div><div class="stamp">יירוט</div></div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div class="actions" id="acts"><button class="btn ghost" id="clean">אין כאן שיבוש</button><button class="btn ghost" id="hint">רמז מהמטה</button></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div class="fix" id="fix" hidden>
+      <h3>תפסתם אותה! איך כותבים נכון?</h3>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="row" id="nextRow" hidden><button class="btn" id="next">להודעה הבאה ←</button></div>
+  </section>
+
+  <section id="debrief" hidden class="deb">
+    <div class="kicker">תחקיר משימה</div>
+    <h1 class="title" id="dTitle" style="font-size:clamp(44px,9vw,72px)">המשימה הושלמה</h1>
+    <div class="big3"><div><b id="dFound">0</b><small>שיבושים שנתפסו</small></div><div><b id="dWatch">0</b><small>מילים חדשות במעקב</small></div><div><b id="dFree">0</b><small>מילים שוחררו מהמעקב</small></div></div>
+    <div class="rankup" id="dRank" hidden></div>
+    <div class="panel"><h3>מה המטה למד עליכם</h3><div class="bars" id="dBars"></div><div class="focus" id="dFocus"></div></div>
+    <div class="row"><button class="btn big" id="again">משימה נוספת</button><button class="btn ghost" id="toHq">חזרה למטה</button></div>
+  </section>
+</div>
+<script>
+/* Intercepted messages: every sentence here is spelled correctly. The game plants one error in some of them. */
+const SENTENCES=[
+'המשלחת יצאה לחקור את המערה העתיקה בשעת בוקר מוקדמת.',
+'הטייס הודיע לנוסעים שהמטוס יתחיל לנחות בעוד עשר דקות.',
+'החוקרת מצאה טביעת אצבע על ידית הדלת.',
+'הסוכן החליף את הסיסמה הסודית בכל שבוע.',
+'בתחרות הכתיבה זכה הסיפור המצחיק ביותר בפרס הראשון.',
+'האסטרונאוטים התאמנו חודשים ארוכים לפני השיגור.',
+'הספינה הישנה טבעה בסערה חזקה ליד החוף.',
+'התלמידים הכינו עבודה מעניינת על הטבע בארץ.',
+'הארכיאולוגים גילו מטבע עתיק מתקופת בית שני.',
+'הקבוצה שלנו ניצחה במשחק אחרי מאבק צמוד.',
+'בעיר הגדולה יש תחבורה ציבורית נוחה ומהירה.',
+'הצלם חיכה שעות כדי לצלם את הנשר בטיסה.',
+'המדענים בדקו את השפעת הזיהום על הדגים בים.',
+'המפקד נתן פקודה ברורה לכל החיילים.',
+'אחי הקטן מתעניין מאוד בחלל ובכוכבים.',
+'השוטרים עקבו אחרי החשוד עד התחנה המרכזית.',
+'הסבתא שלי אוספת בולים ממדינות רחוקות.',
+'הטבח במסעדה הכין תבשיל עשיר בתבלינים.',
+'בחופשת הקיץ טיילנו בצפון וטבלנו במעיין.',
+'הכלב המאולף מצא את הילד שהלך לאיבוד ביער.',
+'המכונית החשמלית נטענת בתחנת טעינה מיוחדת.',
+'הנשיא נאם מול קהל גדול בטקס החגיגי.',
+'התלמידה כתבה חיבור מרתק על חיי הדבורים.',
+'השעון העתיק בכיכר מצלצל בכל שעה עגולה.',
+'המגדלור מאיר לספינות את הדרך בלילה.',
+'העיתונאי שאל את השר שאלה קשה במסיבת העיתונאים.',
+'חברי הוועדה החליטו לשפץ את מגרש הכדורסל.',
+'הרופאה המליצה לשתות הרבה מים בימים חמים.',
+'הצוללת שקעה לאט לעומק האוקיינוס.',
+'הכותב סיים את הפרק האחרון של הספר.',
+'הנמלים אוספות מזון לקראת החורף.',
+'המהנדסים תכננו גשר חדש מעל הנהר.',
+'האריה הוא אחד הטורפים החזקים בסוואנה.',
+'המורה ביקשה מאיתנו לסכם את הטקסט בשלוש שורות.',
+'אחרי הסערה התגלתה קשת צבעונית בשמיים.',
+'הספרנית המליצה לי על ספר הרפתקאות מותח.',
+'סבא תיקן את השעון הישן בסבלנות רבה.',
+'הדייגים חזרו לנמל עם רשתות מלאות דגים.',
+'מטוס הקרב חלף מעלינו ברעש מחריש אוזניים.',
+'בתערוכה הוצגו ציורים של אמנים צעירים.',
+'הילדים התחרו מי יבנה את מגדל הקלפים הגבוה ביותר.',
+'הפינגווינים חיים באזורים הקרים ביותר בעולם.',
+'הממשלה הכריזה על תוכנית חדשה לשמירה על הסביבה.',
+'החתול הסקרן טיפס על הארון ונתקע למעלה.',
+'הקבוצה התאמנה במשך שבועות לקראת הגמר.',
+'בספרייה העירונית יש אלפי ספרים בשפות שונות.',
+'הלוויין שולח תמונות של כדור הארץ מהחלל.',
+'הסוכנת פענחה את ההודעה המוצפנת בתוך דקה.',
+'הנהג עצר ברמזור האדום והמתין בסבלנות.',
+'החוקר הוכיח שהמכתב נכתב לפני מאה שנה.',
+'במוזיאון הטבע ראינו שלד של דינוזאור ענק.',
+'הגשם העז גרם להצפות ברחובות העיר.',
+'המתכנתת כתבה תוכנה שמזהה ציפורים לפי הקול.',
+'לפני הטיול בדקנו את תחזית מזג האוויר.',
+'החבר הכי טוב שלי עבר לגור בעיר אחרת.',
+'החקלאים קטפו את התפוזים בסוף החורף.',
+'השחקן הצעיר בעט את הכדור ישר לשער.',
+'בלילה שמענו את קריאות הינשוף מן העצים.',
+'המשטרה פתחה בחקירה אחרי הפריצה למוזיאון.',
+'הצבים הימיים מטילים ביצים בחול החם.',
+'הכיתה שלנו ארגנה מכירה לטובת בעלי חיים.',
+'הכוכב הקרוב ביותר אלינו הוא השמש.',
+'הקוסם הוציא ארנב לבן מתוך הכובע.',
+'הנוסעים חיכו בסבלנות לרכבת שהתעכבה.',
+'הנחש הארסי הסתתר מתחת לסלע.',
+'הסופרת חתמה על ספרים לקוראים צעירים.',
+'הזאבים מתקשרים זה עם זה בעזרת יללות.',
+'השף הצעיר זכה בתחרות האפייה הארצית.',
+'אחרי הצלילה ראינו דגים צבעוניים ליד השונית.',
+'בכל בוקר אני מאכיל את הדגים באקווריום.',
+'הטלסקופ החדש צילם גלקסיה רחוקה מאוד.',
+'הנער עזר לאישה המבוגרת לחצות את הכביש.',
+'בחורף הקר הדלקנו את האח בסלון.',
+'מנהלת בית הספר הודיעה על יום ספורט מיוחד.',
+'המטבח התמלא בריח של עוגת תפוחים.',
+'התוכי של השכנים יודע לחקות קולות.',
+'הדרך לפסגה הייתה תלולה ומלאה באבנים.',
+'החיפושית השחורה זחלה לאט על העלה.',
+'בשבוע הבא נצא לטיול שנתי בנגב.',
+'האצנית חצתה את קו הסיום ראשונה.',
+'השכנה שלנו מגדלת עגבניות ותבלינים במרפסת.',
+'הקפטן הורה למלחים להוריד את המפרש.',
+'החדשות דיווחו על רעידת אדמה חלשה בצפון.',
+'הצייר ערבב צבעים כדי ליצור גוון חדש.',
+'הנמר רץ מהר יותר מרוב בעלי החיים.',
+'המצלמה הנסתרת תיעדה את השועל בלילה.',
+'אמא שלי עובדת כאחות בבית החולים.',
+'החיילים צעדו במסדר לקול התופים.',
+'התלמידים סיפרו על הטיול בפני כל השכבה.',
+'הבלש עקב אחרי טביעות הרגליים בשלג.',
+'הרוח החזקה העיפה את הכובע שלי לים.',
+'ההרצאה על הרובוטים הייתה מרתקת במיוחד.',
+'הקטר הישן מוצג היום במוזיאון הרכבות.',
+'בחוף מצאנו צדפים בכל מיני צורות.',
+'האורחים הגיעו בדיוק בזמן לארוחת הערב.',
+'הדוד שלי טס לחופשה באוסטרליה.',
+'השמש שקעה וצבעה את השמיים בכתום.',
+'העכביש טווה רשת עדינה בין הענפים.',
+'הספורטאית התאמנה כל בוקר לפני הזריחה.',
+'החשמל נפסק בכל השכונה בגלל הסערה.',
+'הסיפור על הנסיך האבוד ריגש את כולם.'
+];
+/* Real words a planted error must never turn into (checked together with every word above). */
+const REAL=`אם עם אל על אין עין עת את אתה עתה טל תל כל קל חל כלב חלב קלב חם כן חן קן חג כמה חמה קמה כוח קוח כוס חוס אח אך עד אד עור אור עז אז עזה אזה עלה אלה עלי אלי עבר אבר ערב ארב עמד אמד עוף אוף תם טם טוב תוב טוב בית בטח בתח טעם תעם מטה מתה שתה שטה קר כר חר קרה כרה חרה קול כול חול חלה כלה קלה תפס טפס תיק טיק כתב כתף קטן חטף קטף חתך כתם כתר כיתה כתה חיתה חטה חטא קטע חתול כתוב כרוב קרוב חרוב סוד שוד סם שם סל של ספר שפר סוף שוף סיר שיר סער שער סבל שבל סלע שלע מסה משה עשה אשה אשת עשת עשר אשר עשב אשב עשן אשן מעט מאט רעש ראש רעה ראה בעל באל שעל שאל נעל נאל לעג לאג כלי קלי חלי חלום כלום קלום חוף כוף קוף חיה כיה קיה כפה חפה קפה חום כום קום בכי בחי בקי זכה זחה זקה לחם לכם לקם מחר מכר מקר חרב כרב קרב תרה טרה שקט שכט סכה סוכה שוכה תוך טוך תות טות טטט מלח מלך מלכ רך רח שך סך תך תכ שלום שלומ ים ימ עם עמ גן גנ עץ עצ כף כפ אף אפ דף דפ קיץ קיצ חוץ חוצ ארץ ארצ סוף סופ מוצ גנה גינה גנב דבר דיבר דובר חבר חיבר חובר ספר סיפר סופר לבן לובן כתב כיתב כותב שמר שומר שימר שמרה שלחן שולחן דג דגם יד יום ים קם כם חם תה טה עט אט כת חת קת סת שת אמת אמט עמת גמל קמל חמל כמל טבע תבע תבח טבח טבה תבה תבל טבל תבלין מצע ערוכים אבודה עיבוד לעיבוד מארה נעם בכלל חדי חיקה כרים הכרים תיכן תביעת תבעה תביעה טבעת שבע חדשים גלו נחה חכה מהרה עבדה כלף חלף עצב עצבע אצבע עמוד עמד אמוד חזק כזק חלק כלק חסר כסר כסא כסה כיסא כיסה מכה מחה מקה חסה כסה קשה כשה חשה עצה אצה קצה קצא עלה עלא אלה אלא מלא מלה תלה טלה תלא טלא בטל בתל עתה אתה עטה תפוח טפוח כתבה חתבה קתבה מחלה מכלה מקלה חלה כלה קלה חם קם כם השאון שאון באולם אולם אנק לשאר שאר אצר ההודאה הודאה ביאר אשיר האצים מהכלל כלל מתכת מחירה לרחבת רחבת החי תחננו מצה סבה הוה אמה רבא שנא הבה הטחנה טחנה קשט מוטח חיקו הקובע קובע לחכות חוכר החוכר`.split(/\s+/);
+
+/* Spelling engine: no DOM here, so it can be tested on its own.
+   An error is a real mistake pattern applied to a real word; the player's misses steer what comes next. */
+const PATTERNS={
+  tt:{name:'ת או ט',pairs:[['ת','ט'],['ט','ת']]},
+  ae:{name:'א או ע',pairs:[['א','ע'],['ע','א']]},
+  kh:{name:'כ או ח',pairs:[['כ','ח'],['ח','כ']]},
+  qk:{name:'ק או כ',pairs:[['ק','כ'],['כ','ק']]},
+  fin:{name:'אותיות סופיות',pairs:[['ם','מ'],['ן','נ'],['ץ','צ'],['ף','פ'],['ך','כ']]},
+  ha:{name:'ה או א בסוף מילה',pairs:[['ה','א'],['א','ה']]}
+};
+const PKEYS=Object.keys(PATTERNS);
+const PREFIX='והבלמשכ';
+const clean=w=>w.replace(/[.,!?״"׳:;()\-]/g,'');
+let REALSET=null;
+function realSet(){if(!REALSET){REALSET=new Set(REAL);for(const s of SENTENCES)for(const t of s.split(' ')){const w=clean(t);REALSET.add(w);for(let i=1;i<w.length&&i<3&&PREFIX.includes(w[i-1]);i++)REALSET.add(w.slice(i))}}return REALSET}
+/* every way a word can be misspelled with one pattern, minus anything that is itself a real word */
+function misspellings(word,p){
+  const out=new Set(),R=realSet();
+  for(const[a,b]of PATTERNS[p].pairs){
+    for(let i=0;i<word.length;i++){
+      if(word[i]!==a)continue;
+      if(p==='fin'&&i!==word.length-1)continue;
+      if(p==='ha'&&i!==word.length-1)continue;
+      /* a regular letter at the end of a word would be a second error, so skip it */
+      if(p!=='fin'&&i===word.length-1&&'כמנפצ'.includes(b))continue;
+      const w=word.slice(0,i)+b+word.slice(i+1);
+      if(b==='ך'||b==='ם'||b==='ן'||b==='ף'||b==='ץ'){if(i!==w.length-1)continue}
+      if(w.length<2||R.has(w))continue;
+      let strip=w,bad=false;for(let k=0;k<2&&PREFIX.includes(strip[0]);k++){strip=strip.slice(1);if(R.has(strip)&&strip.length>1){bad=true;break}}
+      if(!bad)out.add(w);
+    }
+  }
+  return[...out];
+}
+/* the word bank, built from the sentences: each spellable word knows its patterns and its sentences */
+let BANK=null;
+function bank(){
+  if(BANK)return BANK;BANK={};
+  SENTENCES.forEach((s,si)=>{for(const t of s.split(' ')){const w=clean(t);if(w.length<3)continue;
+    const pats=PKEYS.filter(p=>misspellings(w,p).length);if(!pats.length)continue;
+    (BANK[w]=BANK[w]||{word:w,pats,sent:[]}).sent.push(si)}});
+  return BANK;
+}
+const wordsFor=p=>Object.values(bank()).filter(x=>x.pats.includes(p));
+/* the learning state, kept in the browser */
+function freshState(){const pats={};for(const p of PKEYS)pats[p]={a:0,e:0};return{round:0,words:{},pats,recent:[],found:0,missed:0}}
+const GAPS=[2,5,9];
+function pick(arr,rnd){return arr[Math.floor(rnd()*arr.length)]}
+/* choose the next message: watchlist words that are due come first, then the weakest pattern gets the most practice, with new words before old ones */
+function nextRound(st,rnd=Math.random){
+  const B=bank(),recentS=new Set(st.recent);
+  const due=Object.entries(st.words).filter(([w,s])=>s.watch&&s.due<=st.round&&B[w]).sort((a,b)=>a[1].due-b[1].due);
+  if(due.length&&!st.lastReview){const[w,s]=due[0];const p=B[w].pats.includes(s.pat)?s.pat:pick(B[w].pats,rnd);return build(B[w],p,st,rnd,'review')}
+  if(st.round>2&&rnd()<.12){let si;for(let k=0;k<20;k++){si=Math.floor(rnd()*SENTENCES.length);if(!recentS.has(si))break}return{si,clean:true,words:SENTENCES[si].split(' ')}}
+  const weights=PKEYS.map(p=>{const s=st.pats[p];return .35+2.2*(s.e+1)/(s.a+2)+(s.a<2?.6:0)});
+  let r=rnd()*weights.reduce((a,b)=>a+b,0),p=PKEYS[0];for(let i=0;i<PKEYS.length;i++){r-=weights[i];if(r<=0){p=PKEYS[i];break}}
+  const cands=wordsFor(p).filter(x=>!(st.words[x.word]&&st.words[x.word].mastered));
+  const fresh=cands.filter(x=>!st.words[x.word]),pool=(fresh.length&&rnd()<.75?fresh:cands).filter(x=>x.sent.some(si=>!recentS.has(si)));
+  const item=pick(pool.length?pool:cands.length?cands:wordsFor(p),rnd);
+  return build(item,p,st,rnd,st.words[item.word]?'again':'new');
+}
+function build(item,p,st,rnd,why){
+  const recentS=new Set(st.recent),ss=item.sent.filter(si=>!recentS.has(si)),si=pick(ss.length?ss:item.sent,rnd);
+  const words=SENTENCES[si].split(' '),idx=words.findIndex(t=>clean(t)===item.word);
+  const wrong=pick(misspellings(item.word,p),rnd),tail=words[idx].slice(clean(words[idx]).length);
+  const shown=words.slice();shown[idx]=wrong+tail;
+  const others=PKEYS.filter(q=>q!==p).flatMap(q=>misspellings(item.word,q)).filter(x=>x!==wrong);
+  const opts=[item.word,wrong];if(others.length)opts.push(pick(others,rnd));
+  return{si,idx,word:item.word,wrong,pat:p,why,words:shown,opts:opts.sort(()=>rnd()-.5)};
+}
+/* what happened: found on the first try and fixed, or not */
+function record(st,r,res){
+  st.round++;st.lastReview=r.why==='review';st.recent.push(r.si);if(st.recent.length>12)st.recent.shift();
+  if(r.clean)return st;
+  const ps=st.pats[r.pat];ps.a++;
+  const w=st.words[r.word]=st.words[r.word]||{seen:0,ok:0,streak:0,box:0,watch:false,due:0,pat:r.pat};
+  w.seen++;w.last=st.round;
+  if(res.found&&res.fixed){w.ok++;w.streak++;st.found++;
+    if(w.watch){w.box++;if(w.box>=3){w.watch=false;w.mastered=true}else w.due=st.round+GAPS[w.box]}
+    else if(w.streak>=2)w.mastered=true}
+  else{ps.e++;st.missed++;w.streak=0;w.box=0;w.watch=true;w.mastered=false;w.pat=r.pat;w.due=st.round+GAPS[0]}
+  return st;
+}
+const watchList=st=>Object.entries(st.words).filter(([,s])=>s.watch).map(([w,s])=>({word:w,box:s.box,due:s.due,pat:s.pat}));
+const patAccuracy=st=>PKEYS.map(p=>({p,name:PATTERNS[p].name,a:st.pats[p].a,acc:st.pats[p].a?1-st.pats[p].e/st.pats[p].a:null}));
+
+/* Page behaviour */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='spellAgents';
+let ST=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.pats){for(const p of PKEYS)s.pats[p]=s.pats[p]||{a:0,e:0};return s}}catch(e){}return Object.assign(freshState(),{code:'',msgs:0})})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const RANKS=[[0,'ברונזה'],[16,'כסף'],[40,'זהב'],[80,'פלטינה'],[140,'יהלום'],[220,'ראש המטה']];
+const rankOf=n=>{let i=0;RANKS.forEach((r,k)=>{if(n>=r[0])i=k});return i};
+/* a tip for each trick, said once the word is fixed */
+const TIPS={
+  tt:'אין כלל קבוע ל-ת ול-ט, לכן זוכרים את המילה עצמה. עוזר לחשוב על מילים מאותה משפחה: כותב, כתבה, מכתב.',
+  ae:'א ו-ע נשמעות כמעט אותו דבר. חפשו מילה קרובה שאתם כבר יודעים לכתוב: עבודה, עובד, מעבדה.',
+  kh:'כ רכה (בלי דגש) ו-ח נשמעות אותו דבר. במשפחת מילים האות נשארת: כתב, מכתב, כתיבה.',
+  qk:'ק ו-כ דגושה נשמעות אותו דבר. במשפחת מילים האות נשארת: קרא, קריאה, מקרא.',
+  fin:'בסוף מילה כותבים אות סופית: ם ן ץ ף ך. באמצע מילה, אף פעם.',
+  ha:'הרבה מילים נגמרות בצליל "a". רוב שמות התואר והפעלים בנקבה נגמרים ב-ה (גדולה, כתבה). מילים כמו סבתא, אמא ומצא נגמרות ב-א.'
+};
+function letterDiff(right,wrong){for(let i=0;i<Math.max(right.length,wrong.length);i++)if(right[i]!==wrong[i])return i;return -1}
+const markup=(w,i)=>i<0?w:w.slice(0,i)+'<span class="L">'+w[i]+'</span>'+w.slice(i+1);
+const accOf=p=>{const s=ST.pats[p];return s.a?1-s.e/s.a:null};
+function weakest(){let best=null,v=2;for(const p of PKEYS){const a=accOf(p);if(a!=null&&ST.pats[p].a>=2&&a<v){v=a;best=p}}return v<.85?best:null}
+
+/* HQ */
+function bars(el){el.innerHTML=PKEYS.map(p=>{const a=accOf(p),n=ST.pats[p].a,cls=a==null?'none':a<.6?'weak':a<.85?'mid':'';return'<div class="bar '+cls+'"><span>'+PATTERNS[p].name+'</span><div class="t"><div class="f" style="width:'+(a==null?0:Math.round(a*100))+'%"></div></div><output>'+(a==null?'–':Math.round(a*100)+'%')+'</output></div>'}).join('')}
+const words=n=>n===1?'מילה אחת':n+' מילים';
+function focusText(){const w=weakest(),n=watchList(ST).length;return w?'המטה ישלח לכם עוד הודעות עם '+PATTERNS[w].name+', כי שם דוקטור שיבוש הכי מצליח להפתיע אתכם.'+(n?' וגם '+words(n)+' מרשימת המעקב.':''):n?'במשימה הבאה '+(n===1?'תחזור מילה אחת':'יחזרו '+n+' מילים')+' מרשימת המעקב, ועוד מילים חדשות.':'המטה עדיין לומד אתכם. כל הודעה מלמדת אותו עוד משהו.'}
+function renderHQ(){
+  const r=rankOf(ST.msgs);$('#rankBadge').textContent=r+1;$('#codeTop').textContent=ST.code||'—';$('#code').value=ST.code||'';
+  $('#sMsgs').textContent=ST.msgs;const tot=ST.found+ST.missed;$('#sAcc').textContent=tot?Math.round(ST.found/tot*100)+'%':'–';
+  $('#sRank').textContent=RANKS[r][1];$('#sNext').textContent=r<RANKS.length-1?'עוד '+(RANKS[r+1][0]-ST.msgs)+' לדרגה הבאה':'הדרגה הגבוהה ביותר';
+  bars($('#bars'));$('#focusLine').textContent=focusText();
+  const wl=watchList(ST);$('#watch').innerHTML=wl.length?wl.map(x=>'<span class="wchip">'+x.word+'<i>'+[0,1,2].map(k=>'<u class="'+(k<x.box?'on':'')+'"></u>').join('')+'</i></span>').join(''):'<span class="empty">רשימת המעקב ריקה. אין מילים שמחכות לכם.</span>';
+}
+$('#code').addEventListener('input',e=>{ST.code=e.target.value.trim();save();$('#codeTop').textContent=ST.code||'—'});
+function show(id){['hq','mission','debrief'].forEach(k=>$('#'+k).hidden=k!==id);window.scrollTo(0,0)}
+
+/* mission: 8 messages, each one chosen by the engine from what it knows about the player */
+const PER=8;let M=null;
+function startMission(){M={i:0,res:[],watchBefore:new Set(watchList(ST).map(x=>x.word)),rankBefore:rankOf(ST.msgs),found:0};show('mission');nextMsg()}
+function dots(){$('#dots').innerHTML=Array.from({length:PER},(_,i)=>'<i class="'+(i<M.res.length?(M.res[i]?'ok':'bad'):i===M.i?'cur':'')+'"></i>').join('')}
+function nextMsg(){
+  M.r=nextRound(ST);M.tries=0;M.hinted=false;M.done=false;M.clicked=false;
+  const r=M.r,f=$('#file');f.classList.remove('locked');$('#fix').hidden=true;$('#nextRow').hidden=true;$('#acts').hidden=false;say('');
+  $('#fNum').textContent='הודעה מיורטת · '+String(1000+ST.round*7%9000).padStart(4,'0');
+  const why={review:['review','מרשימת המעקב'],new:['new','מילה חדשה'],again:['again','שוב בשטח']}[r.why];
+  $('#fWhy').innerHTML='';M.whyHtml=r.clean?'<span class="why again">הודעה נקייה</span>':why?'<span class="why '+why[0]+'">'+why[1]+'</span>':'';
+  $('#msg').innerHTML=r.words.map((t,i)=>'<span class="w" data-i="'+i+'">'+t+'</span>').join('');
+  $$('#msg .w').forEach(e=>e.addEventListener('click',()=>tap(+e.dataset.i,e)));
+  const s=document.createElement('div');s.className='scan';f.appendChild(s);setTimeout(()=>s.remove(),1100);dots();
+}
+const say=(t,c='')=>{const f=$('#fb');f.innerHTML=t;f.className='fb '+c};
+function tap(i,el){
+  if(M.done||M.fixing)return;const r=M.r;
+  if(!r.clean&&i===r.idx){M.fixing=true;el.classList.add('hit');$('#acts').hidden=true;say('');
+    $('#opts').innerHTML='';r.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.addEventListener('click',()=>fix(o,b));$('#opts').appendChild(b)});$('#fix').hidden=false;return}
+  M.tries++;el.classList.add('no');
+  if(r.clean){say('המילה הזאת תקינה. אולי ההודעה הזאת נקייה?','bad');return}
+  if(M.tries>=2){reveal(false);return}
+  say('המילה הזאת כתובה נכון. חפשו שוב.','bad');
+}
+function fix(o,b){
+  const r=M.r,right=o===r.word;$$('#opts .opt').forEach(x=>{x.disabled=true;if(x.textContent===r.word)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  finish(M.tries===0&&!M.hinted&&right,right);
+}
+function reveal(){const r=M.r;const el=$('#msg .w[data-i="'+r.idx+'"]');el.classList.add('hit');say('השיבוש היה כאן: '+r.wrong+'. נכון לכתוב: '+r.word+'.','bad');finish(false,false)}
+function finish(found,fixed){
+  const r=M.r;M.done=true;M.fixing=false;$('#file').classList.add('locked');$('#fix').hidden=true;$('#acts').hidden=true;
+  const el=$('#msg .w[data-i="'+r.idx+'"]'),tail=r.words[r.idx].slice(r.wrong.length),d=letterDiff(r.word,r.wrong);
+  el.classList.remove('hit');el.classList.add('fixed');el.innerHTML=markup(r.word,d)+tail;
+  const wasWatched=ST.words[r.word]&&ST.words[r.word].watch;
+  record(ST,r,{found,fixed});ST.msgs++;M.res.push(found);if(found)M.found++;save();
+  const after=ST.words[r.word];
+  let t=found?'מצוין! '+(wasWatched?(after.watch?'עוד '+(3-after.box)+' פעמים והיא משתחררת מהמעקב.':'המילה <b>'+r.word+'</b> שוחררה מרשימת המעקב!'):'')
+    :(fixed?'תוקן, אבל לא בניסיון הראשון. ':'')+'<b>'+r.word+'</b> נכנסת לרשימת המעקב. היא תחזור בעוד 2 הודעות.';
+  say(t+'<div class="rule">'+TIPS[r.pat]+'</div>',found?'good':'info');
+  $('#fWhy').innerHTML=M.whyHtml;$('#nextRow').hidden=false;dots();
+}
+$('#clean').addEventListener('click',()=>{if(M.done)return;const r=M.r;
+  if(r.clean){M.done=true;record(ST,r,{});ST.msgs++;M.res.push(true);M.found++;save();say('נכון! ההודעה הזאת נקייה. דוקטור שיבוש לא נגע בה.','good');$('#fWhy').innerHTML=M.whyHtml;$('#acts').hidden=true;$('#nextRow').hidden=false;dots()}
+  else{M.tries++;say('יש כאן שיבוש. הסתכלו שוב, מילה אחר מילה.','bad');if(M.tries>=2)reveal()}});
+$('#hint').addEventListener('click',()=>{if(M.done)return;const r=M.r;M.hinted=true;
+  say(r.clean?'רמז: קראו לאט. לפעמים אין מה למצוא.':'רמז מהמטה: חפשו בעיה של '+PATTERNS[r.pat].name+'.','info')});
+$('#next').addEventListener('click',()=>{M.i++;if(M.i<PER)nextMsg();else debrief()});
+$('#abort').addEventListener('click',()=>{renderHQ();show('hq')});
+function debrief(){
+  show('debrief');const wl=new Set(watchList(ST).map(x=>x.word));
+  const added=[...wl].filter(w=>!M.watchBefore.has(w)).length,freed=[...M.watchBefore].filter(w=>!wl.has(w)).length;
+  $('#dFound').textContent=M.found+'/'+PER;$('#dWatch').textContent=added;$('#dFree').textContent=freed;
+  $('#dTitle').textContent=M.found>=7?'משימה מושלמת':M.found>=5?'המשימה הושלמה':'דוקטור שיבוש התחכם';
+  const r=rankOf(ST.msgs);$('#dRank').hidden=r===M.rankBefore;if(r!==M.rankBefore)$('#dRank').textContent='עליתם דרגה: '+RANKS[r][1]+'!';
+  bars($('#dBars'));$('#dFocus').textContent=focusText();
+}
+$('#start').addEventListener('click',startMission);$('#again').addEventListener('click',startMission);$('#toHq').addEventListener('click',()=>{renderHQ();show('hq')});
+renderHQ();show('hq');
+if(location.search.includes('test'))window.__sp={get M(){return M},get ST(){return ST},tap,start:startMission};
+</script>
+</body>
+</html>

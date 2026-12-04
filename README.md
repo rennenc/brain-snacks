@@ -20,6 +20,7 @@ tracking.
 | 🎮 Game | [מרוץ כוכבון · Kochavon Dash](https://brainsnacks.pages.dev/games/kochavon-dash/) | 6–12 | עברית | Pick the lane with the right answer: reading (look-alike words, sentences), Hebrew spelling, parts of speech, English or arithmetic; reading speed tracked and adaptive; optional read-aloud; 10 levels | [docs](docs/games/kochavon-dash.md) |
 | 🎮 Game | [צבי המפות · Map Turtles](https://brainsnacks.pages.dev/games/map-turtles/) | 8–14 | עברית | A map jigsaw with a capital and a fun fact for every piece: Israel's districts, the continents, South America, Europe, and two levels on a spinning 3D globe | [docs](docs/games/map-turtles.md) |
 | 🎮 Game | [גאו-מאניה · GeoMania](https://brainsnacks.pages.dev/games/geomania/) | 9+ | עברית + English | Remake of the 2009 iPhone game: spin the globe and drop the target on a named place; accuracy and speed score | [docs](docs/games/geomania.md) |
+| 🎮 Game | [סוכני הכתיב · Spelling Agents](https://brainsnacks.pages.dev/games/spelling-agents/) | 10–11 | עברית | Spotting Hebrew spelling errors; adapts to the mistakes each player makes | [docs](docs/games/spelling-agents.md) |
 | 🧪 Lesson | [מעבדת הנייר המעופף · The Flying Paper Lab](https://brainsnacks.pages.dev/lessons/flying-paper-lab/) | 8–12 | עברית | Air pressure, Bernoulli, lift and drag, fair experiments | [docs](docs/lessons/flying-paper-lab.md) |
 | 🧪 Lesson | [מעבדת האוויר הדק · The Thin Air Lab](https://brainsnacks.pages.dev/lessons/thin-air-lab/) | 12–15 | עברית | Bernoulli with numbers, the lift equation, drag and vortices | [docs](docs/lessons/thin-air-lab.md) |
 | 🧪 Lesson | [טיסה במאדים · Flying on Mars](https://brainsnacks.pages.dev/lessons/mars-flight/) | 12–15 | עברית | Testing the lift equation, how air density changes flight | [docs](docs/lessons/thin-air-lab.md) |
@@ -63,6 +64,7 @@ site/                                   published as-is to Cloudflare Pages (no 
   games/clock-owls/index.html           Clock Owls
   games/kochavon-dash/index.html        Kochavon Dash (reading banks and read-aloud source: tools/kochavon-dash/)
   games/map-turtles/index.html          Map Turtles (generated: tools/map-turtles/)
+  games/spelling-agents/index.html      Spelling Agents
   lessons/flying-paper-lab/index.html   The Flying Paper Lab
   lessons/thin-air-lab/index.html       The Thin Air Lab
   lessons/mars-flight/index.html        Flying on Mars

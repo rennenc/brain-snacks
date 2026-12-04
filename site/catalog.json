@@ -169,6 +169,28 @@
       "summary": "A web remake of GeoMania, the 2009 Hebrew iPhone geography trivia game by Tritap. Each question names a place; spin the 3D globe, put the crosshair exactly on it and drop the target. Accuracy and speed score; 5 stages of 12 places, political / night-satellite / borderless maps, a high-score table and the rank 'the Crazy Geographer'. Hebrew and English."
     },
     {
+      "id": "spelling-agents",
+      "kind": "game",
+      "title": "סוכני הכתיב",
+      "title_en": "Spelling Agents",
+      "path": "games/spelling-agents/",
+      "ages": [
+        10,
+        11
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "spotting Hebrew spelling errors",
+        "ת/ט, א/ע, כ/ח, ק/כ, final letters, ה/א at the end of a word",
+        "remembering tricky words"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/games/spelling-agents.md",
+      "summary": "A spy-agency game: a saboteur plants one spelling error in intercepted messages, and the agent finds and fixes it. Missed words go on a watchlist and come back until caught three times in a row, and the game sends more of the mistake types the player misses, with new words each time."
+    },
+    {
       "id": "flying-paper-lab",
       "kind": "lesson",
       "title": "מעבדת הנייר המעופף",
