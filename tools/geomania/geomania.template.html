@@ -309,11 +309,28 @@ let W = 0, H = 0, DPR = 1, R = 0, zoom = 1, rot = {lon:35, lat:25}, vel = {lon:0
 function size(){
   W = innerWidth; H = innerHeight; DPR = Math.min(2, devicePixelRatio || 1, Math.sqrt(2200000 / Math.max(1, W * H)));
   cv.width = W * DPR; cv.height = H * DPR; sv.width = W * DPR; sv.height = H * DPR;
-  R = Math.min(W, H) * .4 * zoom; layers = null; dirty = true; drawStars();
+  R = Math.min(W, H) * .4 * zoom; layers = null; dirty = true; skyKey = ''; drawStars();
 }
-function drawStars(){ sx.setTransform(DPR, 0, 0, DPR, 0, 0); sx.clearRect(0, 0, W, H); let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < 260; i++) { sx.fillStyle = 'rgba(255,255,255,' + (.2 + r() * .7) + ')'; sx.beginPath(); sx.arc(r() * W, r() * H, r() * 1.4, 0, 7); sx.fill(); }
-  if (typeof drawConstellations === 'function') { drawConstellations(); eggCanvas(); } }
+/* the stars sit on a huge sphere around the Earth. Turning the globe is like flying around it, so the sky turns too:
+   the stars behind the Earth slide the other way from the land in front, like the far wall when you walk around a tree */
+const SKY = (() => { let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280, out = [];
+  for (let i = 0; i < 2200; i++) { const z = r() * 2 - 1, a = r() * 2 * Math.PI, q = Math.sqrt(1 - z * z); out.push([q * Math.cos(a), q * Math.sin(a), z, .2 + r() * .7, .3 + r() * 1.1]); }
+  return out; })();
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/* screen axes for looking at the globe from above (lon, lat): e = right, n = up, f = straight into the screen */
+function skyAxes(lon, lat){ const l = lon * D2R, p = lat * D2R, cl = Math.cos(l), sl = Math.sin(l), cp = Math.cos(p), sp = Math.sin(p);
+  return {e:[-sl, cl, 0], n:[-sp * cl, -sp * sl, cp], f:[-cp * cl, -cp * sl, -sp]}; }
+function skyProj(v, b){ const z = dot(v, b.f); if (z < .08) return null; return [W / 2 + b.F * dot(v, b.e) / z, H / 2 - b.F * dot(v, b.n) / z]; }
+/* a point of the sky that shows up right behind the Earth when the globe faces (ra + 180, -dec) */
+function skyDir(ra, dec){ return skyAxes(ra + 180, -dec).f; }
+let skyKey = '', skySize = '', skyReady = false;
+function drawStars(){
+  const size = W + 'x' + H, key = size + ',' + rot.lon.toFixed(2) + ',' + rot.lat.toFixed(2); if (key === skyKey) return; skyKey = key;
+  sx.setTransform(DPR, 0, 0, DPR, 0, 0); sx.clearRect(0, 0, W, H);
+  const b = skyAxes(rot.lon, rot.lat); b.F = Math.max(W, H) * .55;
+  for (const s of SKY) { const p = skyProj(s, b); if (!p || p[0] < -2 || p[1] < -2 || p[0] > W + 2 || p[1] > H + 2) continue;
+    sx.fillStyle = 'rgba(255,255,255,' + s[3] + ')'; sx.beginPath(); sx.arc(p[0], p[1], s[4], 0, 7); sx.fill(); }
+  if (skyReady) { drawConstellations(b); if (size !== skySize) { skySize = size; eggCanvas(); } } }
 addEventListener('resize', size);
 function proj(lon, lat){
   const l = (lon - rot.lon) * D2R, p = lat * D2R, p0 = rot.lat * D2R;
@@ -545,7 +562,7 @@ function loop(now){
   if (reveal) { reveal.t += dt; dirty = true; }
   if (game.state === 'q') tickTimer(dt);
   if (flight) { flight.t += dt; dirty = true; }
-  eggStep(dt);
+  drawStars(); eggStep(dt);
   moving = !!(drag || pinch || anim || flight || Math.abs(vel.lon) > .01 || Math.abs(vel.lat) > .01 || game.state === 'menu');
   if (wasMoving && !moving) dirty = true; wasMoving = moving;
   if (W !== innerWidth || H !== innerHeight) dirty = true;
@@ -566,33 +583,37 @@ const EGGS = {
   comet:{icon:'☄️', he:'השביט של האלי', en:"Halley's comet", fh:'השביט של האלי חוזר אלינו בערך כל 76 שנה. בפעם הבאה הוא ייראה ב-2061.', fe:"Halley's comet comes back about every 76 years. It will be seen again in 2061."},
   ufo:{icon:'🛸', he:'עב״ם!', en:'A UFO!', fh:'מצאת עב״ם! עד היום אף אחד לא מצא הוכחה לחייזרים, אבל מדענים ממשיכים לחפש.', fe:'You found a UFO! Nobody has ever found proof of aliens, but scientists keep searching.'}
 };
-/* star positions are approximate, scaled to a box; lines join star indexes */
+/* each pattern sits at its real place in the sky (ra, dec in degrees); its star positions are approximate, in a box; lines join star indexes */
 const CONST = [
-  {k:'dipper', at:[.14, .26], he:'העגלה הגדולה', en:'The Big Dipper', fh:'שבעה כוכבים בצורת עגלה. שני הכוכבים בקצה מצביעים על כוכב הצפון.', fe:'Seven stars shaped like a cart. The two stars at its end point to the North Star.',
+  {k:'dipper', ra:165, dec:55, he:'העגלה הגדולה', en:'The Big Dipper', fh:'שבעה כוכבים בצורת עגלה. שני הכוכבים בקצה מצביעים על כוכב הצפון.', fe:'Seven stars shaped like a cart. The two stars at its end point to the North Star.',
     s:[[0,.3],[.18,.2],[.32,.22],[.45,.28],[.47,.45],[.68,.45],[.67,.27]], l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
-  {k:'cassiopeia', at:[.74, .25], he:'קסיופאה', en:'Cassiopeia', fh:'קסיופאה נראית בשמיים כמו האות W. היא נקראת על שם מלכה מהמיתולוגיה היוונית.', fe:'Cassiopeia looks like the letter W in the sky. It is named after a queen from Greek myth.',
+  {k:'cassiopeia', ra:15, dec:60, he:'קסיופאה', en:'Cassiopeia', fh:'קסיופאה נראית בשמיים כמו האות W. היא נקראת על שם מלכה מהמיתולוגיה היוונית.', fe:'Cassiopeia looks like the letter W in the sky. It is named after a queen from Greek myth.',
     s:[[0,.1],[.2,.35],[.4,.15],[.6,.35],[.8,.05]], l:[[0,1],[1,2],[2,3],[3,4]]},
-  {k:'orion', at:[.8, .74], he:'אוריון, הצייד', en:'Orion the Hunter', fh:'שלושת הכוכבים בחגורה של אוריון נראים כמעט מכל מקום בעולם. הכוכב האדום שבו, בטלגז, ענק פי 700 מהשמש.', fe:"The three stars of Orion's belt can be seen from almost anywhere on Earth. Its red star, Betelgeuse, is about 700 times wider than the Sun.",
+  {k:'orion', ra:83, dec:2, he:'אוריון, הצייד', en:'Orion the Hunter', fh:'שלושת הכוכבים בחגורה של אוריון נראים כמעט מכל מקום בעולם. הכוכב האדום שבו, בטלגז, ענק פי 700 מהשמש.', fe:"The three stars of Orion's belt can be seen from almost anywhere on Earth. Its red star, Betelgeuse, is about 700 times wider than the Sun.",
     s:[[.15,.1],[.55,.15],[.3,.45],[.36,.42],[.42,.39],[.2,.75],[.6,.72],[.36,0]], l:[[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[7,0],[7,1]]},
-  {k:'cross', at:[.32, .8], he:'הצלב הדרומי', en:'The Southern Cross', fh:'הצלב הדרומי נראה רק מחצי הכדור הדרומי, והוא מופיע על הדגלים של אוסטרליה ושל ניו זילנד.', fe:'The Southern Cross can only be seen from the southern half of the world. It is on the flags of Australia and New Zealand.',
+  {k:'cross', ra:187, dec:-60, he:'הצלב הדרומי', en:'The Southern Cross', fh:'הצלב הדרומי נראה רק מחצי הכדור הדרומי, והוא מופיע על הדגלים של אוסטרליה ושל ניו זילנד.', fe:'The Southern Cross can only be seen from the southern half of the world. It is on the flags of Australia and New Zealand.',
     s:[[.3,0],[.32,.6],[.05,.28],[.55,.25],[.43,.42]], l:[[0,1],[2,3]]}
 ];
 const eggFound = new Set(store.get('eggs', []));
 let eggTimer = 0, meteor = null, comet = null, ufo = null, nextMeteor = 18 + Math.random() * 20, nextComet = 90 + Math.random() * 60, nextUfo = 40, constAt = [];
 const skyc = $('sky'), sk = skyc.getContext('2d'), orbc = $('orb'), ok = orbc.getContext('2d');
+/* turn each pattern's box into directions in the sky, around its centre */
+for (const c of CONST) { const b = skyAxes(c.ra + 180, -c.dec), mu = c.s.reduce((a, p) => a + p[0], 0) / c.s.length, mv = c.s.reduce((a, p) => a + p[1], 0) / c.s.length;
+  c.v = c.s.map(([u, v]) => { const d = [0, 1, 2].map(i => b.f[i] + .22 * ((u - mu) * b.e[i] - (v - mv) * b.n[i])), m = Math.hypot(...d); return d.map(x => x / m); }); }
+const MOON = skyDir(250, -12); skyReady = true;
 function eggCanvas(){ for (const c of [skyc, orbc]) { c.width = W * DPR; c.height = H * DPR; } }
-/* constellations are drawn once into the starfield, with their screen boxes kept for taps */
-function drawConstellations(){
-  const sz = Math.min(W, H) * .17; constAt = [];
+/* constellations are drawn into the starfield whenever the sky turns, with their screen boxes kept for taps */
+function drawConstellations(b){
+  constAt = [];
   for (const c of CONST) {
-    const ox = c.at[0] * W - sz * .35, oy = c.at[1] * H - sz * .2, pts = c.s.map(p => [ox + p[0] * sz, oy + p[1] * sz]);
+    const pts = c.v.map(v => skyProj(v, b)); if (pts.some(p => !p)) continue;
     sx.strokeStyle = 'rgba(150,190,255,.22)'; sx.lineWidth = 1; sx.beginPath(); c.l.forEach(([a, b]) => { sx.moveTo(pts[a][0], pts[a][1]); sx.lineTo(pts[b][0], pts[b][1]); }); sx.stroke();
     pts.forEach((p, i) => { sx.fillStyle = c.k === 'orion' && i === 0 ? 'rgba(255,170,130,.95)' : 'rgba(235,240,255,.95)'; sx.beginPath(); sx.arc(p[0], p[1], 1.6 + (i % 3 === 0 ? .6 : 0), 0, 7); sx.fill(); });
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); constAt.push({c, x0:Math.min(...xs) - 14, x1:Math.max(...xs) + 14, y0:Math.min(...ys) - 14, y1:Math.max(...ys) + 14});
   }
 }
 const onGlobe = (x, y) => Math.hypot(x - W / 2, y - H / 2) < R;
-const moonPos = () => [W * .86, H * .32, Math.max(9, Math.min(W, H) * .028)];
+const moonPos = () => { const b = skyAxes(rot.lon, rot.lat); b.F = Math.max(W, H) * .55; const p = skyProj(MOON, b); return p ? [p[0], p[1], Math.max(9, Math.min(W, H) * .028)] : null; };
 /* the station's orbit: tilted 51.6° to the equator, one lap every 70 seconds of play */
 function issPos(t){ const a = t / 70 * 2 * Math.PI, i = 51.6 * D2R, x = Math.cos(a), y = Math.sin(a) * Math.cos(i), z = Math.sin(a) * Math.sin(i);
   return [((Math.atan2(y, x) / D2R - t * 1.5 + 540) % 360) - 180, Math.asin(z) / D2R]; }
@@ -602,7 +623,7 @@ function eggStep(dt){
   sk.setTransform(DPR, 0, 0, DPR, 0, 0); sk.clearRect(0, 0, W, H); ok.setTransform(DPR, 0, 0, DPR, 0, 0); ok.clearRect(0, 0, W, H);
   if (!showSky) { meteor = null; return; }
   /* the Moon, a crescent */
-  const [mx, my, mr] = moonPos(); sk.fillStyle = '#E9E4D4'; sk.beginPath(); sk.arc(mx, my, mr, 0, 7); sk.fill(); sk.fillStyle = 'rgba(5,8,20,.9)'; sk.beginPath(); sk.arc(mx - mr * .45, my - mr * .15, mr * .92, 0, 7); sk.fill();
+  const mp = moonPos(); if (mp) { const [mx, my, mr] = mp; sk.fillStyle = '#E9E4D4'; sk.beginPath(); sk.arc(mx, my, mr, 0, 7); sk.fill(); sk.fillStyle = 'rgba(5,8,20,.9)'; sk.beginPath(); sk.arc(mx - mr * .45, my - mr * .15, mr * .92, 0, 7); sk.fill(); }
   /* shooting stars */
   nextMeteor -= dt; if (!meteor && nextMeteor <= 0) { const fromLeft = Math.random() < .5; meteor = {x:fromLeft ? W * .05 : W * .95, y:H * (.08 + Math.random() * .25), vx:(fromLeft ? 1 : -1) * W * .55, vy:H * .28, t:0}; nextMeteor = 25 + Math.random() * 25; }
   if (meteor) { meteor.t += dt; const x = meteor.x + meteor.vx * meteor.t, y = meteor.y + meteor.vy * meteor.t; meteor.hx = x; meteor.hy = y;
@@ -638,7 +659,7 @@ function eggTap(x, y){
   if (meteor && near(meteor.hx, meteor.hy, 48)) { const e = EGGS.meteor; findEgg('meteor', e[lang], he ? e.fh : e.fe); if (game.state === 'q' || game.state === 'r') { game.score += 50; $('scoreN').textContent = game.score; } meteor = null; return true; }
   if (comet && near(comet.hx, comet.hy, 40)) { const e = EGGS.comet; findEgg('comet', e[lang], he ? e.fh : e.fe); comet = null; return true; }
   if (ufo && near(ufo.hx, ufo.hy, 34)) { const e = EGGS.ufo; findEgg('ufo', e[lang], he ? e.fh : e.fe); ufo = null; return true; }
-  const [mx, my, mr] = moonPos(); if (near(mx, my, mr + 16)) { const e = EGGS.moon; findEgg('moon', e[lang], he ? e.fh : e.fe); return true; }
+  const mp = moonPos(); if (mp && near(mp[0], mp[1], mp[2] + 16)) { const e = EGGS.moon; findEgg('moon', e[lang], he ? e.fh : e.fe); return true; }
   for (const a of constAt) if (x > a.x0 && x < a.x1 && y > a.y0 && y < a.y1) { findEgg('stars', a.c[lang], he ? a.c.fh : a.c.fe, '✨'); return true; }
   return false;
 }
