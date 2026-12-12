@@ -191,6 +191,31 @@
       "summary": "A spy-agency game: a saboteur plants one spelling error in intercepted messages, and the agent finds and fixes it. Missed words go on a watchlist and come back until caught three times in a row, and the game sends more of the mistake types the player misses, with new words each time."
     },
     {
+      "id": "arabic-caravan",
+      "kind": "game",
+      "title": "שיירת האותיות",
+      "title_en": "The Letter Caravan",
+      "path": "games/arabic-caravan/",
+      "ages": [
+        11,
+        13
+      ],
+      "languages": [
+        "he",
+        "ar"
+      ],
+      "skills": [
+        "the 28 Arabic letters and their forms",
+        "short and long vowels, sukun",
+        "shadda, ta marbuta, tanwin, hamza, the article ال",
+        "Eastern Arabic digits",
+        "first spoken words: greetings, family, colors"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/games/arabic-caravan.md",
+      "summary": "Beginner Arabic for Hebrew-speaking 7th graders, following the Israeli grade 7 curriculum: a desert journey of 15 stations, each a short explanation and then 10 questions (sounds, letter forms, dots, reading with vowels, digits, building words from letters). Mistakes come back once, and earlier stations are reviewed."
+    },
+    {
       "id": "flying-paper-lab",
       "kind": "lesson",
       "title": "מעבדת הנייר המעופף",

@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שיירת האותיות · ערבית לכיתה ז׳</title>
+<meta name="description" content="משחק ערבית למתחילים, לפי תכנית הלימודים של כיתה ז׳: האותיות וצורותיהן, התנועות, סימני הכתב, הספרות הערביות ומילים ראשונות. מסע במדבר עם ג׳מיל הגמל.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* Look: a desert caravan at dusk. Indigo sky fading to apricot over the dunes, parchment cards, turquoise oases, gold for rewards. */
+:root{--sky1:#2A2152;--sky2:#7A3E6B;--sky3:#F29E4C;--sand:#F6E7C8;--dune:#E7C189;--dune2:#D9A25F;--paper:#FFF8E9;--paper2:#F5EAD0;--ink:#3A2716;--ink2:#7A6146;
+  --teal:#1F9E9A;--teal2:#137572;--gold:#E8A33D;--gold2:#B67A1C;--red:#D2553F;--green:#2E9E5B;
+  --ui:"Rubik","Arial Hebrew",system-ui,sans-serif;--ar:"Noto Naskh Arabic","Geeza Pro","Arial",serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--ui);color:var(--ink);background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 260px,var(--sky3) 520px,var(--dune) 760px,var(--sand) 1100px) fixed;background-color:var(--sand)}
+[hidden]{display:none!important}
+button{font-family:var(--ui);cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate;font-weight:500;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) max(14px,env(safe-area-inset-right,0px)) 40px max(14px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.home{font-size:14px;font-weight:700;color:#F6E7C8;text-decoration:none;border:1px solid rgba(246,231,200,.45);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.home:hover{background:rgba(255,255,255,.1)}
+.tright{display:flex;gap:8px;align-items:center}
+.pill{background:rgba(255,248,233,.16);color:#FFF3DA;border:1px solid rgba(255,248,233,.35);border-radius:999px;padding:5px 11px;font-size:14px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.pill.btn{cursor:pointer}
+/* ---------- home ---------- */
+.hero{text-align:center;color:#FFF3DA;padding:8px 0 4px}
+.hero h1{font-size:clamp(38px,11vw,56px);margin:6px 0 0;font-weight:800;letter-spacing:-.01em;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hero h1 small{display:block;font-size:.36em;font-weight:500;letter-spacing:.02em;opacity:.9;margin-top:4px}
+.hero .arline{font-size:30px;opacity:.85;margin-top:2px;letter-spacing:.08em}
+.camel{display:block;margin:0 auto}
+.camel.walk{animation:walk 1.6s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.5deg)}}
+.card{background:var(--paper);border-radius:22px;padding:18px;box-shadow:0 8px 0 rgba(58,39,22,.12),0 14px 30px rgba(42,33,82,.18);border:2px solid #F0DFBC}
+.lead{font-size:17px;line-height:1.65;margin:0}
+.lead b{color:var(--teal2)}
+.big-btn{display:block;width:100%;background:var(--teal);color:#fff;font-size:21px;font-weight:800;padding:15px 18px;border-radius:16px;box-shadow:0 5px 0 var(--teal2);margin-top:14px;transition:transform .08s}
+.big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--teal2)}
+.big-btn.gold{background:var(--gold);color:#3A2716;box-shadow:0 5px 0 var(--gold2)}
+.big-btn.ghost{background:var(--paper2);color:var(--ink);box-shadow:0 5px 0 #E0CDA4}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.facts{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{background:var(--paper2);border-radius:12px;padding:9px 12px;font-size:15px;line-height:1.5}
+/* ---------- map ---------- */
+.maphead{color:#FFF3DA;text-align:center;margin:4px 0 6px}
+.maphead h2{margin:0;font-size:28px;font-weight:800}
+.maphead p{margin:4px 0 0;font-size:15px;opacity:.9}
+.caravan{font-size:22px;letter-spacing:2px;min-height:30px;text-align:center;margin:6px 0 2px}
+.map{position:relative;padding:14px 0 30px}
+.map svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.stop{position:relative;display:flex;align-items:center;gap:12px;width:78%;margin:0 0 22px;background:var(--paper);border-radius:18px;padding:10px 12px;border:2px solid #F0DFBC;box-shadow:0 5px 0 rgba(58,39,22,.12);text-align:right;z-index:1}
+.stop:nth-child(odd){margin-inline-start:0}
+.stop:nth-child(even){margin-inline-start:22%}
+.stop .oasis{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#7FD6C9,var(--teal) 70%);color:#fff;font-size:24px;font-weight:700;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.stop .oasis .ar{font-size:19px;line-height:1;font-weight:700;white-space:nowrap;word-spacing:-2px}
+.stop .t{min-width:0;flex:1}
+.stop .t b{display:block;font-size:17px}
+.stop .t span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.stop .st{font-size:15px;color:var(--gold);letter-spacing:1px;white-space:nowrap}
+.stop .st i{font-style:normal;color:#E5D5B4}
+.stop.done .oasis{background:radial-gradient(circle at 50% 40%,#FFD98A,var(--gold) 70%)}
+.stop.next{border-color:var(--teal);box-shadow:0 5px 0 var(--teal2),0 0 0 5px rgba(31,158,154,.22)}
+.stop.next .oasis{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.stop .here{position:absolute;top:-30px;inset-inline-end:8px;width:54px;pointer-events:none}
+.stop.boss .oasis{background:radial-gradient(circle at 50% 40%,#F7A68E,var(--red) 70%)}
+/* ---------- learn ---------- */
+.screen-h{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#FFF3DA;margin:2px 0 10px}
+.screen-h h2{margin:0;font-size:22px;font-weight:800}
+.back{background:rgba(255,248,233,.16);border:1px solid rgba(255,248,233,.35);color:#FFF3DA;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.lc{text-align:center}
+.lc .glyph{font-family:var(--ar);font-size:120px;line-height:1.25;color:var(--ink);margin:-6px 0 -4px}
+.lc .nm{font-size:20px;font-weight:700}
+.lc .nm .eq{display:inline-block;background:var(--teal);color:#fff;border-radius:10px;padding:1px 12px;margin-inline-start:6px;font-size:24px}
+.lc .tip{font-size:16px;line-height:1.6;margin:10px 0 0;color:var(--ink2)}
+.lc .tip b{color:var(--ink)}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 0}
+.forms div{background:var(--paper2);border-radius:12px;padding:4px 2px 7px}
+.forms .ar{display:block;font-size:40px;line-height:1.6}
+.forms small{font-size:12px;color:var(--ink2);font-weight:700}
+.forms.two{grid-template-columns:1fr 1fr;max-width:260px;margin-inline:auto}
+.ex{display:flex;align-items:center;justify-content:center;gap:12px;background:#E9F6F3;border-radius:14px;padding:8px 12px;margin-top:12px}
+.ex .em{font-size:38px}
+.ex .ar{font-size:36px;line-height:1.4}
+.ex .he{font-size:15px;color:var(--ink2);text-align:right;line-height:1.4}
+.ex .he b{font-size:18px;color:var(--ink);display:block}
+.lnav{display:flex;gap:10px;margin-top:14px}
+.lnav button{flex:1}
+.dotsbar{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
+.dotsbar i{width:8px;height:8px;border-radius:50%;background:#E5D5B4}
+.dotsbar i.on{background:var(--teal);width:20px;border-radius:5px}
+.intro h3{margin:0 0 8px;font-size:22px}
+.intro p{font-size:17px;line-height:1.65;margin:8px 0}
+.intro .show{font-family:var(--ar);font-size:44px;text-align:center;background:var(--paper2);border-radius:14px;padding:4px 8px;margin:10px 0;line-height:1.7}
+.intro .show small{font-family:var(--ui);font-size:14px;display:block;color:var(--ink2);line-height:1.3;padding-bottom:6px}
+.intro .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.intro .grid div{background:var(--paper2);border-radius:12px;padding:6px;text-align:center;font-size:14px;line-height:1.4}
+.intro .grid .ar{font-size:36px;display:block;line-height:1.5}
+.wlist{display:grid;gap:8px;margin-top:6px}
+.wrow{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;background:var(--paper2);border-radius:14px;padding:6px 10px;text-align:right}
+.wrow .em{font-size:30px;text-align:center}
+.wrow .ar{font-size:30px;line-height:1.5;text-align:left}
+.wrow .he{font-size:14px;color:var(--ink2);line-height:1.35}
+.wrow .he b{display:block;font-size:17px;color:var(--ink)}
+.spk{font-size:11px;background:var(--gold);color:#3A2716;border-radius:6px;padding:0 5px;font-weight:700;vertical-align:middle}
+/* ---------- play ---------- */
+.steps{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:0 0 10px;direction:rtl}
+.steps i{width:16px;height:9px;border-radius:5px;background:rgba(255,248,233,.28)}
+.steps i.ok{background:var(--gold)}
+.steps i.now{background:#FFF8E9;animation:pulse 1s infinite}
+.q{text-align:center;min-height:120px}
+.q .prompt{font-size:19px;font-weight:700;line-height:1.45;margin:0 0 6px}
+.q .bigv{line-height:1.35;margin:4px 0}
+.q .bigv.ar{font-size:86px;line-height:1.5}
+.q .bigv.ar.word{font-size:62px}
+.q .bigv.he{font-size:56px;font-weight:800;color:var(--teal2)}
+.q .bigv.num{font-size:72px;font-weight:800;color:var(--teal2);direction:ltr}
+.q .bigv.emo{font-size:46px;letter-spacing:4px}
+.q .sub{font-size:16px;color:var(--ink2);margin-top:2px}
+.hintb{background:none;color:var(--teal2);font-weight:700;font-size:15px;text-decoration:underline;margin-top:4px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opts.c1{grid-template-columns:1fr}
+.opt{background:#fff;border:2px solid #EADBB9;border-radius:16px;padding:10px 6px;font-size:22px;font-weight:700;min-height:74px;box-shadow:0 4px 0 #E3D2AC;transition:transform .08s,background .15s;line-height:1.3}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 #E3D2AC}
+.opt .ar{font-size:44px;line-height:1.4;font-weight:500}
+.opt.arw .ar{font-size:34px}
+.opt.txt{font-size:17px;min-height:60px}
+.opt.num{font-size:34px;direction:ltr}
+.opt.ok{background:#DDF3E5;border-color:var(--green);box-shadow:0 4px 0 #A8D9BA}
+.opt.bad{background:#FBE1DA;border-color:var(--red);box-shadow:0 4px 0 #EBB3A6;animation:shake .35s}
+.opt[disabled]{cursor:default}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{margin-top:14px;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.6;text-align:right}
+.fb.good{background:#DDF3E5}
+.fb.bad{background:#FFF0E0;border:2px dashed var(--gold)}
+.fb .ar{font-size:26px}
+.dots{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:15px}
+.dots span{letter-spacing:3px;font-size:20px;line-height:1}
+/* build a word */
+.built{min-height:96px;background:var(--paper2);border-radius:16px;margin-top:10px;display:grid;place-items:center;font-family:var(--ar);font-size:56px;line-height:1.5;border:2px dashed #E0CDA4}
+.built.empty::after{content:"לחצו על האותיות";font-family:var(--ui);font-size:16px;color:var(--ink2)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.tile{width:62px;height:66px;background:#fff;border:2px solid #EADBB9;border-radius:14px;box-shadow:0 4px 0 #E3D2AC;font-family:var(--ar);font-size:38px;line-height:1}
+.tile[disabled]{opacity:.25}
+.brow{display:flex;gap:10px;margin-top:12px}
+.brow button{flex:1;margin-top:0}
+/* ---------- done ---------- */
+.done{text-align:center}
+.done h2{font-size:30px;margin:4px 0}
+.bigstars{font-size:50px;letter-spacing:6px;color:var(--gold)}
+.bigstars i{font-style:normal;color:#E5D5B4}
+.gained{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.gained span{background:var(--paper2);border-radius:12px;padding:2px 12px;font-family:var(--ar);font-size:34px}
+/* ---------- letter board ---------- */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bl{background:var(--paper);border:2px solid #F0DFBC;border-radius:14px;padding:4px 2px 6px;text-align:center;box-shadow:0 3px 0 rgba(58,39,22,.1)}
+.bl .ar{display:block;font-size:42px;line-height:1.45}
+.bl small{font-weight:700;font-size:15px}
+.bl.off{opacity:.45;filter:saturate(.3)}
+.digits{display:flex;justify-content:space-between;direction:ltr;background:var(--paper);border-radius:14px;padding:6px 10px;margin-top:10px;border:2px solid #F0DFBC}
+.digits div{text-align:center}
+.digits .ar{display:block;font-size:30px;line-height:1.4}
+.digits small{font-weight:700;color:var(--ink2)}
+.modal{position:fixed;inset:0;background:rgba(42,33,82,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .card{width:100%;max-width:440px;max-height:92vh;overflow:auto}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-style:normal;font-family:var(--ar);font-size:26px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#FFF3DA;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (max-width:360px){.lc .glyph{font-size:100px}.forms .ar{font-size:32px}.opt .ar{font-size:38px}.q .bigv.ar{font-size:72px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+    <div class="tright">
+      <button class="pill btn" id="boardBtn" aria-label="לוח האותיות"><span class="ar" style="font-size:17px;line-height:1">أ ب</span> הלוח</button>
+      <button class="pill btn" id="sfxBtn"></button>
+    </div>
+  </div>
+  <main id="app"></main>
+</div>
+<div id="modal" class="modal" hidden></div>
+<script>
+'use strict';
+/* =================================================================================
+   שיירת האותיות · The Letter Caravan
+   Beginner Arabic for Hebrew-speaking 7th graders, following the Israeli Ministry of
+   Education curriculum for the first year (כיתה ז׳): all letters and their forms, short and
+   long vowels, sukun, the writing signs (shadda, ة, tanwin, hamza, ال), the Eastern Arabic
+   digits, and the first spoken topics (greetings, family, colors). Arabic sounds are written
+   in Hebrew letters with nikud, the way Israeli schools write them (ג׳ = ج, ח׳ = خ, ת׳ = ث …).
+   ================================================================================= */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('caravan-' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('caravan-' + k, JSON.stringify(v)); } catch(e){} }
+};
+const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TAT = 'ـ';   // tatweel: the joining stroke used to show a letter's forms (ـبـ)
+
+/* ---------- the 28 letters ----------
+   [letter, its name in Hebrew letters, Hebrew equivalent, connects to the next letter?, sound tip, example word, how to read it, meaning, emoji] */
+const L = {}, ABC = [];
+[
+ ['ا','אַלִף','א',0,'כמו <b>א</b>. בתחילת מילה כמעט תמיד יושבת עליה <b>הַמְזָה</b> קטנה: أ. היא גם התנועה הארוכה <b>אַא</b>.','أَسَد','אַסַד','אריה','🦁'],
+ ['ب','בַּא','ב',1,'כמו <b>ב</b> דגושה (b). <b>נקודה אחת למטה</b>.','بَيْت','בַּיְת','בית','🏠'],
+ ['ت','תַא','ת',1,'כמו <b>ת</b>. <b>שתי נקודות למעלה</b>.','تُفَّاح','תֻפַּאח','תפוח','🍎'],
+ ['ث','תַ\'א',"ת'",1,'כמו <b>th</b> באנגלית במילה think. <b>שלוש נקודות למעלה</b>.','ثَعْلَب',"תַ'עְלַבּ",'שועל','🦊'],
+ ['ج','גִ\'ים',"ג'",1,'כמו <b>ג׳</b> בג׳ירפה. <b>נקודה אחת בפנים, למטה</b>.','جَمَل',"גַ'מַל",'גמל','🐪'],
+ ['ح','חַא','ח',1,'<b>ח עמוקה</b> מהגרון, כמו כשנושפים על משקפיים כדי לנקות אותם. <b>בלי נקודות</b>.','حِصَان','חִצַאן','סוס','🐴'],
+ ['خ','חַ\'א',"ח'",1,'כמו <b>ח</b> או <b>כ</b> רפה שלנו (kh). <b>נקודה אחת למעלה</b>.','خُبْز',"חֻ'בְּז",'לחם','🍞'],
+ ['د','דַאל','ד',0,'כמו <b>ד</b>. קטנה ולא יורדת מתחת לשורה. <b>לא מתחברת</b> לאות שאחריה.','دُبّ','דֻבּ','דוב','🐻'],
+ ['ذ','דַ\'אל',"ד'",0,'כמו <b>th</b> באנגלית במילה this. <b>נקודה אחת למעלה</b>. <b>לא מתחברת</b> לאות שאחריה.','ذُرَة',"דֻ'רַה",'תירס','🌽'],
+ ['ر','רַא','ר',0,'<b>ר מתגלגלת</b>. יורדת מתחת לשורה. <b>לא מתחברת</b> לאות שאחריה.','رَجُل',"רַגֻ'ל",'איש','👨'],
+ ['ز','זַאי','ז',0,'כמו <b>ז</b>. בדיוק כמו ر עם <b>נקודה למעלה</b>. <b>לא מתחברת</b> לאות שאחריה.','زَرَافَة','זַרַאפַה','ג׳ירפה','🦒'],
+ ['س','סִין','ס',1,'כמו <b>ס</b>. יש לה שלוש "שיניים" קטנות.','سَمَكَة','סַמַכַּה','דג','🐟'],
+ ['ش','שִׁין','ש',1,'כמו <b>ש</b>. שלוש שיניים ו<b>שלוש נקודות למעלה</b>, ממש כמו השין שלנו.','شَمْس','שַׁמְס','שמש','☀️'],
+ ['ص','צַאד','צ',1,'<b>ס "עבה"</b> ועמוקה, אומרים אותה עם פה עגול. כותבים אותה בעברית <b>צ</b>, אבל היא לא נשמעת כמו צ!','صَقْر','צַקְר','בז (עוף דורס)','🦅'],
+ ['ض','צַ\'אד',"צ'",1,'<b>ד "עבה"</b> ועמוקה. כמו ص עם <b>נקודה למעלה</b>.','ضِفْدَع',"צִ'פְדַע",'צפרדע','🐸'],
+ ['ط','טַא','ט',1,'<b>ת "עבה"</b> ועמוקה. כותבים אותה בעברית <b>ט</b>.','طَائِرَة','טַאאִרַה','מטוס','✈️'],
+ ['ظ','טַ\'א',"ט'",1,'<b>th "עבה"</b>, כמו ذ אבל עמוקה. כמו ط עם <b>נקודה למעלה</b>.','ظَرْف',"טַ'רְף",'מעטפה','✉️'],
+ ['ع','עֵין','ע',1,'<b>ע אמיתית</b> מהגרון, לחוצה. היא לא א! נסו לומר "אַ" ולכווץ את הגרון.','عَيْن','עַיְן','עין','👁️'],
+ ['غ','עֵ\'ין',"ע'",1,'כמו <b>ר צרפתית</b> מהגרון, כמו גרגור. כמו ع עם <b>נקודה למעלה</b>.','غَيْمَة',"עַ'יְמַה",'ענן','☁️'],
+ ['ف','פַא','פ',1,'כמו <b>פ רפה</b> (f). <b>נקודה אחת למעלה</b>.','فِيل','פִיל','פיל','🐘'],
+ ['ق','קַאף','ק',1,'<b>ק עמוקה</b>, מאחור בגרון. <b>שתי נקודות למעלה</b>.','قَمَر','קַמַר','ירח','🌙'],
+ ['ك','כַּאף','כ',1,'כמו <b>כּ</b> דגושה (k). בסוף מילה יש בתוכה סימן קטן: ك.','كَلْب','כַּלְבּ','כלב','🐶'],
+ ['ل','לַאם','ל',1,'כמו <b>ל</b>. גבוהה, כמו ا עם זנב.','لَيْمُون','לַיְמוּן','לימון','🍋'],
+ ['م','מִים','מ',1,'כמו <b>מ</b>. ראש עגול קטן.','مَوْز','מַוְז','בננה','🍌'],
+ ['ن','נוּן','נ',1,'כמו <b>נ</b>. <b>נקודה אחת למעלה</b>. בסוף מילה היא קערה עמוקה: ن.','نَحْلَة','נַחְלַה','דבורה','🐝'],
+ ['ه','הַא','ה',1,'כמו <b>ה</b> רכה. משנה צורה הרבה: ه ـه ـهـ هـ.','هَدِيَّة','הַדִיַּה','מתנה','🎁'],
+ ['و','וַאו','ו',0,'כמו <b>w</b>. היא גם התנועה הארוכה <b>וּ</b>. <b>לא מתחברת</b> לאות שאחריה.','وَرْدَة','וַרְדַה','ורד','🌹'],
+ ['ي','יַא','י',1,'כמו <b>י</b>. היא גם התנועה הארוכה <b>ִי</b>. <b>שתי נקודות למטה</b>.','يَد','יַד','יד','✋'],
+].forEach(([ar, name, he, conn, tip, w, wh, wm, we]) => { L[ar] = {ar, name, he, conn:!!conn, tip, w, wh, wm, we}; ABC.push(ar); });
+
+/* dots: how many, and above (u) or below (d) */
+const DOTS = {'ب':[1,'d'],'ت':[2,'u'],'ث':[3,'u'],'ج':[1,'d'],'ح':[0],'خ':[1,'u'],'د':[0],'ذ':[1,'u'],'ر':[0],'ز':[1,'u'],'س':[0],'ش':[3,'u'],
+  'ص':[0],'ض':[1,'u'],'ط':[0],'ظ':[1,'u'],'ع':[0],'غ':[1,'u']};
+/* letters that share one skeleton and differ only in dots; the first item is the bare skeleton */
+const SKEL = [['ٮ','ب','ت','ث'],['ح','ج','ح','خ'],['د','د','ذ'],['ر','ر','ز'],['س','س','ش'],['ص','ص','ض'],['ط','ط','ظ'],['ع','ع','غ']];
+/* letters that are easy to mix up, by look (first) or by sound */
+const LOOK = [['ب','ت','ث','ن','ي'],['ج','ح','خ'],['د','ذ','ر','ز'],['ر','ز','و'],['س','ش'],['ص','ض','ط','ظ'],['ط','ظ'],['ع','غ'],['ف','ق'],['ك','ل'],['م','ه'],['ا','ل']];
+const SOUND = [['ت','ط','ث'],['ح','ه','خ'],['ا','ع'],['ك','ق'],['س','ص','ث'],['د','ض','ذ','ظ'],['ز','ذ'],['خ','غ'],['ر','غ']];
+
+const VOW = [
+  {m:'َ', he:'ַ', name:'פַתְחַה', say:'a (פתח)', where:'קו קטן <b>מעל</b> האות'},
+  {m:'ِ', he:'ִ', name:'כַּסְרַה', say:'i (חיריק)', where:'קו קטן <b>מתחת</b> לאות'},
+  {m:'ُ', he:'ֻ', name:'צַ\'מַּה', say:'u (קובוץ)', where:'ו׳ קטנה <b>מעל</b> האות'},
+  {m:'ْ', he:'ְ', name:'סֻכּוּן', say:'בלי תנועה (שווא)', where:'עיגול קטן <b>מעל</b> האות'}];
+const DAG = 'ּ';
+const heBase = ar => { const h = L[ar].he; return (h === 'ב' || h === 'כ') ? h[0] + DAG + h.slice(1) : h; };
+const heV = (ar, niq) => { const b = heBase(ar); return b.slice(0, b[1] === DAG ? 2 : 1) + niq + b.slice(b[1] === DAG ? 2 : 1); };
+const syl = (ar, v) => ar === 'ا' ? ['أَ','إِ','أُ','أْ'][v] : ar + VOW[v].m;
+const sylHe = (ar, v) => heV(ar, VOW[v].he);
+const LONGV = [{ar:'َا', he: ar => heV(ar,'ַ') + 'א', nm:'אַא'}, {ar:'ِي', he: ar => heV(ar,'ִ') + 'י', nm:'ִי'}, {ar:'ُو', he: ar => heBase(ar) + 'וּ', nm:'וּ'}];
+
+/* ---------- words ---------- [arabic, how to read it, meaning, emoji, distractor readings (optional), spoken-Arabic tag] */
+const LONGW = [
+ ['بَاب','בַּאבּ','דלת','🚪',['בַּבּ','בּוּבּ']], ['فِيل','פִיל','פיל','🐘',['פִל','פַאל']], ['نُور','נוּר','אור','💡',['נֻר','נִיר']],
+ ['سُوق','סוּק','שוק','🛒',['סֻק','סִיק']], ['كِتَاب','כִּתַאבּ','ספר','📖',['כִּתַבּ','כּוּתִיבּ']], ['نَار','נַאר','אש','🔥',['נַר','נוּר']],
+ ['رِيح','רִיח','רוח','🌬️',['רַח','רוּח']], ['دُود','דוּד','תולעים','🪱',['דַאד','דִיד']], ['جَار',"גַ'אר",'שכן','🏘️',["גַ'ר","גִ'יר"]],
+ ['طَاوِلَة','טַאוִלַה','שולחן','🪑',['טַוְלַה','טוּלַה']]];
+const SIGNW = [
+ ['دُبّ','דֻבּ','דוב','🐻',['דֻבַּה','דַאבּ']], ['جَدَّة',"גַ'דַּה",'סבתא','👵',["גַ'דַּאן","גִ'ידַה"]], ['سُكَّر','סֻכַּּר','סוכר','🍬',['סֻכְּרַה','סַכּוּר']],
+ ['سَمَكَة','סַמַכַּה','דג','🐟',['סַמַכְּת','סַמַכַּן']], ['مَدْرَسَة','מַדְרַסַה','בית ספר','🏫',['מַדְרַס','מִדְרַאסַה']],
+ ['الْبَيْت','אַלְבַּיְת','הבית','🏠',['בַּיְתַה','בַּיְתִי']], ['الْقَمَر','אַלְקַמַר','הירח','🌙',['קַמַרַה','קַמַרִי']], ['الْوَلَد','אַלְוַלַד','הילד','👦',['וַלַדִי','וַלַדַן']],
+ ['شُكْرًا','שֻׁכְּרַן','תודה','🙏',['שֻׁכְּרַא','שַׁכּוּר']], ['أَهْلًا','אַהְלַן','שלום, ברוכים הבאים','🤗',['אַהְלַא','אַהְלִי']], ['جِدًّا',"גִ'דַּן",'מאוד','💯',["גִ'דַּא","גַ'דִּי"]]];
+const WORDS = {
+ greet: [
+  ['مَرْحَبا','מַרְחַבַּא','שלום','👋'], ['أَهْلًا','אַהְלַן','היי, ברוך הבא','🤗'], ['صَبَاح الْخَيْر',"צַבַּאח אִלְח'יר",'בוקר טוב','🌅'],
+  ['مَسَاء الْخَيْر',"מַסַא אִלְח'יר",'ערב טוב','🌇'], ['شُكْرًا','שֻׁכְּרַן','תודה','🙏'], ['عَفْوًا','עַפְוַן','בבקשה (על תודה), סליחה','😊'],
+  ['مِنْ فَضْلَك',"מִן פַצְ'לַכּ",'בבקשה (כשמבקשים)','🙋'], ['مَعَ السَّلَامَة','מַעַ אִסַּלַאמֵה','להתראות','🚶'],
+  ['كِيفَك؟','כִּיפַכּ?','מה שלומך?','🙂',null,1], ['مْنِيح','מְנִיח','טוב, בסדר','👍',null,1], ['نَعَم','נַעַם','כן','✅'], ['لَا','לַא','לא','❌']],
+ family: [
+  ['أَب','אַבּ','אבא','👨'], ['أُمّ','אֻם','אמא','👩'], ['أَخ',"אַח'",'אח','👦'], ['أُخْت',"אֻח'ת",'אחות','👧'],
+  ['جَدّ',"גַ'ד",'סבא','👴'], ['جَدَّة',"גַ'דַּה",'סבתא','👵'], ['عَائِلَة','עַאאִלַה','משפחה','👨‍👩‍👧‍👦'], ['أُمِّي','אֻמִּי','אמא שלי','🤱'],
+  ['أَنَا','אַנַא','אני','🙋'], ['هُوَ','הֻוַ','הוא','👉'], ['هِيَ','הִיַ','היא','👈'], ['هٰذَا',"הַאד'ַא",'זה','☝️']],
+ colors: [
+  ['أَحْمَر','אַחְמַר','אדום','🔴'], ['أَزْرَق','אַזְרַק','כחול','🔵'], ['أَخْضَر',"אַח'צַ'ר",'ירוק','🟢'], ['أَصْفَر','אַצְפַר','צהוב','🟡'],
+  ['أَبْيَض',"אַבְּיַצ'",'לבן','⚪'], ['أَسْوَد','אַסְוַד','שחור','⚫'], ['بَيْت','בַּיְת','בית','🏠'], ['بَاب','בַּאבּ','דלת','🚪'], ['غُرْفَة',"עֻ'רְפַה",'חדר','🛏️']]
+};
+const AD = '٠١٢٣٤٥٦٧٨٩';
+const DCONF = {0:[5,1],1:[9,7],2:[3,7],3:[2,4],4:[6,3],5:[0,6],6:[7,4],7:[8,6],8:[7,9],9:[1,8]};
+
+/* ---------- stations along the road ---------- */
+const STATIONS = [
+ {kind:'letters', letters:['ا','ب','ت','ث'], title:'האותיות הראשונות', intro:'abc'},
+ {kind:'vowels', title:'התנועות הקצרות', icon:'بَ'},
+ {kind:'letters', letters:['ج','ح','خ'], title:'משפחת ג׳ים'},
+ {kind:'letters', letters:['د','ذ','ر','ز'], title:'האותיות העקשניות', intro:'noconn'},
+ {kind:'letters', letters:['س','ش','ص','ض'], title:'שיניים וקערות'},
+ {kind:'letters', letters:['ط','ظ','ع','غ'], title:'אותיות מהגרון'},
+ {kind:'letters', letters:['ف','ق','ك','ل'], title:'פ, ק, כ, ל'},
+ {kind:'letters', letters:['م','ن','ه','و','ي'], title:'האותיות האחרונות'},
+ {kind:'long', title:'התנועות הארוכות', icon:'بَا'},
+ {kind:'signs', title:'סימני הכתב', icon:'ّ'},
+ {kind:'digits', title:'הספרות הערביות', icon:'١٢٣'},
+ {kind:'words', set:'greet', title:'ברכות ונימוס', icon:'👋'},
+ {kind:'words', set:'family', title:'משפחה ואני', icon:'👨‍👩‍👧'},
+ {kind:'words', set:'colors', title:'צבעים ובית', icon:'🎨'},
+ {kind:'final', title:'השוק הגדול', icon:'🏆'}];
+STATIONS.forEach((s, i) => { s.i = i; if (s.kind === 'letters') s.icon = s.letters.slice(0, 3).join(' '); });
+const lettersUpTo = i => STATIONS.slice(0, i + 1).filter(s => s.kind === 'letters').flatMap(s => s.letters);
+
+/* ---------- saved progress ---------- */
+let stars = store.get('stars', {}), seen = store.get('seen', {}), miss = store.get('miss', {}), sound = store.get('sound', true);
+const save = () => { store.set('stars', stars); store.set('seen', seen); store.set('miss', miss); };
+const learned = () => new Set(STATIONS.filter(s => s.kind === 'letters' && stars[s.i]).flatMap(s => s.letters));
+const nextStation = () => { const i = STATIONS.findIndex(s => !stars[s.i]); return i < 0 ? STATIONS.length - 1 : i; };
+
+/* ---------- sounds (tiny synth, no voice) ---------- */
+let AC = null;
+function ac(){ if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, t0 = 0, d = .14, type = 'sine', v = .13){ const a = AC; if (!a || !sound) return; const t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); }
+const sfx = {
+  good(){ ac(); tone(660, 0, .12, 'triangle'); tone(990, .09, .2, 'triangle'); },
+  bad(){ ac(); tone(220, 0, .22, 'sawtooth', .06); tone(180, .1, .25, 'sawtooth', .05); },
+  tap(){ ac(); tone(520, 0, .06, 'sine', .08); },
+  win(){ ac(); [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .12, .3, 'triangle', .12)); }
+};
+function sfxUi(){ const b = $('#sfxBtn'); b.textContent = sound ? '🔊' : '🔇'; b.setAttribute('aria-label', sound ? 'השתקת צלילים' : 'הפעלת צלילים'); }
+$('#sfxBtn').onclick = () => { sound = !sound; store.set('sound', sound); sfxUi(); ac(); };
+sfxUi();
+
+/* ---------- drawings ---------- */
+function camel(w = 150, letter = 'ب'){
+  return `<svg class="camel" width="${w}" viewBox="0 0 130 104" aria-hidden="true"><g transform="translate(130 0) scale(-1 1)">
+  <g stroke="#7A4E22" stroke-width="7" stroke-linecap="round"><path d="M40 66v30M52 68v28M82 68v28M94 66v30" stroke="#C98E4E"/></g>
+  <path d="M30 66C24 52 34 41 46 43 50 22 72 22 76 41 86 36 100 45 99 60 98 71 87 73 63 73 44 73 32 73 30 66Z" fill="#E0AB68" stroke="#7A4E22" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M95 55C102 50 101 36 99 28 98 21 103 14 112 16 119 17 122 25 117 29L108 30C106 38 108 52 102 62Z" fill="#E0AB68" stroke="#7A4E22" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M30 62C24 64 21 70 22 76" fill="none" stroke="#7A4E22" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="110" cy="22" r="2.4" fill="#3A2716"/><path d="M113 27q3 1 4-1" fill="none" stroke="#3A2716" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M106 14l3-5 2 6" fill="#E0AB68" stroke="#7A4E22" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M48 46C52 34 70 33 74 45L77 58 45 58Z" fill="#1F9E9A" stroke="#137572" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M45 58h32" stroke="#E8A33D" stroke-width="4"/></g>
+  <text x="68" y="54" text-anchor="middle" font-family="Noto Naskh Arabic, serif" font-size="17" font-weight="700" fill="#FFF8E9">${letter}</text></svg>`;
+}
+function confetti(chars){ const c = document.createElement('div'); c.className = 'confetti';
+  for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.textContent = pick(chars); e.style.left = rnd(100) + '%'; e.style.animationDelay = (Math.random() * .7) + 's';
+    e.style.color = pick(['#E8A33D','#1F9E9A','#D2553F','#7A3E6B','#2E9E5B']); c.appendChild(e); }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3400); }
+function toast(t){ const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 2200); }
+const caravanLine = () => { const n = Object.keys(stars).length; return n ? '🐪'.repeat(Math.min(n, 15)) : ''; };
+
+/* ---------- letter forms ---------- */
+const formOf = (ar, pos) => !L[ar].conn && (pos === 'mid') ? TAT + ar : !L[ar].conn && pos === 'init' ? ar
+  : pos === 'iso' ? ar : pos === 'init' ? ar + TAT : pos === 'mid' ? TAT + ar + TAT : TAT + ar;
+const POSN = {iso:'לבד', init:'בתחילת מילה', mid:'באמצע מילה', fin:'בסוף מילה'};
+function formsHtml(ar){
+  if (!L[ar].conn) return `<div class="forms two"><div><span class="ar">${ar}</span><small>לבד / בהתחלה</small></div><div><span class="ar">${TAT + ar}</span><small>באמצע / בסוף</small></div></div>`;
+  return '<div class="forms">' + ['iso','init','mid','fin'].map(p =>
+    `<div><span class="ar">${formOf(ar, p)}</span><small>${POSN[p].replace('בתחילת מילה','בהתחלה').replace(' מילה','')}</small></div>`).join('') + '</div>';
+}
+function letterCard(ar){
+  const t = L[ar];
+  return `<div class="lc"><div class="glyph">${ar}</div>
+   <div class="nm">${t.name}<span class="eq">${t.he}</span></div>
+   <p class="tip">${t.tip}</p>${formsHtml(ar)}
+   ${t.conn ? '' : '<p class="tip" style="font-size:14px;margin-top:6px">היא לא מתחברת קדימה, ולכן יש לה רק 2 צורות.</p>'}
+   <div class="ex"><span class="em">${t.we}</span><span class="ar">${t.w}</span><span class="he"><b>${t.wh}</b>${t.wm}</span></div></div>`;
+}
+
+/* ---------- intro pages ---------- */
+const INTRO = {
+ abc: [`<div class="intro"><h3>أَهْلًا! ברוכים הבאים לשיירה 🐪</h3>
+   <p>אני <b>ג׳מיל</b>, הגמל של השיירה (<span class="ar">جَمِيل</span> = יפה). נעבור יחד תחנה אחרי תחנה, ובכל תחנה נאסוף אותיות חדשות.</p>
+   <p>חדשות טובות: ערבית היא <b>אחות של עברית</b>. כותבים אותה <b>מימין לשמאל</b>, ויש המון מילים דומות:</p>
+   <div class="grid"><div><span class="ar">بَيْت</span>בַּיְת = בית</div><div><span class="ar">عَيْن</span>עַיְן = עין</div><div><span class="ar">يَد</span>יַד = יד</div><div><span class="ar">سَلَام</span>סַלַאם = שלום</div></div></div>`,
+  `<div class="intro"><h3>3 סודות של האותיות</h3>
+   <p><b>1. האותיות מתחברות</b> זו לזו, כמו בכתב יד. לכן לכל אות יש עד <b>4 צורות</b>: לבד, בהתחלה, באמצע ובסוף.</p>
+   <div class="show">ب + ي + ت = بيت<small>שלוש אותיות שמתחברות למילה אחת: בית</small></div>
+   <p><b>2. הנקודות חשובות!</b> הרבה אותיות הן אותו "שלד", ורק הנקודות משנות:</p>
+   <div class="show">ب ت ث<small>נקודה למטה = ב · שתיים למעלה = ת · שלוש למעלה = ת׳</small></div>
+   <p><b>3. הגרש (׳) הוא אות אחרת.</b> בבית הספר כותבים צלילים ערביים באותיות עבריות, וגרש מסמן צליל שאין בעברית: <b>ג׳ ח׳ ת׳ ד׳ צ׳ ט׳ ע׳</b>.</p></div>`],
+ noconn: [`<div class="intro"><h3>6 אותיות עקשניות 🙅</h3>
+   <p>רוב האותיות מתחברות לאות שאחריהן. אבל יש 6 אותיות ש<b>לא מתחברות קדימה</b>, אף פעם:</p>
+   <div class="show">ا د ذ ر ز و<small>אַלִף, דַאל, דַ׳אל, רַא, זַאי, וַאו</small></div>
+   <p>הן כן מתחברות לאות <b>שלפניהן</b>, אבל אחריהן יש רווח קטן, והאות הבאה מתחילה מחדש, בצורת "התחלה":</p>
+   <div class="show">دُبّ · وَرْدَة<small>אחרי ر ואחרי د יש הפסקה קטנה בתוך המילה</small></div></div>`],
+ vowels: [`<div class="intro"><h3>התנועות הקצרות</h3>
+   <p>כמו בעברית, התנועות בערבית הן <b>סימנים קטנים</b> מעל או מתחת לאות. בעיתון ובספרים כותבים בלי תנועות, אבל בהתחלה לומדים איתן, כמו ניקוד.</p>
+   <div class="grid">${VOW.map(v => `<div><span class="ar">بـ${v.m}</span><b>${v.name}</b><br>${v.where}<br>= ${v.say}</div>`).join('')}</div>
+   <div class="show">بَ بِ بُ بْ<small>בַּ · בִּ · בֻּ · בְּ</small></div></div>`],
+ long: [`<div class="intro"><h3>התנועות הארוכות</h3>
+   <p>שלוש אותיות עושות עבודה כפולה: הן גם אותיות וגם <b>תנועות ארוכות</b>, כמו "אמות קריאה" בעברית.</p>
+   <div class="grid"><div><span class="ar">بَا</span>פתחה + ا = <b>בַּא</b> (a ארוכה)</div><div><span class="ar">بِي</span>כסרה + ي = <b>בִּי</b> (i ארוכה)</div>
+   <div><span class="ar">بُو</span>צ׳מה + و = <b>בּוּ</b> (u ארוכה)</div><div><span class="ar">بَاب</span>בַּאבּ = <b>דלת</b> 🚪</div></div>
+   <p>טיפ: אם אחרי האות יש ا, و או ي <b>בלי תנועה משלהן</b>, הן מאריכות את התנועה.</p></div>`],
+ signs: [`<div class="intro"><h3>סימני הכתב</h3>
+   <div class="grid"><div><span class="ar">سُكَّر</span><b>שַׁדַּה ّ</b><br>מכפילה את האות, כמו דגש חזק: סֻכַּּר</div>
+   <div><span class="ar">شَمْس</span><b>סֻכּוּן ْ</b><br>אין תנועה אחרי האות: שַׁמְס</div>
+   <div><span class="ar">سَمَكَة</span><b>תַּאא׳ מַרְבּוּטַה ة</b><br>ה׳ עם שתי נקודות בסוף מילה, נשמעת ַה: סַמַכַּה</div>
+   <div><span class="ar">شُكْرًا</span><b>תַנְוִין ـًا</b><br>שתי פתחות בסוף = אַן: שֻׁכְּרַן</div>
+   <div><span class="ar">الْبَيْت</span><b>ال = אַל</b><br>ה׳ הידיעה. בַּיְת = בית, אַלְבַּיְת = הבית</div>
+   <div><span class="ar">أَسَد</span><b>הַמְזָה ء</b><br>עצירה קטנה בגרון, כמו א: אַסַד</div></div></div>`],
+ digits: [`<div class="intro"><h3>הספרות הערביות</h3>
+   <p>הספרות שלנו (1, 2, 3) נקראות "ספרות ערביות", אבל בעולם הערבי משתמשים בעיקר באלה:</p>
+   <div class="show" style="direction:ltr">٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩<small style="direction:ltr;letter-spacing:.9em">0 1 2 3 4 5 6 7 8 9</small></div>
+   <p>⚠️ <b>מלכודות:</b> ה<b>אפס</b> הוא נקודה ٠, וה<b>חמש</b> הוא עיגול ٥. ה<b>שבע</b> ٧ הוא V, וה<b>שמונה</b> ٨ הוא V הפוך.</p>
+   <p>🤯 <b>הפתעה:</b> המילים נכתבות מימין לשמאל, אבל מספרים כותבים <b>משמאל לימין</b>, בדיוק כמו אצלנו: ١٢ = 12.</p></div>`],
+ words: s => [`<div class="intro"><h3>${s.title}</h3><p>קראו את המילים. אפשר לחזור לרשימה הזאת מתי שרוצים${s.set === 'greet' ? '. מילים עם תגית <span class="spk">מדוברת</span> הן מהערבית המדוברת, שמדברים ברחוב' : ''}.</p>
+   <div class="wlist">${WORDS[s.set].map(w => `<div class="wrow"><span class="em">${w[3]}</span><span class="he"><b>${w[1]} ${w[5] ? '<span class="spk">מדוברת</span>' : ''}</b>${w[2]}</span><span class="ar">${w[0]}</span></div>`).join('')}</div>
+   ${s.set === 'family' ? '<p style="font-size:15px;margin-top:10px">💡 <b>ي בסוף = שלי:</b> أُمّ (אֻם) = אמא, أُمِّي (אֻמִּי) = אמא שלי. כמו בעברית: "אִמי"!</p>' : ''}</div>`]
+};
+
+/* ---------- question makers ----------
+   each returns {key, prompt, big, bigCls, sub, opts:[{h, ok}], ocls, explain} */
+const arOpt = x => `<span class="ar">${x}</span>`;
+function lettersLike(ar, pool, n, groups = LOOK){
+  const near = new Set(groups.filter(g => g.includes(ar)).flat()), out = [];
+  const tryAdd = x => { if (x !== ar && !out.includes(x) && L[x].he !== L[ar].he && out.length < n) out.push(x); };
+  shuffle([...near].filter(x => pool.includes(x))).forEach(tryAdd);
+  shuffle(pool).forEach(tryAdd);
+  shuffle([...near]).forEach(tryAdd);
+  shuffle(ABC).forEach(tryAdd);
+  return out;
+}
+const explainLetter = ar => `${arOpt(ar)} = <b>${L[ar].he}</b> (${L[ar].name}). ${L[ar].tip}`;
+const Q = {
+  soundToLetter(ar, pool){
+    const ds = lettersLike(ar, pool, 2, Math.random() < .5 ? LOOK : SOUND);
+    return {key:ar, prompt:'איזו אות עושה את הצליל הזה?', big:L[ar].he, bigCls:'he', sub:'שם האות: ' + L[ar].name,
+      opts: shuffle([ar, ...ds]).map(x => ({h:arOpt(x), ok:x === ar})), explain: explainLetter(ar)};
+  },
+  letterToSound(ar, pool){
+    const pos = L[ar].conn && Math.random() < .45 ? pick(['init','mid','fin']) : 'iso';
+    const ds = lettersLike(ar, pool, 2);
+    return {key:ar, prompt: pos === 'iso' ? 'איזה צליל עושה האות?' : 'איזה צליל עושה האות? (היא ' + POSN[pos] + ')', big:formOf(ar, pos), bigCls:'ar',
+      opts: shuffle([ar, ...ds]).map(x => ({h:L[x].he, ok:x === ar})), explain: explainLetter(ar) + (pos === 'iso' ? '' : `<br>${POSN[pos]} היא נראית כך: ${arOpt(formOf(ar, pos))}`)};
+  },
+  wordStart(ar, pool){
+    const t = L[ar], ds = lettersLike(ar, pool, 2);
+    return {key:ar, prompt:'באיזו אות מתחילה המילה?', big:t.w, bigCls:'ar word', sub:`${t.we} ${t.wm}`,
+      opts: shuffle([ar, ...ds]).map(x => ({h:arOpt(x), ok:x === ar})),
+      explain: `${arOpt(t.w)} = <b>${t.wh}</b> (${t.wm}). היא מתחילה ב־${arOpt(ar)} (${t.he})${ar === 'ا' ? ', עם הַמְזָה קטנה מעליה: أ' : ''}.`};
+  },
+  formPick(ar, pool){
+    const pos = L[ar].conn ? pick(['init','mid','mid','fin']) : 'fin';
+    const ds = lettersLike(ar, pool, 2).filter(x => formOf(x, pos) !== formOf(ar, pos));
+    return {key:ar, prompt:`איך נראית <b>${L[ar].he}</b> (${arOpt(ar)}) ${POSN[pos]}?`, big:'', bigCls:'',
+      opts: shuffle([ar, ...ds]).map(x => ({h:arOpt(formOf(x, pos)), ok:x === ar})),
+      explain: `${L[ar].he} ${POSN[pos]}: ${arOpt(formOf(ar, pos))}${L[ar].conn ? '' : '. היא לא מתחברת קדימה, אז יש לה רק קו חיבור מימין'}.`};
+  },
+  formToLetter(ar, pool){
+    const pos = L[ar].conn ? pick(['init','mid','fin']) : 'fin';
+    const ds = lettersLike(ar, pool, 2);
+    return {key:ar, prompt:`איזו אות זו? (היא ${POSN[pos]})`, big:formOf(ar, pos), bigCls:'ar',
+      opts: shuffle([ar, ...ds]).map(x => ({h:arOpt(x), ok:x === ar})), explain: `${arOpt(formOf(ar, pos))} היא ${arOpt(ar)} = <b>${L[ar].he}</b> ${POSN[pos]}.`};
+  },
+  dots(ar){
+    const fam = SKEL.find(f => f.slice(1).includes(ar)); if (!fam) return null;
+    const lab = d => d[0] ? `<span class="dots"><span>${'●'.repeat(d[0])}</span>${d[1] === 'u' ? 'למעלה' : 'למטה'}</span>` : '<span class="dots"><span>—</span>בלי נקודות</span>';
+    const mine = DOTS[ar], key = d => d.join(), all = [[0],[1,'u'],[1,'d'],[2,'u'],[2,'d'],[3,'u']];
+    const opts = [mine]; fam.slice(1).forEach(x => { if (!opts.some(o => key(o) === key(DOTS[x]))) opts.push(DOTS[x]); });
+    shuffle(all).forEach(d => { if (opts.length < 3 && !opts.some(o => key(o) === key(d))) opts.push(d); });
+    return {key:ar, prompt:`זה השלד. מה צריך להוסיף כדי שיהיה <b>${L[ar].he}</b>?`, big:fam[0], bigCls:'ar',
+      opts: shuffle(opts).map(d => ({h:lab(d), ok:key(d) === key(mine)})), ocls:'txt',
+      explain: `${arOpt(ar)} = ${L[ar].he}: ${mine[0] ? mine[0] + ' ' + (mine[0] === 1 ? 'נקודה' : 'נקודות') + ' ' + (mine[1] === 'u' ? 'למעלה' : 'למטה') : 'בלי נקודות בכלל'}. ` +
+        'באותה משפחה: ' + fam.slice(1).map(x => `${arOpt(x)} ${L[x].he}`).join(' · ')};
+  }
+};
+const LETTER_QS = ['soundToLetter','letterToSound','wordStart','formPick','formToLetter','dots'];
+
+function vowelQ(pool){
+  const ar = pick(pool), t = rnd(4);
+  if (t === 0) {   // read a syllable
+    const vs = ar === 'ا' ? [0,1,2] : shuffle([0,1,2,3]).slice(0, 3), v = vs[0];
+    return {key:'v' + v, prompt:'איך קוראים?', big:syl(ar, v), bigCls:'ar', opts: shuffle(vs).map(x => ({h:sylHe(ar, x), ok:x === v})),
+      explain: `${arOpt(syl(ar, v))} = <b>${sylHe(ar, v)}</b>. ${VOW[v].name}: ${VOW[v].where} = ${VOW[v].say}.`};
+  }
+  if (t === 1) {   // write a syllable
+    const vs = shuffle(ar === 'ا' ? [0,1,2] : [0,1,2,3]).slice(0, 3), v = vs[0];
+    return {key:'v' + v, prompt:'איך כותבים בערבית?', big:sylHe(ar, v), bigCls:'he', opts: shuffle(vs).map(x => ({h:arOpt(syl(ar, x)), ok:x === v})),
+      explain: `<b>${sylHe(ar, v)}</b> = ${arOpt(syl(ar, v))}. ${VOW[v].name}: ${VOW[v].where}.`};
+  }
+  if (t === 2) {   // name the sign
+    const v = rnd(4), b = ar === 'ا' ? 'ب' : ar;
+    return {key:'v' + v, prompt:'איך קוראים לסימן התנועה כאן?', big:syl(b, v), bigCls:'ar',
+      opts: shuffle([0,1,2,3]).slice(0, 4).map(x => ({h:VOW[x].name, ok:x === v})), ocls:'txt', oc:'c2',
+      explain: `${arOpt(syl(b, v))}: ${VOW[v].where} = <b>${VOW[v].name}</b>, ${VOW[v].say}.`};
+  }
+  // two syllables
+  const p = pool.filter(x => x !== 'ا'), a = pick(p.length ? p : ['ب']), b = pick(p.length ? p : ['ت']), va = rnd(3), vb = rnd(4);
+  const right = sylHe(a, va) + sylHe(b, vb), alts = [];
+  for (let k = 0; k < 20 && alts.length < 2; k++) { const x = rnd(3), y = rnd(4), h = sylHe(a, x) + sylHe(b, y); if (h !== right && !alts.includes(h)) alts.push(h); }
+  return {key:'v' + vb, prompt:'קראו את שתי ההברות:', big:syl(a, va) + syl(b, vb), bigCls:'ar word',
+    opts: shuffle([right, ...alts]).map(h => ({h, ok:h === right})), explain: `${arOpt(syl(a, va) + syl(b, vb))} = <b>${right}</b>`};
+}
+function readWordQ(w, prompt = 'איך קוראים את המילה?'){
+  return {key:w[0], prompt, big:w[0], bigCls:'ar word', sub:w[3],
+    opts: shuffle([w[1], ...w[4]]).map(h => ({h, ok:h === w[1]})), explain: `${arOpt(w[0])} = <b>${w[1]}</b> (${w[2]} ${w[3]})`};
+}
+function longQ(pool){
+  if (Math.random() < .55) return readWordQ(pick(LONGW));
+  const ar = pick(pool.filter(x => x !== 'ا' && x !== 'و' && x !== 'ي')), k = rnd(3);
+  const short = [0,1,2].map(v => ({h:sylHe(ar, v), a:syl(ar, v)})), long = LONGV.map(l => ({h:l.he(ar), a:ar + l.ar}));
+  const right = long[k], alts = shuffle([short[k], ...long.filter((_, i) => i !== k)]).slice(0, 2);
+  return {key:'long' + k, prompt:'קצרה או ארוכה? איך קוראים?', big:right.a, bigCls:'ar',
+    opts: shuffle([right, ...alts]).map(o => ({h:o.h, ok:o === right})),
+    explain: `${arOpt(right.a)} = <b>${right.h}</b>: אחרי התנועה יש ${['ا','ي','و'][k]}, אז התנועה <b>ארוכה</b>. בלעדיה: ${arOpt(short[k].a)} = ${short[k].h}.`};
+}
+const SIGNQ = [
+ {key:'shadda', prompt:'מה עושה השַׁדַּה ( ّ )?', big:'سُكَّر', opts:['מכפילה את האות (כמו דגש חזק)','אומרת שאין תנועה','מוסיפה נ׳ בסוף'], explain:`${arOpt('سُكَّر')} = <b>סֻכַּּר</b> (סוכר). השדה מעל ك מכפילה אותה.`},
+ {key:'sukun', prompt:'מה אומר הסֻכּוּן ( ْ )?', big:'شَمْس', opts:['שאין תנועה אחרי האות','שהאות כפולה','שזאת המילה "ה׳"'], explain:`${arOpt('شَمْس')} = <b>שַׁמְס</b> (שמש). על ם יש סוכון: אין אחריה תנועה, כמו שווא.`},
+ {key:'ta', prompt:'איך נשמעת ة בסוף מילה?', big:'سَمَكَة', opts:['ַה (a), כמו בסוף "סַמַכַּה"','ת חזקה','ן'], explain:`${arOpt('سَمَكَة')} = <b>סַמַכַּה</b> (דג). ة נראית כמו ه עם שתי נקודות, ובסוף מילה נשמעת ַה.`},
+ {key:'al', prompt:'מה זה ال בתחילת המילה?', big:'الْبَيْت', opts:['ה׳ הידיעה: "הבית"','"שלי": "הבית שלי"','רבים: "בתים"'], explain:`${arOpt('الْبَيْت')} = <b>אַלְבַּיְת</b> = הבית. ${arOpt('بَيْت')} (בַּיְת) = בית, ו־ال (אַל) = ה׳ הידיעה.`},
+ {key:'tanwin', prompt:'איך קוראים ـًا בסוף מילה (תַנְוִין)?', big:'شُكْرًا', opts:['אַן','אַא','אִי'], explain:`${arOpt('شُكْرًا')} = <b>שֻׁכְּרַן</b> (תודה). שתי פתחות בסוף = אַן.`},
+ {key:'hamza', prompt:'הַמְזָה (ء) היא…', big:'أَسَد', opts:['עצירה קטנה בגרון, כמו א','נקודה שמכפילה את האות','סימן לרבים'], explain:`${arOpt('أَسَد')} = <b>אַסַד</b> (אריה). ההמזה הקטנה מעל ا = עצירה קצרה בגרון, כמו א.`},
+ {key:'al2', prompt:'איך כותבים "הַיֶּלֶד"?', big:'👦', bigCls:'emo', opts:['الْوَلَد','وَلَدِي','وَلَد'], arOpts:1, explain:`"הילד" = ${arOpt('الْوَلَد')} (אַלְוַלַד). ${arOpt('وَلَد')} = ילד, ${arOpt('وَلَدِي')} = הילד שלי.`},
+ {key:'shadda2', prompt:'באיזו מילה יש שַׁדַּה?', big:'', opts:['جَدَّة','جَمَل','بَيْت'], arOpts:1, explain:`${arOpt('جَدَّة')} = <b>גַ'דַּה</b> (סבתא): השדה מעל د.`},
+ {key:'ta2', prompt:'איזו מילה מסתיימת ב־ة?', big:'', opts:['وَرْدَة','وَلَد','قَمَر'], arOpts:1, explain:`${arOpt('وَرْدَة')} = <b>וַרְדַה</b> (ורד). ة בסוף, נשמעת ַה.`},
+];
+function signQ(){
+  if (Math.random() < .55) { const s = pick(SIGNQ);
+    return {key:s.key, prompt:s.prompt, big:s.big, bigCls:s.bigCls || 'ar word', opts: shuffle(s.opts.map((h, i) => ({h: s.arOpts ? arOpt(h) : h, ok:i === 0}))), ocls: s.arOpts ? 'arw' : 'txt', oc: s.arOpts ? 'c3' : 'c1', explain:s.explain}; }
+  return readWordQ(pick(SIGNW));
+}
+function digitQ(){
+  const t = rnd(4);
+  if (t === 0) { const n = rnd(10), ds = shuffle(DCONF[n]).slice(0, 2);
+    return {key:'d' + n, prompt:'איזה מספר זה?', big:AD[n], bigCls:'ar', opts: shuffle([n, ...ds]).map(x => ({h:String(x), ok:x === n})), ocls:'num', explain:`${arOpt(AD[n])} = <b>${n}</b>`}; }
+  if (t === 1) { const n = rnd(10), ds = shuffle(DCONF[n]).slice(0, 2);
+    return {key:'d' + n, prompt:'איך כותבים בערבית?', big:String(n), bigCls:'num', opts: shuffle([n, ...ds]).map(x => ({h:arOpt(AD[x]), ok:x === n})), explain:`<b>${n}</b> = ${arOpt(AD[n])}`}; }
+  if (t === 2) { const n = 10 + rnd(90), a = String(n), ar = [...a].map(d => AD[d]).join('');
+    const sw = +[...a].reverse().join(''), alt = [...a].map(d => pick(DCONF[d].concat(+d))).join(''), ds = [...new Set([sw, +alt, n + 10 > 99 ? n - 10 : n + 10])].filter(x => x !== n && x >= 10).slice(0, 2);
+    return {key:'d' + a[0], prompt:'איזה מספר כתוב כאן?', big:`<span style="direction:ltr;unicode-bidi:isolate">${ar}</span>`, bigCls:'ar', opts: shuffle([n, ...ds]).map(x => ({h:String(x), ok:x === n})), ocls:'num',
+      explain:`${arOpt(ar)} = <b>${n}</b>. קוראים משמאל לימין, כמו אצלנו.`}; }
+  const n = 1 + rnd(9), ds = shuffle(DCONF[n].filter(x => x)).slice(0, 2);
+  return {key:'d' + n, prompt:'כמה גמלים יש? בחרו את הספרה:', big:'🐪'.repeat(n), bigCls:'emo', opts: shuffle([n, ...ds]).map(x => ({h:arOpt(AD[x]), ok:x === n})), explain:`${n} גמלים = ${arOpt(AD[n])}`};
+}
+const bare = s => s.replace(/[ً-ْٰ]/g, '');
+function wordQ(set, t){
+  const list = WORDS[set], w = pick(list);
+  if (t === 'build' && !w[0].includes(' ') && [...bare(w[0])].length <= 5 && !/[؟]/.test(w[0])) return {build:true, key:w[0], w};
+  if (t === 'meaning' || t === 'build') { const ds = shuffle(list.filter(x => x !== w && x[2] !== w[2])).slice(0, 3);
+    return {key:w[0], prompt:'מה פירוש המילה?', big:w[0], bigCls:'ar word', hint:w[1], opts: shuffle([w, ...ds]).map(x => ({h:`${x[3]} ${x[2]}`, ok:x === w})), ocls:'txt', oc:'c2',
+      explain:`${arOpt(w[0])} = <b>${w[1]}</b> = ${w[2]} ${w[3]}`}; }
+  const ds = shuffle(list.filter(x => x !== w && x[2] !== w[2])).slice(0, 2);
+  return {key:w[0], prompt:'איך אומרים בערבית?', big:`${w[3]} ${w[2]}`, bigCls:'he', opts: shuffle([w, ...ds]).map(x => ({h:arOpt(x[0]), ok:x === w})), ocls:'arw', oc:'c1',
+    explain:`${w[2]} = ${arOpt(w[0])} = <b>${w[1]}</b>`};
+}
+
+/* make n questions for station i */
+function make(i, n){
+  const s = STATIONS[i], pool = lettersUpTo(Math.max(i, 0)), out = [];
+  if (s.kind === 'letters') {
+    const ls = s.letters, typesFor = (ar, not) => LETTER_QS.filter(x => x !== not && (x !== 'dots' || SKEL.some(f => f.slice(1).includes(ar))));
+    if (n < ls.length) { for (let k = 0; k < n; k++) { const ar = pick(ls); out.push(Q[pick(typesFor(ar))](ar, pool)); } return out; }
+    /* first meet every letter once (sound to letter, letter to sound), then mix all kinds of questions */
+    let last = '';
+    for (let k = 0; out.length < n && k < 60; k++) {
+      const ar = ls[k % ls.length], ty = k < ls.length ? (k % 2 ? 'letterToSound' : 'soundToLetter') : pick(typesFor(ar, last));
+      const q = Q[ty](ar, pool); if (q) { out.push(q); last = ty; }
+    }
+    return [...out.slice(0, ls.length), ...shuffle(out.slice(ls.length))];
+  }
+  if (s.kind === 'vowels') { const vp = lettersUpTo(i).length ? lettersUpTo(i) : ['ا','ب','ت','ث']; for (let k = 0; k < n; k++) out.push(vowelQ(vp)); return out; }
+  if (s.kind === 'long') { for (let k = 0; k < n; k++) out.push(longQ(lettersUpTo(i))); return out; }
+  if (s.kind === 'signs') { const used = new Set(); for (let k = 0; out.length < n && k < 40; k++) { const q = signQ(); if (!used.has(q.key)) { used.add(q.key); out.push(q); } } return out; }
+  if (s.kind === 'digits') { for (let k = 0; k < n; k++) out.push(digitQ()); return out; }
+  if (s.kind === 'words') { const plan = shuffle(['meaning','meaning','meaning','say','say','say','build','build','build','meaning']);
+    const used = new Set(); for (let k = 0; out.length < n && k < 60; k++) { const q = wordQ(s.set, plan[out.length % plan.length]); if (!used.has(q.key + q.build)) { used.add(q.key + q.build); out.push(q); } } return out; }
+  if (s.kind === 'final') { for (let k = 0; k < n; k++) out.push(make(rnd(STATIONS.length - 1), 1)[0]); return out; }
+  return out;
+}
+function makeRound(i){
+  const s = STATIONS[i];
+  if (s.kind === 'final') return make(i, 15);
+  const qs = make(i, 10), earlier = STATIONS.slice(0, i).filter(x => stars[x.i]);
+  if (earlier.length) for (let k = 0; k < 3; k++) { const q = make(pick(earlier).i, 1)[0]; if (q) { q.review = true; qs.splice(4 + k * 2, 1, q); } }
+  return qs;
+}
+
+/* ================================= screens ================================= */
+const app = $('#app');
+let cur = null;   // current round
+
+function showHome(){
+  app.innerHTML = `<div class="hero">${camel(170, 'أ')}<h1>שיירת האותיות<small>ערבית לכיתה ז׳, מההתחלה</small></h1><div class="arline ar">أ ب ت ث ج ح خ</div></div>
+   <div class="card"><p class="lead">מצטרפים לשיירה של <b>ג׳מיל הגמל</b> ועוברים <b>15 תחנות</b> במדבר: כל ה<b>אותיות</b> וצורותיהן, ה<b>תנועות</b>, סימני הכתב, ה<b>ספרות</b> הערביות ומילים ראשונות לשיחה.</p>
+   <ul class="facts"><li>📖 בכל תחנה: קודם הסבר קצר, ואז 10 שאלות.</li><li>⭐ על כל תחנה מקבלים עד 3 כוכבים וגמל חדש לשיירה.</li><li>🔁 מה שכבר למדתם חוזר מדי פעם, כדי שלא יישכח.</li></ul>
+   <button class="big-btn" id="go">${Object.keys(stars).length ? 'ממשיכים במסע ←' : 'יַאללה, יוצאים לדרך! ←'}</button></div>`;
+  $('#go').onclick = () => { sfx.tap(); showMap(); };
+}
+
+function showMap(){
+  const nx = nextStation();
+  app.innerHTML = `<div class="maphead"><h2>מפת המסע</h2><p>${Object.keys(stars).length} מתוך ${STATIONS.length} תחנות</p></div>
+   <div class="caravan" aria-label="השיירה שלכם">${caravanLine()}</div>
+   <div class="map" id="map"><svg class="trail" id="trail"></svg>${STATIONS.map(s => {
+     const st = stars[s.i] || 0;
+     return `<button class="stop${st ? ' done' : ''}${s.i === nx ? ' next' : ''}${s.kind === 'final' ? ' boss' : ''}" data-i="${s.i}">
+       ${s.i === nx ? `<span class="here">${camel(54, '★')}</span>` : ''}
+       <span class="oasis">${/[؀-ۿ]/.test(s.icon) ? `<span class="ar">${s.icon}</span>` : s.icon}</span>
+       <span class="t"><b>${s.i + 1}. ${s.title}</b><span>${s.kind === 'letters' ? s.letters.map(x => L[x].he).join(' · ') : {vowels:'פַתְחַה, כַּסְרַה, צַ׳מַּה, סֻכּוּן', long:'אַא, ִי, וּ', signs:'שַׁדַּה, ة, ال, תַנְוִין, הַמְזָה', digits:'٠ עד ٩', words:'מילים ראשונות', final:'חזרה על הכול'}[s.kind]}</span></span>
+       <span class="st">${st ? '★'.repeat(st) + `<i>${'★'.repeat(3 - st)}</i>` : ''}</span></button>`; }).join('')}</div>`;
+  app.querySelectorAll('.stop').forEach(b => b.onclick = () => { sfx.tap(); startStation(+b.dataset.i); });
+  requestAnimationFrame(drawTrail);
+  const nb = app.querySelector('.stop.next'); if (nb && nx > 1) nb.scrollIntoView({block:'center'});
+}
+function drawTrail(){
+  const m = $('#map'), t = $('#trail'); if (!m || !t) return;
+  const r0 = m.getBoundingClientRect(), pts = [...m.querySelectorAll('.oasis')].map(o => { const r = o.getBoundingClientRect(); return [r.left - r0.left + r.width / 2, r.top - r0.top + r.height / 2]; });
+  let d = ''; pts.forEach((p, i) => { if (!i) d = `M${p[0]} ${p[1]}`; else { const q = pts[i - 1], my = (q[1] + p[1]) / 2; d += ` C${q[0]} ${my} ${p[0]} ${my} ${p[0]} ${p[1]}`; } });
+  t.innerHTML = `<path d="${d}" fill="none" stroke="#FFF8E9" stroke-opacity=".75" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+}
+addEventListener('resize', () => requestAnimationFrame(drawTrail));
+
+function startStation(i){
+  const s = STATIONS[i];
+  if (s.kind === 'final') return startRound(i);
+  const pages = s.kind === 'letters' ? [...(s.intro ? INTRO[s.intro] : []), ...s.letters.map(letterCard)]
+    : s.kind === 'words' ? INTRO.words(s) : INTRO[s.kind];
+  showLearn(i, pages, 0);
+}
+function showLearn(i, pages, p){
+  const s = STATIONS[i], last = p === pages.length - 1;
+  app.innerHTML = `<div class="screen-h"><button class="back" id="bk">→ למפה</button><h2>${s.i + 1}. ${s.title}</h2></div>
+   <div class="card">${pages[p]}
+   ${pages.length > 1 ? `<div class="dotsbar">${pages.map((_, k) => `<i class="${k === p ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+   <div class="lnav">${p ? '<button class="big-btn ghost" id="prev">הקודם</button>' : ''}<button class="big-btn ${last ? 'gold' : ''}" id="next">${last ? 'יַאללה, לתרגול! ←' : 'הבא ←'}</button></div>
+   ${!last && seen[i] ? '<button class="hintb" id="skip" style="display:block;margin:12px auto 0">כבר למדתי, ישר לתרגול</button>' : ''}</div>`;
+  $('#bk').onclick = showMap;
+  $('#next').onclick = () => { sfx.tap(); if (last) { seen[i] = 1; save(); startRound(i); } else showLearn(i, pages, p + 1); };
+  if (p) $('#prev').onclick = () => showLearn(i, pages, p - 1);
+  if ($('#skip')) $('#skip').onclick = () => startRound(i);
+  scrollTo(0, 0);
+}
+
+function startRound(i){
+  cur = {i, qs: makeRound(i), k:0, mistakes:0, results:[]};
+  cur.total = cur.qs.length; showQ();
+}
+function stepsBar(){
+  return `<div class="steps" aria-label="שאלה ${Math.min(cur.k + 1, cur.total)} מתוך ${cur.total}">${Array.from({length:cur.total}, (_, k) => `<i class="${k < cur.results.length ? 'ok' : k === cur.results.length ? 'now' : ''}"></i>`).join('')}</div>`;
+}
+function showQ(){
+  if (cur.k >= cur.qs.length) return finish();
+  const q = cur.qs[cur.k], s = STATIONS[cur.i];
+  if (q.build) return showBuild(q);
+  const oc = q.oc || (q.opts.length === 4 ? 'c2' : q.ocls === 'txt' ? 'c1' : 'c3');
+  app.innerHTML = `<div class="screen-h"><button class="back" id="bk">→ למפה</button><h2>${s.i + 1}. ${s.title}</h2></div>${stepsBar()}
+   <div class="card q">${q.review ? '<div class="sub" style="margin:-4px 0 4px">🔁 חזרה</div>' : ''}${q.retry ? '<div class="sub" style="margin:-4px 0 4px">🔄 עוד ניסיון</div>' : ''}
+   <p class="prompt">${q.prompt}</p>${q.big ? `<div class="bigv ${q.bigCls}">${q.big}</div>` : ''}${q.sub ? `<div class="sub">${q.sub}</div>` : ''}
+   ${q.hint ? '<button class="hintb" id="hint">💡 איך קוראים?</button>' : ''}
+   <div class="opts ${oc}">${q.opts.map((o, k) => `<button class="opt ${q.ocls || ''}" data-k="${k}">${o.h}</button>`).join('')}</div><div id="fb"></div></div>`;
+  $('#bk').onclick = () => { if (confirm('לצאת מהתחנה? ההתקדמות בתחנה הזאת לא תישמר.')) showMap(); };
+  if (q.hint) $('#hint').onclick = e => { e.target.outerHTML = `<div class="sub" style="font-size:20px;font-weight:700;color:var(--teal2)">${q.hint}</div>`; };
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(q, +b.dataset.k));
+}
+function answer(q, k){
+  const btns = [...app.querySelectorAll('.opt')]; btns.forEach(b => b.disabled = true);
+  const ok = q.opts[k].ok;
+  btns[k].classList.add(ok ? 'ok' : 'bad'); btns[q.opts.findIndex(o => o.ok)].classList.add('ok');
+  if (ok) { sfx.good(); cur.results.push(1);
+    $('#fb').innerHTML = `<div class="fb good">${pick(['מְמְתַאז! (מצוין) ⭐','בְּרַאבוֹ! 👏','צודקים! ✨','יופי! 🐪','שַׁאטֵר! (חכם) 💪'])}</div>`;
+    setTimeout(() => { cur.k++; showQ(); }, 750);
+  } else { sfx.bad(); if (!q.retry) { cur.mistakes++; miss[q.key] = (miss[q.key] || 0) + 1; save(); cur.qs.push(Object.assign({}, q, {retry:true, review:false, opts:shuffle(q.opts)})); }
+    else cur.results.push(0);
+    $('#fb').innerHTML = `<div class="fb bad">${q.explain}<button class="big-btn" id="got" style="margin-top:10px">הבנתי ←</button></div>`;
+    $('#got').onclick = () => { cur.k++; showQ(); };
+    $('#got').scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+}
+function showBuild(q){
+  const s = STATIONS[cur.i], w = q.w, target = [...bare(w[0])];
+  const seed = target.map(x => x.replace(/[أإآ]/, 'ا')).filter(x => L[x]).pop() || 'ب';
+  const decoys = lettersLike(seed, ABC.filter(x => !target.includes(x)), 2).filter(x => !target.includes(x));
+  const tiles = shuffle([...target, ...decoys]); let built = [];
+  app.innerHTML = `<div class="screen-h"><button class="back" id="bk">→ למפה</button><h2>${s.i + 1}. ${s.title}</h2></div>${stepsBar()}
+   <div class="card q">${q.retry ? '<div class="sub" style="margin:-4px 0 4px">🔄 עוד ניסיון</div>' : ''}<p class="prompt">בנו את המילה מהאותיות:</p>
+   <div class="bigv emo" style="font-size:40px">${w[3]}</div><div class="sub"><b style="color:var(--ink);font-size:20px">${w[1]}</b> · ${w[2]}</div>
+   <div class="built empty" id="built"></div><div class="tiles">${tiles.map((t, k) => `<button class="tile" data-k="${k}">${t}</button>`).join('')}</div>
+   <div class="brow"><button class="big-btn ghost" id="undo">⌫ מחיקה</button></div><div id="fb"></div>
+   <p class="sub" style="font-size:13px;margin-top:10px">שימו לב: האותיות מתחברות לבד ומשנות צורה!</p></div>`;
+  $('#bk').onclick = () => { if (confirm('לצאת מהתחנה? ההתקדמות בתחנה הזאת לא תישמר.')) showMap(); };
+  const render = () => { const b = $('#built'); b.textContent = built.map(k => tiles[k]).join(''); b.classList.toggle('empty', !built.length);
+    app.querySelectorAll('.tile').forEach(t => t.disabled = built.includes(+t.dataset.k)); };
+  app.querySelectorAll('.tile').forEach(t => t.onclick = () => { sfx.tap(); built.push(+t.dataset.k); render();
+    if (built.length === target.length) {
+      const ok = built.map(k => tiles[k]).join('') === target.join('');
+      app.querySelectorAll('.tile,#undo').forEach(x => x.disabled = true);
+      if (ok) { sfx.good(); cur.results.push(1); $('#fb').innerHTML = `<div class="fb good">${arOpt(w[0])} = <b>${w[1]}</b> ✨ מצוין!</div>`; setTimeout(() => { cur.k++; showQ(); }, 1300); }
+      else { sfx.bad(); if (!q.retry) { cur.mistakes++; miss[q.key] = (miss[q.key] || 0) + 1; save(); cur.qs.push(Object.assign({}, q, {retry:true})); } else cur.results.push(0);
+        $('#fb').innerHTML = `<div class="fb bad">כמעט! ${w[2]} = ${arOpt(w[0])} (${w[1]}).<br>האותיות לפי הסדר, מימין לשמאל: ${target.map(arOpt).join(' · ')}<button class="big-btn" id="got" style="margin-top:10px">הבנתי ←</button></div>`;
+        $('#got').onclick = () => { cur.k++; showQ(); }; }
+    } });
+  $('#undo').onclick = () => { built.pop(); render(); };
+}
+function finish(){
+  const s = STATIONS[cur.i], m = cur.mistakes, st = m === 0 ? 3 : m <= 2 ? 2 : 1, first = !stars[s.i];
+  stars[s.i] = Math.max(stars[s.i] || 0, st); save(); sfx.win();
+  confetti(s.kind === 'letters' ? s.letters : s.kind === 'digits' ? [...AD] : ['★','✦','أ','ب','ت']);
+  const nx = STATIONS[s.i + 1];
+  app.innerHTML = `<div class="card done">${camel(150, s.kind === 'letters' ? s.letters[0] : '★')}
+    <h2>${s.kind === 'final' ? 'סיימתם את כל המסע! 🏆' : 'התחנה הושלמה!'}</h2>
+    <div class="bigstars">${'★'.repeat(st)}<i>${'★'.repeat(3 - st)}</i></div>
+    <p class="lead">${m === 0 ? 'בלי אף טעות! מְמְתַאז!' : m <= 2 ? `רק ${m === 1 ? 'טעות אחת' : 'שתי טעויות'}. כל הכבוד!` : `${m} טעויות, ותיקנתם את כולן. אפשר לנסות שוב בשביל 3 כוכבים.`}</p>
+    ${s.kind === 'letters' ? `<p class="lead" style="margin-top:8px">אותיות חדשות בתרמיל:</p><div class="gained">${s.letters.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+    ${first && s.kind !== 'final' ? '<p class="lead">🐪 גמל חדש הצטרף לשיירה!</p>' : ''}
+    ${nx ? `<button class="big-btn" id="nx">לתחנה הבאה: ${nx.title} ←</button>` : ''}
+    <div class="row2"><button class="big-btn ghost" id="again">שוב</button><button class="big-btn ghost" id="map">למפה</button></div></div>`;
+  if (nx) $('#nx').onclick = () => startStation(nx.i);
+  $('#again').onclick = () => startRound(s.i); $('#map').onclick = showMap;
+  scrollTo(0, 0);
+}
+
+/* ---------- the letter board ---------- */
+function showBoard(){
+  const got = learned(), M = $('#modal');
+  M.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:20px">לוח האותיות</b><button class="back" style="color:var(--ink);border-color:#E0CDA4" id="cl">סגירה ✕</button></div>
+    <p style="margin:0 0 10px;font-size:14px;color:var(--ink2)">אותיות שכבר אספתם צבועות. לחצו על אות כדי לראות את כל הצורות שלה.</p>
+    <div class="board">${ABC.map(a => `<button class="bl${got.has(a) ? '' : ' off'}" data-a="${a}"><span class="ar">${a}</span><small>${L[a].he}</small></button>`).join('')}</div>
+    <div class="digits">${[...AD].map((d, n) => `<div><span class="ar">${d}</span><small>${n}</small></div>`).join('')}</div></div>`;
+  M.hidden = false;
+  $('#cl').onclick = () => M.hidden = true;
+  M.onclick = e => { if (e.target === M) M.hidden = true; };
+  M.querySelectorAll('.bl').forEach(b => b.onclick = () => { M.innerHTML = `<div class="card">${letterCard(b.dataset.a)}<button class="big-btn ghost" id="bb">חזרה ללוח</button></div>`; $('#bb').onclick = showBoard; });
+}
+$('#boardBtn').onclick = () => { sfx.tap(); showBoard(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').hidden = true; });
+
+showHome();
+</script>
+</body>
+</html>
