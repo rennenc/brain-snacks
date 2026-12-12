@@ -50,6 +50,29 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 - **End of run:** score, right answers, longest streak, stars, and up to five questions to
   review.
 
+## Kochavon's moods
+
+Kochavon's face and body react to what happens in the run (`heroMood()` picks the mood, `drawFace()` draws it).
+The first mood that fits wins, in this order:
+
+| Mood | When | Look |
+|---|---|---|
+| dizzy | no hearts left | X eyes, open mouth, stars circling |
+| ouch | bumped an obstacle | > < eyes, gritted teeth, little stars |
+| sad | about 2 s after a wrong answer | droopy eyes, worried brows, frown, a tear; slumps and tilts |
+| love | about 1.5 s after earning a heart | heart eyes, hearts floating up, sways |
+| cool | rainbow mode | sunglasses and a smirk |
+| proud | right answer with a streak of 5+ | ^ ^ eyes, big smile, raised brows, sparkles circling; puffs up |
+| happy | right answer | ^ ^ eyes, open smile, sparkles; puffs up |
+| whee | in the air (jump) | wide eyes, raised brows, "o" mouth |
+| squint | ducking | > < eyes, flat mouth |
+| yum | just picked up a star | a smile with the tongue out |
+| worried | only 1 heart left | shifty eyes, wobbly brows and mouth, a sweat drop; trembles |
+| focus | a gate is about 1.4 s away | determined brows, eyes up on the question, tongue out a little |
+| idle | otherwise | the usual friendly face, blinking |
+
+Cheeks get rosier when happy and paler when sad or worried.
+
 ## Settings (saved in the browser)
 
 | Setting | Choices |
