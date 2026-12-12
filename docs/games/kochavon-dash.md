@@ -40,7 +40,7 @@ Play: https://brainsnacks.pages.dev/games/kochavon-dash/ · Code: [`site/games/k
 
   Every row leaves at least one lane free. Within a level the speed also creeps up 1.5% per right
   answer. Spelling words get harder at levels 4 and 7 (see "Correct spelling" below).
-- **Extra hearts:** every 1,000 points is an extra heart, up to 5. During the run a faded heart after the hearts fills up
+- **Extra hearts:** every 1,000 points is an extra heart, up to 5. During the run the next heart slot (right after the full hearts) fills up
   with the points, and a small label under it says how many are left ("עוד 340 ללב"); it pulses in the last 150. A new
   heart pops in with a "❤️ לב נוסף!" toast. At 5 hearts the faded heart and the label go away.
 - **Rainbow mode (🌈 מצב קשת):** 10 right answers in a row (and every 10 after) turn Kochavon into

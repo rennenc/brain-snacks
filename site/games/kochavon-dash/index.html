@@ -1838,8 +1838,13 @@ function startRainbow(){
 function hud(){
   $('scoreN').textContent = score;
   const popNow = performance.now() - heartPop < 900, left = nextHeartAt - score;
-  $('hearts').innerHTML = Array.from({length:Math.max(3, hearts)}, (_, i) => '<span class="' + (i < hearts ? (popNow && i === hearts - 1 ? 'pop' : '') : 'lost') + '">♥</span>').join('') +
-    (hearts < MAX_HEARTS ? '<span class="nh" style="--p:' + Math.max(0, Math.round(100 - left / 10)) + '%">♥</span><em class="nhc' + (left <= 150 ? ' near' : '') + '">עוד ' + left + ' ללב</em>' : '');
+  /* full hearts, then the heart being earned in the very next slot, then any empty slots up to 3 */
+  const more = hearts < MAX_HEARTS;
+  $('hearts').innerHTML = Array.from({length:Math.max(3, hearts + (more ? 1 : 0))}, (_, i) =>
+      i < hearts ? '<span class="' + (popNow && i === hearts - 1 ? 'pop' : '') + '">♥</span>'
+      : more && i === hearts ? '<span class="nh" style="--p:' + Math.max(0, Math.round(100 - left / 10)) + '%">♥</span>'
+      : '<span class="lost">♥</span>').join('') +
+    (more ? '<em class="nhc' + (left <= 150 ? ' near' : '') + '">עוד ' + left + ' ללב</em>' : '');
   $('hearts').setAttribute('aria-label', hearts + ' לבבות' + (hearts < MAX_HEARTS ? ', עוד ' + left + ' נקודות ללב הבא' : ''));
   const cb = $('combo');
   cb.classList.toggle('rb', rainbow > 0);
