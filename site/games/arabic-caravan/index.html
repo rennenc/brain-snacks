@@ -176,6 +176,10 @@ button{font-family:var(--ui);cursor:pointer;border:0;color:inherit;-webkit-tap-h
 .confetti i{position:absolute;top:-30px;font-style:normal;font-family:var(--ar);font-size:26px;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#FFF3DA;padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.say{background:var(--teal);color:#fff;border-radius:50%;width:38px;height:38px;font-size:18px;display:inline-grid;place-items:center;vertical-align:middle;box-shadow:0 3px 0 var(--teal2);margin-inline:6px;flex:none}
+.say.ping{animation:ping .5s}
+@keyframes ping{50%{transform:scale(1.2)}}
+.wrow{grid-template-columns:44px 1fr auto auto}
 @media (max-width:360px){.lc .glyph{font-size:100px}.forms .ar{font-size:32px}.opt .ar{font-size:38px}.q .bigv.ar{font-size:72px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -245,6 +249,11 @@ const L = {}, ABC = [];
  ['و','וַאו','ו',0,'כמו <b>w</b>. היא גם התנועה הארוכה <b>וּ</b>. <b>לא מתחברת</b> לאות שאחריה.','وَرْدَة','וַרְדַה','ורד','🌹'],
  ['ي','יַא','י',1,'כמו <b>י</b>. היא גם התנועה הארוכה <b>ִי</b>. <b>שתי נקודות למטה</b>.','يَد','יַד','יד','✋'],
 ].forEach(([ar, name, he, conn, tip, w, wh, wm, we]) => { L[ar] = {ar, name, he, conn:!!conn, tip, w, wh, wm, we}; ABC.push(ar); });
+
+/* the letters' Arabic names and the digits' names, as the recorded voice says them */
+const NAMES = {'ا':'أَلِف','ب':'بَاء','ت':'تَاء','ث':'ثَاء','ج':'جِيم','ح':'حَاء','خ':'خَاء','د':'دَال','ذ':'ذَال','ر':'رَاء','ز':'زَاي','س':'سِين','ش':'شِين',
+  'ص':'صَاد','ض':'ضَاد','ط':'طَاء','ظ':'ظَاء','ع':'عَيْن','غ':'غَيْن','ف':'فَاء','ق':'قَاف','ك':'كَاف','ل':'لَام','م':'مِيم','ن':'نُون','ه':'هَاء','و':'وَاو','ي':'يَاء'};
+const DNAME = ['صِفْر','وَاحِد','اِثْنَان','ثَلَاثَة','أَرْبَعَة','خَمْسَة','سِتَّة','سَبْعَة','ثَمَانِيَة','تِسْعَة'];
 
 /* dots: how many, and above (u) or below (d) */
 const DOTS = {'ب':[1,'d'],'ت':[2,'u'],'ث':[3,'u'],'ج':[1,'d'],'ح':[0],'خ':[1,'u'],'د':[0],'ذ':[1,'u'],'ر':[0],'ز':[1,'u'],'س':[0],'ش':[3,'u'],
@@ -333,6 +342,14 @@ const sfx = {
   tap(){ ac(); tone(520, 0, .06, 'sine', .08); },
   win(){ ac(); [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .12, .3, 'triangle', .12)); }
 };
+/* recorded Arabic voice (tools/voice-lines.json → voice/*.mp3). Clips are found by their Arabic text;
+   a missing clip just means no speaker button and silence. */
+const VOICE = {}; let voiceNow = null;
+fetch('voice/manifest.json').then(r => r.ok ? r.json() : null).then(m => { if (m) for (const f of Object.values(m.files || {})) VOICE[f.text] = f.file; }).catch(() => {});
+function say(text){ if (!sound || !text || !VOICE[text]) return; try { if (voiceNow) voiceNow.pause(); voiceNow = new Audio('voice/' + VOICE[text]); voiceNow.play().catch(() => {}); } catch(e){} }
+const spk = (text, auto) => VOICE[text] ? `<button class="say" data-say="${esc(text)}"${auto ? ' data-auto="1"' : ''} aria-label="השמעה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>` : '';
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); ac(); say(b.dataset.say); b.classList.remove('ping'); void b.offsetWidth; b.classList.add('ping'); } }, true);
+const autoSay = () => { const a = app.querySelector('[data-auto]'); if (a) say(a.dataset.say); };
 function sfxUi(){ const b = $('#sfxBtn'); b.textContent = sound ? '🔊' : '🔇'; b.setAttribute('aria-label', sound ? 'השתקת צלילים' : 'הפעלת צלילים'); }
 $('#sfxBtn').onclick = () => { sound = !sound; store.set('sound', sound); sfxUi(); ac(); };
 sfxUi();
@@ -369,10 +386,10 @@ function formsHtml(ar){
 function letterCard(ar){
   const t = L[ar];
   return `<div class="lc"><div class="glyph">${ar}</div>
-   <div class="nm">${t.name}<span class="eq">${t.he}</span></div>
+   <div class="nm">${t.name}<span class="eq">${t.he}</span>${spk(NAMES[ar], 1)}</div>
    <p class="tip">${t.tip}</p>${formsHtml(ar)}
    ${t.conn ? '' : '<p class="tip" style="font-size:14px;margin-top:6px">היא לא מתחברת קדימה, ולכן יש לה רק 2 צורות.</p>'}
-   <div class="ex"><span class="em">${t.we}</span><span class="ar">${t.w}</span><span class="he"><b>${t.wh}</b>${t.wm}</span></div></div>`;
+   <div class="ex"><span class="em">${t.we}</span><span class="ar">${t.w}</span><span class="he"><b>${t.wh}</b>${t.wm}</span>${spk(t.w)}</div></div>`;
 }
 
 /* ---------- intro pages ---------- */
@@ -414,7 +431,7 @@ const INTRO = {
    <p>⚠️ <b>מלכודות:</b> ה<b>אפס</b> הוא נקודה ٠, וה<b>חמש</b> הוא עיגול ٥. ה<b>שבע</b> ٧ הוא V, וה<b>שמונה</b> ٨ הוא V הפוך.</p>
    <p>🤯 <b>הפתעה:</b> המילים נכתבות מימין לשמאל, אבל מספרים כותבים <b>משמאל לימין</b>, בדיוק כמו אצלנו: ١٢ = 12.</p></div>`],
  words: s => [`<div class="intro"><h3>${s.title}</h3><p>קראו את המילים. אפשר לחזור לרשימה הזאת מתי שרוצים${s.set === 'greet' ? '. מילים עם תגית <span class="spk">מדוברת</span> הן מהערבית המדוברת, שמדברים ברחוב' : ''}.</p>
-   <div class="wlist">${WORDS[s.set].map(w => `<div class="wrow"><span class="em">${w[3]}</span><span class="he"><b>${w[1]} ${w[5] ? '<span class="spk">מדוברת</span>' : ''}</b>${w[2]}</span><span class="ar">${w[0]}</span></div>`).join('')}</div>
+   <div class="wlist">${WORDS[s.set].map(w => `<div class="wrow"><span class="em">${w[3]}</span><span class="he"><b>${w[1]} ${w[5] ? '<span class="spk">מדוברת</span>' : ''}</b>${w[2]}</span><span class="ar">${w[0]}</span>${spk(w[0]) || '<span></span>'}</div>`).join('')}</div>
    ${s.set === 'family' ? '<p style="font-size:15px;margin-top:10px">💡 <b>ي בסוף = שלי:</b> أُمّ (אֻם) = אמא, أُمِّي (אֻמִּי) = אמא שלי. כמו בעברית: "אִמי"!</p>' : ''}</div>`]
 };
 
@@ -434,32 +451,32 @@ const explainLetter = ar => `${arOpt(ar)} = <b>${L[ar].he}</b> (${L[ar].name}). 
 const Q = {
   soundToLetter(ar, pool){
     const ds = lettersLike(ar, pool, 2, Math.random() < .5 ? LOOK : SOUND);
-    return {key:ar, prompt:'איזו אות עושה את הצליל הזה?', big:L[ar].he, bigCls:'he', sub:'שם האות: ' + L[ar].name,
+    return {key:ar, sayFirst:NAMES[ar], prompt:'איזו אות עושה את הצליל הזה?', big:L[ar].he, bigCls:'he', sub:'שם האות: ' + L[ar].name,
       opts: shuffle([ar, ...ds]).map(x => ({h:arOpt(x), ok:x === ar})), explain: explainLetter(ar)};
   },
   letterToSound(ar, pool){
     const pos = L[ar].conn && Math.random() < .45 ? pick(['init','mid','fin']) : 'iso';
     const ds = lettersLike(ar, pool, 2);
-    return {key:ar, prompt: pos === 'iso' ? 'איזה צליל עושה האות?' : 'איזה צליל עושה האות? (היא ' + POSN[pos] + ')', big:formOf(ar, pos), bigCls:'ar',
+    return {key:ar, say:NAMES[ar], prompt: pos === 'iso' ? 'איזה צליל עושה האות?' : 'איזה צליל עושה האות? (היא ' + POSN[pos] + ')', big:formOf(ar, pos), bigCls:'ar',
       opts: shuffle([ar, ...ds]).map(x => ({h:L[x].he, ok:x === ar})), explain: explainLetter(ar) + (pos === 'iso' ? '' : `<br>${POSN[pos]} היא נראית כך: ${arOpt(formOf(ar, pos))}`)};
   },
   wordStart(ar, pool){
     const t = L[ar], ds = lettersLike(ar, pool, 2);
-    return {key:ar, prompt:'באיזו אות מתחילה המילה?', big:t.w, bigCls:'ar word', sub:`${t.we} ${t.wm}`,
+    return {key:ar, say:t.w, prompt:'באיזו אות מתחילה המילה?', big:t.w, bigCls:'ar word', sub:`${t.we} ${t.wm}`,
       opts: shuffle([ar, ...ds]).map(x => ({h:arOpt(x), ok:x === ar})),
       explain: `${arOpt(t.w)} = <b>${t.wh}</b> (${t.wm}). היא מתחילה ב־${arOpt(ar)} (${t.he})${ar === 'ا' ? ', עם הַמְזָה קטנה מעליה: أ' : ''}.`};
   },
   formPick(ar, pool){
     const pos = L[ar].conn ? pick(['init','mid','mid','fin']) : 'fin';
     const ds = lettersLike(ar, pool, 2).filter(x => formOf(x, pos) !== formOf(ar, pos));
-    return {key:ar, prompt:`איך נראית <b>${L[ar].he}</b> (${arOpt(ar)}) ${POSN[pos]}?`, big:'', bigCls:'',
+    return {key:ar, say:NAMES[ar], prompt:`איך נראית <b>${L[ar].he}</b> (${arOpt(ar)}) ${POSN[pos]}?`, big:'', bigCls:'',
       opts: shuffle([ar, ...ds]).map(x => ({h:arOpt(formOf(x, pos)), ok:x === ar})),
       explain: `${L[ar].he} ${POSN[pos]}: ${arOpt(formOf(ar, pos))}${L[ar].conn ? '' : '. היא לא מתחברת קדימה, אז יש לה רק קו חיבור מימין'}.`};
   },
   formToLetter(ar, pool){
     const pos = L[ar].conn ? pick(['init','mid','fin']) : 'fin';
     const ds = lettersLike(ar, pool, 2);
-    return {key:ar, prompt:`איזו אות זו? (היא ${POSN[pos]})`, big:formOf(ar, pos), bigCls:'ar',
+    return {key:ar, say:NAMES[ar], prompt:`איזו אות זו? (היא ${POSN[pos]})`, big:formOf(ar, pos), bigCls:'ar',
       opts: shuffle([ar, ...ds]).map(x => ({h:arOpt(x), ok:x === ar})), explain: `${arOpt(formOf(ar, pos))} היא ${arOpt(ar)} = <b>${L[ar].he}</b> ${POSN[pos]}.`};
   },
   dots(ar){
@@ -468,7 +485,7 @@ const Q = {
     const mine = DOTS[ar], key = d => d.join(), all = [[0],[1,'u'],[1,'d'],[2,'u'],[2,'d'],[3,'u']];
     const opts = [mine]; fam.slice(1).forEach(x => { if (!opts.some(o => key(o) === key(DOTS[x]))) opts.push(DOTS[x]); });
     shuffle(all).forEach(d => { if (opts.length < 3 && !opts.some(o => key(o) === key(d))) opts.push(d); });
-    return {key:ar, prompt:`זה השלד. מה צריך להוסיף כדי שיהיה <b>${L[ar].he}</b>?`, big:fam[0], bigCls:'ar',
+    return {key:ar, say:NAMES[ar], prompt:`זה השלד. מה צריך להוסיף כדי שיהיה <b>${L[ar].he}</b>?`, big:fam[0], bigCls:'ar',
       opts: shuffle(opts).map(d => ({h:lab(d), ok:key(d) === key(mine)})), ocls:'txt',
       explain: `${arOpt(ar)} = ${L[ar].he}: ${mine[0] ? mine[0] + ' ' + (mine[0] === 1 ? 'נקודה' : 'נקודות') + ' ' + (mine[1] === 'u' ? 'למעלה' : 'למטה') : 'בלי נקודות בכלל'}. ` +
         'באותה משפחה: ' + fam.slice(1).map(x => `${arOpt(x)} ${L[x].he}`).join(' · ')};
@@ -502,7 +519,7 @@ function vowelQ(pool){
     opts: shuffle([right, ...alts]).map(h => ({h, ok:h === right})), explain: `${arOpt(syl(a, va) + syl(b, vb))} = <b>${right}</b>`};
 }
 function readWordQ(w, prompt = 'איך קוראים את המילה?'){
-  return {key:w[0], prompt, big:w[0], bigCls:'ar word', sub:w[3],
+  return {key:w[0], say:w[0], prompt, big:w[0], bigCls:'ar word', sub:w[3],
     opts: shuffle([w[1], ...w[4]]).map(h => ({h, ok:h === w[1]})), explain: `${arOpt(w[0])} = <b>${w[1]}</b> (${w[2]} ${w[3]})`};
 }
 function longQ(pool){
@@ -527,31 +544,31 @@ const SIGNQ = [
 ];
 function signQ(){
   if (Math.random() < .55) { const s = pick(SIGNQ);
-    return {key:s.key, prompt:s.prompt, big:s.big, bigCls:s.bigCls || 'ar word', opts: shuffle(s.opts.map((h, i) => ({h: s.arOpts ? arOpt(h) : h, ok:i === 0}))), ocls: s.arOpts ? 'arw' : 'txt', oc: s.arOpts ? 'c3' : 'c1', explain:s.explain}; }
+    return {key:s.key, say:s.arOpts ? s.opts[0] : s.big, prompt:s.prompt, big:s.big, bigCls:s.bigCls || 'ar word', opts: shuffle(s.opts.map((h, i) => ({h: s.arOpts ? arOpt(h) : h, ok:i === 0}))), ocls: s.arOpts ? 'arw' : 'txt', oc: s.arOpts ? 'c3' : 'c1', explain:s.explain}; }
   return readWordQ(pick(SIGNW));
 }
 function digitQ(){
   const t = rnd(4);
   if (t === 0) { const n = rnd(10), ds = shuffle(DCONF[n]).slice(0, 2);
-    return {key:'d' + n, prompt:'איזה מספר זה?', big:AD[n], bigCls:'ar', opts: shuffle([n, ...ds]).map(x => ({h:String(x), ok:x === n})), ocls:'num', explain:`${arOpt(AD[n])} = <b>${n}</b>`}; }
+    return {key:'d' + n, say:DNAME[n], prompt:'איזה מספר זה?', big:AD[n], bigCls:'ar', opts: shuffle([n, ...ds]).map(x => ({h:String(x), ok:x === n})), ocls:'num', explain:`${arOpt(AD[n])} = <b>${n}</b>`}; }
   if (t === 1) { const n = rnd(10), ds = shuffle(DCONF[n]).slice(0, 2);
-    return {key:'d' + n, prompt:'איך כותבים בערבית?', big:String(n), bigCls:'num', opts: shuffle([n, ...ds]).map(x => ({h:arOpt(AD[x]), ok:x === n})), explain:`<b>${n}</b> = ${arOpt(AD[n])}`}; }
+    return {key:'d' + n, say:DNAME[n], prompt:'איך כותבים בערבית?', big:String(n), bigCls:'num', opts: shuffle([n, ...ds]).map(x => ({h:arOpt(AD[x]), ok:x === n})), explain:`<b>${n}</b> = ${arOpt(AD[n])}`}; }
   if (t === 2) { const n = 10 + rnd(90), a = String(n), ar = [...a].map(d => AD[d]).join('');
     const sw = +[...a].reverse().join(''), alt = [...a].map(d => pick(DCONF[d].concat(+d))).join(''), ds = [...new Set([sw, +alt, n + 10 > 99 ? n - 10 : n + 10])].filter(x => x !== n && x >= 10).slice(0, 2);
     return {key:'d' + a[0], prompt:'איזה מספר כתוב כאן?', big:`<span style="direction:ltr;unicode-bidi:isolate">${ar}</span>`, bigCls:'ar', opts: shuffle([n, ...ds]).map(x => ({h:String(x), ok:x === n})), ocls:'num',
       explain:`${arOpt(ar)} = <b>${n}</b>. קוראים משמאל לימין, כמו אצלנו.`}; }
   const n = 1 + rnd(9), ds = shuffle(DCONF[n].filter(x => x)).slice(0, 2);
-  return {key:'d' + n, prompt:'כמה גמלים יש? בחרו את הספרה:', big:'🐪'.repeat(n), bigCls:'emo', opts: shuffle([n, ...ds]).map(x => ({h:arOpt(AD[x]), ok:x === n})), explain:`${n} גמלים = ${arOpt(AD[n])}`};
+  return {key:'d' + n, say:DNAME[n], prompt:'כמה גמלים יש? בחרו את הספרה:', big:'🐪'.repeat(n), bigCls:'emo', opts: shuffle([n, ...ds]).map(x => ({h:arOpt(AD[x]), ok:x === n})), explain:`${n} גמלים = ${arOpt(AD[n])}`};
 }
 const bare = s => s.replace(/[ً-ْٰ]/g, '');
 function wordQ(set, t){
   const list = WORDS[set], w = pick(list);
   if (t === 'build' && !w[0].includes(' ') && [...bare(w[0])].length <= 5 && !/[؟]/.test(w[0])) return {build:true, key:w[0], w};
   if (t === 'meaning' || t === 'build') { const ds = shuffle(list.filter(x => x !== w && x[2] !== w[2])).slice(0, 3);
-    return {key:w[0], prompt:'מה פירוש המילה?', big:w[0], bigCls:'ar word', hint:w[1], opts: shuffle([w, ...ds]).map(x => ({h:`${x[3]} ${x[2]}`, ok:x === w})), ocls:'txt', oc:'c2',
+    return {key:w[0], sayFirst:w[0], say:w[0], prompt:'מה פירוש המילה?', big:w[0], bigCls:'ar word', hint:w[1], opts: shuffle([w, ...ds]).map(x => ({h:`${x[3]} ${x[2]}`, ok:x === w})), ocls:'txt', oc:'c2',
       explain:`${arOpt(w[0])} = <b>${w[1]}</b> = ${w[2]} ${w[3]}`}; }
   const ds = shuffle(list.filter(x => x !== w && x[2] !== w[2])).slice(0, 2);
-  return {key:w[0], prompt:'איך אומרים בערבית?', big:`${w[3]} ${w[2]}`, bigCls:'he', opts: shuffle([w, ...ds]).map(x => ({h:arOpt(x[0]), ok:x === w})), ocls:'arw', oc:'c1',
+  return {key:w[0], say:w[0], prompt:'איך אומרים בערבית?', big:`${w[3]} ${w[2]}`, bigCls:'he', opts: shuffle([w, ...ds]).map(x => ({h:arOpt(x[0]), ok:x === w})), ocls:'arw', oc:'c1',
     explain:`${w[2]} = ${arOpt(w[0])} = <b>${w[1]}</b>`};
 }
 
@@ -635,7 +652,7 @@ function showLearn(i, pages, p){
    ${pages.length > 1 ? `<div class="dotsbar">${pages.map((_, k) => `<i class="${k === p ? 'on' : ''}"></i>`).join('')}</div>` : ''}
    <div class="lnav">${p ? '<button class="big-btn ghost" id="prev">הקודם</button>' : ''}<button class="big-btn ${last ? 'gold' : ''}" id="next">${last ? 'יַאללה, לתרגול! ←' : 'הבא ←'}</button></div>
    ${!last && seen[i] ? '<button class="hintb" id="skip" style="display:block;margin:12px auto 0">כבר למדתי, ישר לתרגול</button>' : ''}</div>`;
-  $('#bk').onclick = showMap;
+  $('#bk').onclick = showMap; autoSay();
   $('#next').onclick = () => { sfx.tap(); if (last) { seen[i] = 1; save(); startRound(i); } else showLearn(i, pages, p + 1); };
   if (p) $('#prev').onclick = () => showLearn(i, pages, p - 1);
   if ($('#skip')) $('#skip').onclick = () => startRound(i);
@@ -656,23 +673,25 @@ function showQ(){
   const oc = q.oc || (q.opts.length === 4 ? 'c2' : q.ocls === 'txt' ? 'c1' : 'c3');
   app.innerHTML = `<div class="screen-h"><button class="back" id="bk">→ למפה</button><h2>${s.i + 1}. ${s.title}</h2></div>${stepsBar()}
    <div class="card q">${q.review ? '<div class="sub" style="margin:-4px 0 4px">🔁 חזרה</div>' : ''}${q.retry ? '<div class="sub" style="margin:-4px 0 4px">🔄 עוד ניסיון</div>' : ''}
-   <p class="prompt">${q.prompt}</p>${q.big ? `<div class="bigv ${q.bigCls}">${q.big}</div>` : ''}${q.sub ? `<div class="sub">${q.sub}</div>` : ''}
+   <p class="prompt">${q.prompt}</p>${q.big ? `<div class="bigv ${q.bigCls}">${q.big}</div>` : ''}${q.sayFirst ? spk(q.sayFirst, 1) : ''}${q.sub ? `<div class="sub">${q.sub}</div>` : ''}
    ${q.hint ? '<button class="hintb" id="hint">💡 איך קוראים?</button>' : ''}
    <div class="opts ${oc}">${q.opts.map((o, k) => `<button class="opt ${q.ocls || ''}" data-k="${k}">${o.h}</button>`).join('')}</div><div id="fb"></div></div>`;
   $('#bk').onclick = () => { if (confirm('לצאת מהתחנה? ההתקדמות בתחנה הזאת לא תישמר.')) showMap(); };
   if (q.hint) $('#hint').onclick = e => { e.target.outerHTML = `<div class="sub" style="font-size:20px;font-weight:700;color:var(--teal2)">${q.hint}</div>`; };
   app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(q, +b.dataset.k));
+  autoSay();
 }
 function answer(q, k){
   const btns = [...app.querySelectorAll('.opt')]; btns.forEach(b => b.disabled = true);
   const ok = q.opts[k].ok;
   btns[k].classList.add(ok ? 'ok' : 'bad'); btns[q.opts.findIndex(o => o.ok)].classList.add('ok');
+  if (q.say) say(q.say);
   if (ok) { sfx.good(); cur.results.push(1);
     $('#fb').innerHTML = `<div class="fb good">${pick(['מְמְתַאז! (מצוין) ⭐','בְּרַאבוֹ! 👏','צודקים! ✨','יופי! 🐪','שַׁאטֵר! (חכם) 💪'])}</div>`;
-    setTimeout(() => { cur.k++; showQ(); }, 750);
+    setTimeout(() => { cur.k++; showQ(); }, q.say && VOICE[q.say] ? 1300 : 750);
   } else { sfx.bad(); if (!q.retry) { cur.mistakes++; miss[q.key] = (miss[q.key] || 0) + 1; save(); cur.qs.push(Object.assign({}, q, {retry:true, review:false, opts:shuffle(q.opts)})); }
     else cur.results.push(0);
-    $('#fb').innerHTML = `<div class="fb bad">${q.explain}<button class="big-btn" id="got" style="margin-top:10px">הבנתי ←</button></div>`;
+    $('#fb').innerHTML = `<div class="fb bad">${q.explain}${q.say ? spk(q.say) : ''}<button class="big-btn" id="got" style="margin-top:10px">הבנתי ←</button></div>`;
     $('#got').onclick = () => { cur.k++; showQ(); };
     $('#got').scrollIntoView({block:'nearest', behavior:'smooth'});
   }
@@ -694,8 +713,8 @@ function showBuild(q){
   app.querySelectorAll('.tile').forEach(t => t.onclick = () => { sfx.tap(); built.push(+t.dataset.k); render();
     if (built.length === target.length) {
       const ok = built.map(k => tiles[k]).join('') === target.join('');
-      app.querySelectorAll('.tile,#undo').forEach(x => x.disabled = true);
-      if (ok) { sfx.good(); cur.results.push(1); $('#fb').innerHTML = `<div class="fb good">${arOpt(w[0])} = <b>${w[1]}</b> ✨ מצוין!</div>`; setTimeout(() => { cur.k++; showQ(); }, 1300); }
+      app.querySelectorAll('.tile,#undo').forEach(x => x.disabled = true); say(w[0]);
+      if (ok) { sfx.good(); cur.results.push(1); $('#fb').innerHTML = `<div class="fb good">${arOpt(w[0])} = <b>${w[1]}</b> ✨ מצוין!</div>`; setTimeout(() => { cur.k++; showQ(); }, 1600); }
       else { sfx.bad(); if (!q.retry) { cur.mistakes++; miss[q.key] = (miss[q.key] || 0) + 1; save(); cur.qs.push(Object.assign({}, q, {retry:true})); } else cur.results.push(0);
         $('#fb').innerHTML = `<div class="fb bad">כמעט! ${w[2]} = ${arOpt(w[0])} (${w[1]}).<br>האותיות לפי הסדר, מימין לשמאל: ${target.map(arOpt).join(' · ')}<button class="big-btn" id="got" style="margin-top:10px">הבנתי ←</button></div>`;
         $('#got').onclick = () => { cur.k++; showQ(); }; }
@@ -730,7 +749,7 @@ function showBoard(){
   M.hidden = false;
   $('#cl').onclick = () => M.hidden = true;
   M.onclick = e => { if (e.target === M) M.hidden = true; };
-  M.querySelectorAll('.bl').forEach(b => b.onclick = () => { M.innerHTML = `<div class="card">${letterCard(b.dataset.a)}<button class="big-btn ghost" id="bb">חזרה ללוח</button></div>`; $('#bb').onclick = showBoard; });
+  M.querySelectorAll('.bl').forEach(b => b.onclick = () => { say(NAMES[b.dataset.a]); M.innerHTML = `<div class="card">${letterCard(b.dataset.a)}<button class="big-btn ghost" id="bb">חזרה ללוח</button></div>`; $('#bb').onclick = showBoard; });
 }
 $('#boardBtn').onclick = () => { sfx.tap(); showBoard(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').hidden = true; });

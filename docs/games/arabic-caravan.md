@@ -80,9 +80,14 @@ Words come from the grade 7 word bank and its spoken topics. Two words are spoke
 
 ## Notes
 
-- **No voice yet.** The site records every spoken line ahead of time, so there's no browser
-  speech. Arabic clips (letter names, example words) could be recorded the same way, with an
-  Arabic voice.
+- **Voice:** 111 recorded Arabic clips: the 28 letter names, the digits ٠–٩, every example word
+  and every vocabulary word. The list is generated from the game's own data into
+  `tools/voice-lines.json` (section `arabic-caravan`, `"_lang": "ar"`) and recorded with
+  `ONLY=arabic-caravan node tools/generate-voice.mjs`, so the other games keep their voice. Clips are
+  found by their Arabic text. A letter page says the letter's name when it opens. "Which letter
+  makes this sound?" and "what does this word mean?" play first, with a 🔊 button. Every other
+  question says the answer after it is chosen, so the clip never gives it away. If clips are
+  missing the game is silent and shows no 🔊 buttons.
 - **Saved in the browser:** stars, which learn pages were seen, and a per-item miss count
   (`caravan-*` keys).
 - **Any station can be opened**, so a child whose class has already covered some letters can
