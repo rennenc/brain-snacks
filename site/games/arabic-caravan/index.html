@@ -676,7 +676,7 @@ function showQ(){
    <p class="prompt">${q.prompt}</p>${q.big ? `<div class="bigv ${q.bigCls}">${q.big}</div>` : ''}${q.sayFirst ? spk(q.sayFirst, 1) : ''}${q.sub ? `<div class="sub">${q.sub}</div>` : ''}
    ${q.hint ? '<button class="hintb" id="hint">💡 איך קוראים?</button>' : ''}
    <div class="opts ${oc}">${q.opts.map((o, k) => `<button class="opt ${q.ocls || ''}" data-k="${k}">${o.h}</button>`).join('')}</div><div id="fb"></div></div>`;
-  $('#bk').onclick = () => { if (confirm('לצאת מהתחנה? ההתקדמות בתחנה הזאת לא תישמר.')) showMap(); };
+  $('#bk').onclick = askLeave;
   if (q.hint) $('#hint').onclick = e => { e.target.outerHTML = `<div class="sub" style="font-size:20px;font-weight:700;color:var(--teal2)">${q.hint}</div>`; };
   app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(q, +b.dataset.k));
   autoSay();
@@ -707,7 +707,7 @@ function showBuild(q){
    <div class="built empty" id="built"></div><div class="tiles">${tiles.map((t, k) => `<button class="tile" data-k="${k}">${t}</button>`).join('')}</div>
    <div class="brow"><button class="big-btn ghost" id="undo">⌫ מחיקה</button></div><div id="fb"></div>
    <p class="sub" style="font-size:13px;margin-top:10px">שימו לב: האותיות מתחברות לבד ומשנות צורה!</p></div>`;
-  $('#bk').onclick = () => { if (confirm('לצאת מהתחנה? ההתקדמות בתחנה הזאת לא תישמר.')) showMap(); };
+  $('#bk').onclick = askLeave;
   const render = () => { const b = $('#built'); b.textContent = built.map(k => tiles[k]).join(''); b.classList.toggle('empty', !built.length);
     app.querySelectorAll('.tile').forEach(t => t.disabled = built.includes(+t.dataset.k)); };
   app.querySelectorAll('.tile').forEach(t => t.onclick = () => { sfx.tap(); built.push(+t.dataset.k); render();
@@ -737,6 +737,18 @@ function finish(){
   if (nx) $('#nx').onclick = () => startStation(nx.i);
   $('#again').onclick = () => startRound(s.i); $('#map').onclick = showMap;
   scrollTo(0, 0);
+}
+
+/* leaving a station mid-round: an in-game dialog (the browser's confirm() is blocked in many in-app browsers and just answers "no") */
+function askLeave(){
+  const M = $('#modal');
+  M.innerHTML = `<div class="card" style="text-align:center"><b style="font-size:21px">לצאת מהתחנה?</b>
+    <p class="lead" style="margin:8px 0 0">ההתקדמות בתחנה הזאת לא תישמר.</p>
+    <div class="row2"><button class="big-btn ghost" id="stay">להמשיך כאן</button><button class="big-btn" id="leave">כן, למפה</button></div></div>`;
+  M.hidden = false;
+  $('#stay').onclick = () => { M.hidden = true; };
+  $('#leave').onclick = () => { M.hidden = true; if (voiceNow) voiceNow.pause(); showMap(); };
+  M.onclick = e => { if (e.target === M) M.hidden = true; };
 }
 
 /* ---------- the letter board ---------- */
