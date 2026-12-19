@@ -119,7 +119,9 @@ The clips are recorded with Cartesia (model sonic-3, Hebrew voice Ayala). Put
 only used on your computer to record, never by the site. `VOICE_ID` picks another voice;
 `VOICE_PROVIDER=edge` uses Microsoft's free neural voices through
 [edge-tts](https://github.com/rany2/edge-tts) instead. Only new or changed lines are generated
-(`FORCE=1` redoes all); commit the files it writes under `site/games/<game>/voice/`.
+(`FORCE=1` redoes all); commit the files it writes under `site/games/<game>/voice/`. `ONLY=<game>` records just one game;
+a game can set its own `"_lang"`, `"_voice"` and `"_suffix"` in `voice-lines.json` (the Arabic game uses
+Cartesia's Arabic voice Alia).
 
 ## Running locally
 

@@ -83,7 +83,10 @@ Words come from the grade 7 word bank and its spoken topics. Two words are spoke
 - **Voice:** 111 recorded Arabic clips: the 28 letter names, the digits ٠–٩, every example word
   and every vocabulary word. The list is generated from the game's own data into
   `tools/voice-lines.json` (section `arabic-caravan`, `"_lang": "ar"`) and recorded with
-  `ONLY=arabic-caravan node tools/generate-voice.mjs`, so the other games keep their voice. Clips are
+  `ONLY=arabic-caravan node tools/generate-voice.mjs` with Cartesia (sonic-3, Arabic voice "Alia",
+  set by `"_voice"`), so the other games keep their voice. Each line is spoken with a period after it
+  (`"_suffix": "."`): without it the voice added a stray sound before short words. The clips were
+  checked by transcribing them back with Cartesia's speech-to-text. Clips are
   found by their Arabic text. A letter page says the letter's name when it opens. "Which letter
   makes this sound?" and "what does this word mean?" play first, with a 🔊 button. Every other
   question says the answer after it is chosen, so the clip never gives it away. If clips are

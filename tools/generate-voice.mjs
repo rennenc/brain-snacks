@@ -9,7 +9,8 @@
 //
 // Options (environment): VOICE_ID to pick a voice, FORCE=1 to regenerate files that already exist,
 // ONLY=arabic-caravan (comma-separated) to record just those games, so the others keep the voice they were made with.
-// A game may set "_lang" (e.g. "ar") in voice-lines.json; it is sent to Cartesia and ElevenLabs. Keys starting with "_" are not spoken.
+// A game may set "_lang" (e.g. "ar") in voice-lines.json; it is sent to Cartesia and ElevenLabs. "_voice" picks its voice id,
+// and "_suffix" (e.g. ".") is added to every line when spoken: single words come out cleaner. Keys starting with "_" are not spoken.
 // Only lines that are new or changed are generated, so re-running costs nothing.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process'; import os from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +23,7 @@ const lines = JSON.parse(fs.readFileSync(path.join(root, 'tools/voice-lines.json
 const EL = process.env.ELEVENLABS_API_KEY, CA = process.env.CARTESIA_API_KEY, EDGE = process.env.VOICE_PROVIDER === 'edge';
 if (!EL && !CA && !EDGE) { console.error('Set ELEVENLABS_API_KEY or CARTESIA_API_KEY, or VOICE_PROVIDER=edge.'); process.exit(1); }
 
-let LANG = 'he';
+let LANG = 'he', GAME_VOICE = null;
 async function elevenlabs(text) {
   const voice = process.env.VOICE_ID || 'EXAVITQu4vr4xnSDxMaL';   // a warm, clear female voice
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
@@ -35,7 +36,7 @@ async function cartesia(text) {
   const r = await fetch('https://api.cartesia.ai/tts/bytes', {
     method: 'POST', headers: { 'X-API-Key': CA, 'Cartesia-Version': '2025-04-16', 'content-type': 'application/json' },
     body: JSON.stringify({ model_id: process.env.MODEL_ID || 'sonic-3', transcript: text, language: LANG,
-      voice: { mode: 'id', id: process.env.VOICE_ID || 'ebc02c0d-61fd-48f2-a6c9-0d6683b7d466' },   // Ayala, an expressive Hebrew narrator,
+      voice: { mode: 'id', id: process.env.VOICE_ID || GAME_VOICE || 'ebc02c0d-61fd-48f2-a6c9-0d6683b7d466' },   // Ayala, an expressive Hebrew narrator,
       output_format: { container: 'mp3', sample_rate: 44100, bit_rate: 128000 } }) });
   if (!r.ok) throw new Error(`Cartesia ${r.status}: ${(await r.text()).slice(0, 300)}`);
   return Buffer.from(await r.arrayBuffer());
@@ -51,18 +52,18 @@ const speak = EDGE ? edge : EL ? elevenlabs : cartesia, provider = EDGE ? 'edge:
 const only = process.env.ONLY ? process.env.ONLY.split(',').map(x => x.trim()) : null;
 for (const [game, entries] of Object.entries(lines)) {
   if (game.startsWith('_') || (only && !only.includes(game))) continue;
-  LANG = entries._lang || 'he';
+  LANG = entries._lang || 'he'; GAME_VOICE = entries._voice || null; const suffix = entries._suffix || '';
   const dir = path.join(root, 'site/games', game, 'voice'); fs.mkdirSync(dir, { recursive: true });
   const manPath = path.join(dir, 'manifest.json');
   const man = fs.existsSync(manPath) ? JSON.parse(fs.readFileSync(manPath, 'utf8')) : { files: {} };
   let made = 0;
   for (const [id, text] of Object.entries(entries)) {
     if (id.startsWith('_')) continue;
-    const hash = crypto.createHash('sha1').update(provider + '|' + text).digest('hex').slice(0, 10);
+    const hash = crypto.createHash('sha1').update(provider + '|' + (GAME_VOICE || '') + '|' + text + suffix).digest('hex').slice(0, 10);
     const file = `${id}.mp3`, out = path.join(dir, file);
     if (!process.env.FORCE && man.files[id]?.hash === hash && fs.existsSync(out)) continue;
     process.stdout.write(`${game}/${id} … `);
-    fs.writeFileSync(out, await speak(text));
+    fs.writeFileSync(out, await speak(text + suffix));
     man.files[id] = { file, hash, text }; made++; console.log('ok');
   }
   man.provider = provider; man.updated = new Date().toISOString().slice(0, 10);

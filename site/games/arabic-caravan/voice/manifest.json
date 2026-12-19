@@ -1,0 +1,561 @@
+{
+  "files": {
+    "afddf097a": {
+      "file": "afddf097a.mp3",
+      "hash": "5d19ab38c5",
+      "text": "أَلِف"
+    },
+    "a76c0ac48": {
+      "file": "a76c0ac48.mp3",
+      "hash": "d79d632b1c",
+      "text": "بَاء"
+    },
+    "ac76a0eef": {
+      "file": "ac76a0eef.mp3",
+      "hash": "6ced96a236",
+      "text": "تَاء"
+    },
+    "aca90c917": {
+      "file": "aca90c917.mp3",
+      "hash": "f7808f27b3",
+      "text": "ثَاء"
+    },
+    "a13c9ccc9": {
+      "file": "a13c9ccc9.mp3",
+      "hash": "b6be276fb1",
+      "text": "جِيم"
+    },
+    "a5c366638": {
+      "file": "a5c366638.mp3",
+      "hash": "a16563f312",
+      "text": "حَاء"
+    },
+    "a42caf841": {
+      "file": "a42caf841.mp3",
+      "hash": "422ebf6051",
+      "text": "خَاء"
+    },
+    "aa679fba2": {
+      "file": "aa679fba2.mp3",
+      "hash": "4684907bba",
+      "text": "دَال"
+    },
+    "a61f1315e": {
+      "file": "a61f1315e.mp3",
+      "hash": "1500636b0b",
+      "text": "ذَال"
+    },
+    "a56c906c7": {
+      "file": "a56c906c7.mp3",
+      "hash": "149bb51b51",
+      "text": "رَاء"
+    },
+    "a5463e58c": {
+      "file": "a5463e58c.mp3",
+      "hash": "c7cb52ba4d",
+      "text": "زَاي"
+    },
+    "abbeceabf": {
+      "file": "abbeceabf.mp3",
+      "hash": "4fd4f768dc",
+      "text": "سِين"
+    },
+    "a81a5af38": {
+      "file": "a81a5af38.mp3",
+      "hash": "0456de1382",
+      "text": "شِين"
+    },
+    "a6c6589e0": {
+      "file": "a6c6589e0.mp3",
+      "hash": "0f7daebdc0",
+      "text": "صَاد"
+    },
+    "affddaefa": {
+      "file": "affddaefa.mp3",
+      "hash": "e27fb896e8",
+      "text": "ضَاد"
+    },
+    "a83a4591e": {
+      "file": "a83a4591e.mp3",
+      "hash": "5c0aa94714",
+      "text": "طَاء"
+    },
+    "a5e7a7991": {
+      "file": "a5e7a7991.mp3",
+      "hash": "6e117066ad",
+      "text": "ظَاء"
+    },
+    "a51e37582": {
+      "file": "a51e37582.mp3",
+      "hash": "fb29685adb",
+      "text": "عَيْن"
+    },
+    "aab126af9": {
+      "file": "aab126af9.mp3",
+      "hash": "2dbe5ed5c2",
+      "text": "غَيْن"
+    },
+    "a9cb389b4": {
+      "file": "a9cb389b4.mp3",
+      "hash": "bac5d68a0d",
+      "text": "فَاء"
+    },
+    "aada55116": {
+      "file": "aada55116.mp3",
+      "hash": "cc7e54cc08",
+      "text": "قَاف"
+    },
+    "a9df47433": {
+      "file": "a9df47433.mp3",
+      "hash": "7b59970742",
+      "text": "كَاف"
+    },
+    "a2d379987": {
+      "file": "a2d379987.mp3",
+      "hash": "ae3d7cc6f8",
+      "text": "لَام"
+    },
+    "aa3ebb01c": {
+      "file": "aa3ebb01c.mp3",
+      "hash": "48bbab63b9",
+      "text": "مِيم"
+    },
+    "aa4647fa3": {
+      "file": "aa4647fa3.mp3",
+      "hash": "ed17efa822",
+      "text": "نُون"
+    },
+    "a35a49a7d": {
+      "file": "a35a49a7d.mp3",
+      "hash": "06a8906de9",
+      "text": "هَاء"
+    },
+    "a41a7badb": {
+      "file": "a41a7badb.mp3",
+      "hash": "f2aa512de2",
+      "text": "وَاو"
+    },
+    "ab371622b": {
+      "file": "ab371622b.mp3",
+      "hash": "5029b8cff1",
+      "text": "يَاء"
+    },
+    "abb03192e": {
+      "file": "abb03192e.mp3",
+      "hash": "9934ffc353",
+      "text": "صِفْر"
+    },
+    "a2107a691": {
+      "file": "a2107a691.mp3",
+      "hash": "1fcb258977",
+      "text": "وَاحِد"
+    },
+    "a5a789dc8": {
+      "file": "a5a789dc8.mp3",
+      "hash": "f87ac521e3",
+      "text": "اِثْنَان"
+    },
+    "a60ede5a4": {
+      "file": "a60ede5a4.mp3",
+      "hash": "c5c85b55f3",
+      "text": "ثَلَاثَة"
+    },
+    "a55b2ea3f": {
+      "file": "a55b2ea3f.mp3",
+      "hash": "8183f94c4c",
+      "text": "أَرْبَعَة"
+    },
+    "a742a27ec": {
+      "file": "a742a27ec.mp3",
+      "hash": "c84e608bc6",
+      "text": "خَمْسَة"
+    },
+    "ae9f59ac8": {
+      "file": "ae9f59ac8.mp3",
+      "hash": "7dcdff2701",
+      "text": "سِتَّة"
+    },
+    "ac8ca3d89": {
+      "file": "ac8ca3d89.mp3",
+      "hash": "fc52b901ed",
+      "text": "سَبْعَة"
+    },
+    "a5f8f93b4": {
+      "file": "a5f8f93b4.mp3",
+      "hash": "e549130fac",
+      "text": "ثَمَانِيَة"
+    },
+    "ac4bf882b": {
+      "file": "ac4bf882b.mp3",
+      "hash": "321aabbdaf",
+      "text": "تِسْعَة"
+    },
+    "a1c5e4187": {
+      "file": "a1c5e4187.mp3",
+      "hash": "07050bc99c",
+      "text": "أَسَد"
+    },
+    "ab4766f85": {
+      "file": "ab4766f85.mp3",
+      "hash": "381b7de4b5",
+      "text": "بَيْت"
+    },
+    "a18335806": {
+      "file": "a18335806.mp3",
+      "hash": "a991e90e62",
+      "text": "تُفَّاح"
+    },
+    "a357b8e07": {
+      "file": "a357b8e07.mp3",
+      "hash": "f608ab3db4",
+      "text": "ثَعْلَب"
+    },
+    "aa752b045": {
+      "file": "aa752b045.mp3",
+      "hash": "40c4f2541f",
+      "text": "جَمَل"
+    },
+    "a020df849": {
+      "file": "a020df849.mp3",
+      "hash": "f9654c567f",
+      "text": "حِصَان"
+    },
+    "a50dfd99a": {
+      "file": "a50dfd99a.mp3",
+      "hash": "edfbede095",
+      "text": "خُبْز"
+    },
+    "a610a6afa": {
+      "file": "a610a6afa.mp3",
+      "hash": "b5fdb7cab0",
+      "text": "دُبّ"
+    },
+    "a271bdfde": {
+      "file": "a271bdfde.mp3",
+      "hash": "a20f45e145",
+      "text": "ذُرَة"
+    },
+    "a860711ae": {
+      "file": "a860711ae.mp3",
+      "hash": "8e2865d4d3",
+      "text": "رَجُل"
+    },
+    "ad1a7032b": {
+      "file": "ad1a7032b.mp3",
+      "hash": "25df1c9b0f",
+      "text": "زَرَافَة"
+    },
+    "a6878ca44": {
+      "file": "a6878ca44.mp3",
+      "hash": "a585b98cbf",
+      "text": "سَمَكَة"
+    },
+    "acf920f89": {
+      "file": "acf920f89.mp3",
+      "hash": "a894da6026",
+      "text": "شَمْس"
+    },
+    "a8a372803": {
+      "file": "a8a372803.mp3",
+      "hash": "c9b7e9e9cc",
+      "text": "صَقْر"
+    },
+    "a09873334": {
+      "file": "a09873334.mp3",
+      "hash": "e247afe1f9",
+      "text": "ضِفْدَع"
+    },
+    "aa9ce5a6f": {
+      "file": "aa9ce5a6f.mp3",
+      "hash": "f5681ad84e",
+      "text": "طَائِرَة"
+    },
+    "a310b4e96": {
+      "file": "a310b4e96.mp3",
+      "hash": "63e7ef654e",
+      "text": "ظَرْف"
+    },
+    "a25ea4038": {
+      "file": "a25ea4038.mp3",
+      "hash": "d19f47f81c",
+      "text": "غَيْمَة"
+    },
+    "af4cac43d": {
+      "file": "af4cac43d.mp3",
+      "hash": "0fd52da29d",
+      "text": "فِيل"
+    },
+    "af921446b": {
+      "file": "af921446b.mp3",
+      "hash": "881a5f5abd",
+      "text": "قَمَر"
+    },
+    "a795bcb22": {
+      "file": "a795bcb22.mp3",
+      "hash": "97298d18a8",
+      "text": "كَلْب"
+    },
+    "a8465e9c8": {
+      "file": "a8465e9c8.mp3",
+      "hash": "051cc90ae7",
+      "text": "لَيْمُون"
+    },
+    "ab5add438": {
+      "file": "ab5add438.mp3",
+      "hash": "da7d576472",
+      "text": "مَوْز"
+    },
+    "a5853d648": {
+      "file": "a5853d648.mp3",
+      "hash": "0cb64bd51a",
+      "text": "نَحْلَة"
+    },
+    "aa13b6047": {
+      "file": "aa13b6047.mp3",
+      "hash": "1e04526ed2",
+      "text": "هَدِيَّة"
+    },
+    "adcd4460f": {
+      "file": "adcd4460f.mp3",
+      "hash": "7864bce035",
+      "text": "وَرْدَة"
+    },
+    "ad1a4397f": {
+      "file": "ad1a4397f.mp3",
+      "hash": "dc52856f76",
+      "text": "يَد"
+    },
+    "a62332267": {
+      "file": "a62332267.mp3",
+      "hash": "8796ca9df0",
+      "text": "بَاب"
+    },
+    "a9a1a4a34": {
+      "file": "a9a1a4a34.mp3",
+      "hash": "c1ed5c9765",
+      "text": "نُور"
+    },
+    "afc824508": {
+      "file": "afc824508.mp3",
+      "hash": "319b836073",
+      "text": "سُوق"
+    },
+    "a110b12ce": {
+      "file": "a110b12ce.mp3",
+      "hash": "32c3e30a55",
+      "text": "كِتَاب"
+    },
+    "a7460e9ef": {
+      "file": "a7460e9ef.mp3",
+      "hash": "3d0e8953e2",
+      "text": "نَار"
+    },
+    "a7d8c7fe3": {
+      "file": "a7d8c7fe3.mp3",
+      "hash": "a1ca9faf98",
+      "text": "رِيح"
+    },
+    "a2fe0106f": {
+      "file": "a2fe0106f.mp3",
+      "hash": "5d7705fb6d",
+      "text": "دُود"
+    },
+    "a84abe496": {
+      "file": "a84abe496.mp3",
+      "hash": "a19dc0c0a9",
+      "text": "جَار"
+    },
+    "a63524c23": {
+      "file": "a63524c23.mp3",
+      "hash": "1372cb404a",
+      "text": "طَاوِلَة"
+    },
+    "a27d3b483": {
+      "file": "a27d3b483.mp3",
+      "hash": "180679cc00",
+      "text": "جَدَّة"
+    },
+    "a2c426b54": {
+      "file": "a2c426b54.mp3",
+      "hash": "2559c25f54",
+      "text": "سُكَّر"
+    },
+    "a3ad9a6ac": {
+      "file": "a3ad9a6ac.mp3",
+      "hash": "ea5a53f7c2",
+      "text": "مَدْرَسَة"
+    },
+    "ae8741bd5": {
+      "file": "ae8741bd5.mp3",
+      "hash": "888f608655",
+      "text": "الْبَيْت"
+    },
+    "a03b9e7a0": {
+      "file": "a03b9e7a0.mp3",
+      "hash": "abe487e955",
+      "text": "الْقَمَر"
+    },
+    "a94c2655e": {
+      "file": "a94c2655e.mp3",
+      "hash": "50fce76bf7",
+      "text": "الْوَلَد"
+    },
+    "a85934d97": {
+      "file": "a85934d97.mp3",
+      "hash": "f4f473d8b2",
+      "text": "شُكْرًا"
+    },
+    "a80aa1a73": {
+      "file": "a80aa1a73.mp3",
+      "hash": "34859bb06b",
+      "text": "أَهْلًا"
+    },
+    "a4db339eb": {
+      "file": "a4db339eb.mp3",
+      "hash": "170fc4b502",
+      "text": "جِدًّا"
+    },
+    "ac173bca3": {
+      "file": "ac173bca3.mp3",
+      "hash": "8bbb95f974",
+      "text": "مَرْحَبا"
+    },
+    "ad4f797ba": {
+      "file": "ad4f797ba.mp3",
+      "hash": "5b2197a25b",
+      "text": "صَبَاح الْخَيْر"
+    },
+    "aa0a27758": {
+      "file": "aa0a27758.mp3",
+      "hash": "13633153c9",
+      "text": "مَسَاء الْخَيْر"
+    },
+    "aea3cf19e": {
+      "file": "aea3cf19e.mp3",
+      "hash": "59ab47eb72",
+      "text": "عَفْوًا"
+    },
+    "a5bdbc3d6": {
+      "file": "a5bdbc3d6.mp3",
+      "hash": "dd444eff7c",
+      "text": "مِنْ فَضْلَك"
+    },
+    "a74b6bdb4": {
+      "file": "a74b6bdb4.mp3",
+      "hash": "d420640f07",
+      "text": "مَعَ السَّلَامَة"
+    },
+    "a45bcc862": {
+      "file": "a45bcc862.mp3",
+      "hash": "fd1116e5f3",
+      "text": "كِيفَك؟"
+    },
+    "a150bcb68": {
+      "file": "a150bcb68.mp3",
+      "hash": "0f4ed55e49",
+      "text": "مْنِيح"
+    },
+    "aa3b02fd2": {
+      "file": "aa3b02fd2.mp3",
+      "hash": "6d8ffc7c55",
+      "text": "نَعَم"
+    },
+    "a2e27e0c9": {
+      "file": "a2e27e0c9.mp3",
+      "hash": "caa171fc16",
+      "text": "لَا"
+    },
+    "ab3ec1ffe": {
+      "file": "ab3ec1ffe.mp3",
+      "hash": "2a932ac9e0",
+      "text": "أَب"
+    },
+    "ad81f3867": {
+      "file": "ad81f3867.mp3",
+      "hash": "30c76741dc",
+      "text": "أُمّ"
+    },
+    "aaec89660": {
+      "file": "aaec89660.mp3",
+      "hash": "14c39a2cda",
+      "text": "أَخ"
+    },
+    "a61616be0": {
+      "file": "a61616be0.mp3",
+      "hash": "55fc2d7df8",
+      "text": "أُخْت"
+    },
+    "a0d533361": {
+      "file": "a0d533361.mp3",
+      "hash": "ead6fd81b6",
+      "text": "جَدّ"
+    },
+    "a304a9b11": {
+      "file": "a304a9b11.mp3",
+      "hash": "244fa94baa",
+      "text": "عَائِلَة"
+    },
+    "ab9b71341": {
+      "file": "ab9b71341.mp3",
+      "hash": "14ce7c890f",
+      "text": "أُمِّي"
+    },
+    "a77317e27": {
+      "file": "a77317e27.mp3",
+      "hash": "d0c602d0cb",
+      "text": "أَنَا"
+    },
+    "af080a220": {
+      "file": "af080a220.mp3",
+      "hash": "90dca63617",
+      "text": "هُوَ"
+    },
+    "a662ee0fd": {
+      "file": "a662ee0fd.mp3",
+      "hash": "19178e42a5",
+      "text": "هِيَ"
+    },
+    "ac7814606": {
+      "file": "ac7814606.mp3",
+      "hash": "48b22adddb",
+      "text": "هٰذَا"
+    },
+    "a1d282c70": {
+      "file": "a1d282c70.mp3",
+      "hash": "20ff69558f",
+      "text": "أَحْمَر"
+    },
+    "ae556c1b7": {
+      "file": "ae556c1b7.mp3",
+      "hash": "56d845829c",
+      "text": "أَزْرَق"
+    },
+    "aa3812127": {
+      "file": "aa3812127.mp3",
+      "hash": "0d4f366488",
+      "text": "أَخْضَر"
+    },
+    "ad1acc850": {
+      "file": "ad1acc850.mp3",
+      "hash": "cf3df2c2d3",
+      "text": "أَصْفَر"
+    },
+    "a6abbdff4": {
+      "file": "a6abbdff4.mp3",
+      "hash": "0af3abde33",
+      "text": "أَبْيَض"
+    },
+    "a956f5238": {
+      "file": "a956f5238.mp3",
+      "hash": "fbce646920",
+      "text": "أَسْوَد"
+    },
+    "a9e95378e": {
+      "file": "a9e95378e.mp3",
+      "hash": "3f57abf1c2",
+      "text": "غُرْفَة"
+    }
+  },
+  "provider": "cartesia:sonic-3",
+  "updated": "2026-12-19"
+}
