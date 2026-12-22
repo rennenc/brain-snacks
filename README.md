@@ -15,6 +15,7 @@ tracking.
 |---|---|---|---|---|---|
 | 🎮 Game | [Rotem's Sky Letters](https://brainsnacks.pages.dev/games/rotem-sky/) | 4–7 | עברית + English | Reading aloud: English syllables (BA, DE…) and Hebrew words with nikud | [docs](docs/games/rotem-sky.md) |
 | 🎮 Game | [דגי המספרים · Number Fish](https://brainsnacks.pages.dev/games/number-fish/) | 4–7 | עברית | Numbers to 20, counting, adding and subtracting within 10 | [docs](docs/games/number-fish.md) |
+| 🎮 Game | [שוגי הדינוזאור · Shugi the Dinosaur](https://brainsnacks.pages.dev/games/shugi/) | 5–7 | עברית | A silly toy first (feed, tickle and inflate Shugi); then counting, number order, adding and subtracting slip in, a little more each round | [docs](docs/games/shugi.md) |
 | 🎮 Game | [ארנבי הכפל · Times Bunnies](https://brainsnacks.pages.dev/games/times-bunnies/) | 7–10 | עברית | The times table to 10 × 10, and that multiplication is area | [docs](docs/games/times-bunnies.md) |
 | 🎮 Game | [ינשופי השעון · Clock Owls](https://brainsnacks.pages.dev/games/clock-owls/) | 6–7 | עברית | Reading an analog clock: o'clock, half past, quarter past and to, five-minute steps | [docs](docs/games/clock-owls.md) |
 | 🎮 Game | [מרוץ כוכבון · Kochavon Dash](https://brainsnacks.pages.dev/games/kochavon-dash/) | 6–12 | עברית | Pick the lane with the right answer: reading (look-alike words, sentences), Hebrew spelling, parts of speech, English or arithmetic; reading speed tracked and adaptive; optional read-aloud; 10 levels | [docs](docs/games/kochavon-dash.md) |
@@ -61,6 +62,7 @@ site/                                   published as-is to Cloudflare Pages (no 
   catalog.json                          the list of games and lessons, machine-readable
   games/rotem-sky/index.html            Rotem's Sky Letters (one self-contained file)
   games/number-fish/index.html          Number Fish
+  games/shugi/                          Shugi the Dinosaur (index.html, art/, voice/; pictures made by tools/shugi/)
   games/times-bunnies/index.html        Times Bunnies
   games/clock-owls/index.html           Clock Owls
   games/kochavon-dash/index.html        Kochavon Dash (reading banks and read-aloud source: tools/kochavon-dash/)

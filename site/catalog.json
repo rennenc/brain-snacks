@@ -51,6 +51,30 @@
       "summary": "A fishing game: a voice asks for a number (then a count, a sum or a difference) and the child taps the fish carrying the answer. Nine levels, a new fish species for the aquarium after each one."
     },
     {
+      "id": "shugi",
+      "kind": "game",
+      "title": "שוגי הדינוזאור",
+      "title_en": "Shugi the Dinosaur",
+      "path": "games/shugi/",
+      "ages": [
+        5,
+        7
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "counting out a quantity",
+        "recognising numbers 1–20",
+        "number order",
+        "adding within 20",
+        "subtracting within 10"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/games/shugi.md",
+      "summary": "A silly toy first: feed, tickle and inflate Shugi the baby dinosaur in a kitchen, a fair and a pile of backpacks. The first rounds have no numbers at all; then counting, adding and subtracting slip into the jokes, a little more each round."
+    },
+    {
       "id": "times-bunnies",
       "kind": "game",
       "title": "ארנבי הכפל",
