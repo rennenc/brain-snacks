@@ -46,5 +46,9 @@ how his belly can swell. Food and hats are Microsoft's
 
 Every line is Shugi's own, written in [`tools/voice-lines.json`](../../tools/voice-lines.json) for
 ElevenLabs v3, with tags such as `[offended]` for the ten ways he says "גראווו-פוק". To record:
-`ONLY=shugi ELEVENLABS_API_KEY=... node tools/generate-voice.mjs`. Until a clip exists, the
-catchphrase and laughs are synthesized sounds and the rest is shown as text.
+`ONLY=shugi ELEVENLABS_API_KEY=... node tools/generate-voice.mjs`. The voice is ElevenLabs' "Ziggy"
+(`_voice_elevenlabs`), a high cartoon boy, because Shugi is a he. v3 reads a line a little differently
+every time, so a few clips are the best of several takes: don't use `FORCE=1` without listening again.
+"אופס" is written without niqqud on purpose; with it the last sound gets lost. A number is always
+said to its end before a "גראווו-פוק" starts. If a clip is missing, the catchphrase and laughs are
+synthesized sounds and the rest is shown as text.

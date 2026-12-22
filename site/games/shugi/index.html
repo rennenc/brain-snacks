@@ -192,9 +192,10 @@ const VOICE={files:{},cache:{},queue:[],now:null};
 fetch('voice/manifest.json').then(r=>r.ok?r.json():null).then(m=>{ if(m) VOICE.files=m.files||{}; }).catch(()=>{});
 const clip=id=>{ const f=VOICE.files[id]; if(!f) return null; return VOICE.cache[id]||(VOICE.cache[id]=Object.assign(new Audio('voice/'+f.file),{preload:'auto'})); };
 function hush(){ VOICE.queue=[]; if(VOICE.now){ VOICE.now.pause(); VOICE.now.onended=null; VOICE.now=null; } }
-function nextClip(){ const a=VOICE.queue.shift(); VOICE.now=a||null; if(!a) return; a.currentTime=0; a.onended=nextClip; a.play().catch(()=>{ VOICE.now=null; VOICE.queue=[]; }); }
+function nextClip(){ const a=VOICE.queue.shift(); VOICE.now=a||null; if(!a) return; a.currentTime=0; a.onended=nextClip; a.play().catch(()=>{ if(VOICE.now===a){ VOICE.now=null; VOICE.queue=[]; } }); }
 function say(...ids){ if(!save.voice) return false; const c=ids.flat().map(clip).filter(Boolean); if(!c.length) return false; hush(); VOICE.queue=c; nextClip(); return true; }
 const sayIfQuiet=(...ids)=>VOICE.now?false:say(...ids);
+const sayPook=id=>{ const c=clip(id); if(save.voice&&c&&VOICE.now&&/\/n\d+\.mp3$/.test(VOICE.now.src)){ VOICE.queue=[c]; return true; } return say(id); };   // a number is never cut off by the pook after it
 
 /* ================= canvas ================= */
 const cv=$('#cv'), g=cv.getContext('2d'), fl=$('#flour'), fg=fl.getContext('2d'), tmp=document.createElement('canvas'), tg=tmp.getContext('2d');
@@ -276,7 +277,7 @@ class Shugi{
     g.restore();
   }
 }
-function shugiPook(s,k='happy',txt=true){ const [x,y]=s.mouth; if(!say('pook_'+k)) growl(k); s.setFace({hurt:'hurt',sleepy:'blink',surprised:'big',full:'roar',mega:'roar',tickled:'laugh',shy:'puff',grumpy:'hurt'}[k]||'wide',k==='hurt'||k==='grumpy'?1.8:1.1); s.poke(3);
+function shugiPook(s,k='happy',txt=true){ const [x,y]=s.mouth; if(!sayPook('pook_'+k)) growl(k); s.setFace({hurt:'hurt',sleepy:'blink',surprised:'big',full:'roar',mega:'roar',tickled:'laugh',shy:'puff',grumpy:'hurt'}[k]||'wide',k==='hurt'||k==='grumpy'?1.8:1.1); s.poke(3);
   if(txt) word(k==='surprised'?'גְרַאו— פּוּק?!':k==='hurt'?'גְרַאו… פּוּק…':k==='sleepy'?'גְרַאאא… פּוּק':POOK,x,y-s.h*.5,k==='hurt'||k==='shy'||k==='sleepy'?clamp(W*.04,20,38):null,{col:k==='hurt'?'#A9DCFF':k==='excited'||k==='mega'?'#FFD23F':'#fff'}); }
 
 /* The running gag: he swells up, blows bubbles in the colour of what he ate, and it all ends with a POOK. */
