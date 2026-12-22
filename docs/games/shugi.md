@@ -24,10 +24,11 @@ to tap open: something new for his head (14). The crazy foods fill the "אלבו
 
 ## How numbers come in
 
-- The first **two rounds in each place have no numbers at all**. Then one request in a round, and from
-  the fifth round two. At least one beat in every round stays pure silliness.
+- The **first round in each place has no numbers at all**. Then one exercise in the second round, two in
+  the third, three in the fourth and four from the fifth on (rounds get a little longer; the backpacks go 0, 2, 3, 4). Every round
+  still opens with pure silliness.
 - Nine levels, shared by the three places: 1–5, counting to 5, to 10, before and after, adding to 5,
-  adding to 10, subtracting to 10, numbers to 20, adding to 20. Four first-try answers in a row move
+  adding to 10, subtracting to 10, numbers to 20, adding to 20. Three first-try answers in a row move
   up; three misses with no success between them move down. She is never told.
 - In a "2 cupcakes + 3 strawberries" order only the total is checked.
 - Grown-up settings (press and hold the sliders button): numbers gradually, right away or never; the
@@ -46,8 +47,10 @@ how his belly can swell. Food and hats are Microsoft's
 
 Every line is Shugi's own, written in [`tools/voice-lines.json`](../../tools/voice-lines.json) for
 ElevenLabs v3, with tags such as `[offended]` for the ten ways he says "גראווו-פוק". To record:
-`ONLY=shugi ELEVENLABS_API_KEY=... node tools/generate-voice.mjs`. The voice is ElevenLabs' "Ziggy"
-(`_voice_elevenlabs`), a high cartoon boy, because Shugi is a he. v3 reads a line a little differently
+`ONLY=shugi ELEVENLABS_API_KEY=... node tools/generate-voice.mjs`. The voice
+(`_voice_elevenlabs`) was designed for him in ElevenLabs: a goofy, squeaky cartoon creature, and a he.
+"גראוו" is written `Grrra…` in Latin letters so that the R is rolled, as in Spanish; in Hebrew letters it
+disappears. Some numbers are spelled with ס so they are not read with a "sh". v3 reads a line a little differently
 every time, so a few clips are the best of several takes: don't use `FORCE=1` without listening again.
 "אופס" is written without niqqud on purpose; with it the last sound gets lost. A number is always
 said to its end before a "גראווו-פוק" starts. If a clip is missing, the catchphrase and laughs are

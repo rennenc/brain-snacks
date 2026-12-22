@@ -2,338 +2,338 @@
   "files": {
     "pook_happy": {
       "file": "pook_happy.mp3",
-      "hash": "13fed33dc5",
-      "text": "[happy] גְרַאווו… פּוּק!"
+      "hash": "0007cec579",
+      "text": "[happy] Grrraooo… פּוּק!"
     },
     "pook_hurt": {
       "file": "pook_hurt.mp3",
-      "hash": "533cf5da07",
-      "text": "[offended][pouting] גְרַאו… פּוּק."
+      "hash": "0474a88479",
+      "text": "[offended][pouting] Grrrao… פּוּק."
     },
     "pook_excited": {
       "file": "pook_excited.mp3",
-      "hash": "2d42ffd7fa",
-      "text": "[excited] גְרַאווו-פּוּק! פּוּק!"
+      "hash": "3a3e22075a",
+      "text": "[excited] Grrraooo-פּוּק! פּוּק!"
     },
     "pook_surprised": {
       "file": "pook_surprised.mp3",
-      "hash": "73dca89665",
-      "text": "[gasps][surprised] גְרַאו… פּוּק?!"
+      "hash": "6a826a4122",
+      "text": "[gasps][surprised] Grrrao… פּוּק?!"
     },
     "pook_full": {
       "file": "pook_full.mp3",
-      "hash": "deae3e2042",
-      "text": "[groaning, very full] גְרַאאאווו… [burps] פּוּק."
+      "hash": "ae0dcd3bc7",
+      "text": "[groaning, very full] Grrraaaooo… [burps] פּוּק."
     },
     "pook_sleepy": {
       "file": "pook_sleepy.mp3",
-      "hash": "18bab3574c",
-      "text": "[yawning][sleepy] גְרַאאא… פּוּק…"
+      "hash": "c0ec17bae6",
+      "text": "[yawning][sleepy] Grrraaaa… פּוּק…"
     },
     "pook_shy": {
       "file": "pook_shy.mp3",
-      "hash": "a805e9dc47",
-      "text": "[whispers][shy] גְרַאו… פּוּק."
+      "hash": "b8bd58d06f",
+      "text": "[whispers][shy] Grrrrrrao… POOK."
     },
     "pook_mega": {
       "file": "pook_mega.mp3",
-      "hash": "3312952088",
-      "text": "[shouting][triumphant] גְרַאאאאווווו… פּוּק!"
+      "hash": "18cc4921c9",
+      "text": "[shouting][triumphant] GrrraAAAOOOO… פּוּק!"
     },
     "pook_grumpy": {
       "file": "pook_grumpy.mp3",
-      "hash": "51a1b2d05c",
-      "text": "[grumpy] גְרַאו! פּוּק!"
+      "hash": "f3e1c217c9",
+      "text": "[grumpy] Grrrao! פּוּק!"
     },
     "pook_tickled": {
       "file": "pook_tickled.mp3",
-      "hash": "40006e8e72",
-      "text": "[laughing] גְרַאווו… [giggles] פּוּק!"
+      "hash": "5878d77dbd",
+      "text": "[laughing] Grrrrrraooo… [giggles] POOK!"
     },
     "laugh1": {
       "file": "laugh1.mp3",
-      "hash": "4a4725f17b",
+      "hash": "6413c4d354",
       "text": "[giggles] חִי חִי חִי!"
     },
     "laugh2": {
       "file": "laugh2.mp3",
-      "hash": "a5c78bd3bb",
+      "hash": "37e4fe01c8",
       "text": "[laughing hard] הָה הָה הָה! דַּי!"
     },
     "tickle": {
       "file": "tickle.mp3",
-      "hash": "561380a369",
+      "hash": "9e7ff2f16d",
       "text": "[giggles] זֶה מְדַגְדֵּג!"
     },
     "stretch": {
       "file": "stretch.mp3",
-      "hash": "abf8011080",
+      "hash": "de8d0aee08",
       "text": "[surprised] הֵי! אֲנִי לֹא מַסְטִיק!"
     },
     "hungry": {
       "file": "hungry.mp3",
-      "hash": "d41002dfbf",
+      "hash": "66aa8ab847",
       "text": "[excited] אֲנִי רָעֵב! תִּזְרְקִי לִי מַשֶּׁהוּ לַפֶּה!"
     },
     "pressbelly": {
       "file": "pressbelly.mp3",
-      "hash": "5a5fdacbc1",
+      "hash": "03972a04f6",
       "text": "[groaning, very full] אוֹי, הַבֶּטֶן שֶׁלִּי! תִּלְחֲצִי עָלֶיהָ!"
     },
     "hot": {
       "file": "hot.mp3",
-      "hash": "9896343dc5",
+      "hash": "8230a78532",
       "text": "[panicking] חַם! חַם! חַם!"
     },
     "cold": {
       "file": "cold.mp3",
-      "hash": "e92286e7b0",
+      "hash": "e7dc89071d",
       "text": "[shivering] ק… ק… קַר לִי!"
     },
     "rocket": {
       "file": "rocket.mp3",
-      "hash": "7c9f334737",
+      "hash": "592ec610c8",
       "text": "[nervous] אוֹי וַאֲבוֹי…"
     },
     "fizz": {
       "file": "fizz.mp3",
-      "hash": "d982ef9ce3",
+      "hash": "f19fbd133b",
       "text": "[burps] אופס! סְלִיחָה!"
     },
     "chick": {
       "file": "chick.mp3",
-      "hash": "75ef84fcc9",
+      "hash": "566a8cceae",
       "text": "[confused] צִיף צִיף?"
     },
     "sneeze": {
       "file": "sneeze.mp3",
-      "hash": "75890c0ebe",
+      "hash": "df424516ab",
       "text": "[sneezes] אַ… אַ… אַפְּצִ'י!"
     },
     "balloon": {
       "file": "balloon.mp3",
-      "hash": "47d7194f76",
+      "hash": "94bd6d2683",
       "text": "[excited][shouting] אֲנִי עָף!"
     },
     "cry": {
       "file": "cry.mp3",
-      "hash": "3b6cca3b63",
+      "hash": "2a8c36486b",
       "text": "[crying] בּוּהוּהוּ! בָּצָל!"
     },
     "sour": {
       "file": "sour.mp3",
-      "hash": "980dec97a9",
+      "hash": "c09c406c2e",
       "text": "[disgusted] חָמוּץ!"
     },
     "yuck": {
       "file": "yuck.mp3",
-      "hash": "7734e49d8f",
+      "hash": "bd55b2c21a",
       "text": "[disgusted] אִיכְסָה פִיכְסָה!"
     },
     "ink": {
       "file": "ink.mp3",
-      "hash": "892a23886e",
+      "hash": "e102bb0889",
       "text": "[confused] בְּלוּפּ?"
     },
     "soap": {
       "file": "soap.mp3",
-      "hash": "f72be01958",
+      "hash": "11a9df49d1",
       "text": "[confused] זֶה לֹא עוּגָה!"
     },
     "jump": {
       "file": "jump.mp3",
-      "hash": "85ddf22529",
+      "hash": "7484432db5",
       "text": "[excited] אֲנִי רָץ! תִּלְחֲצִי, וַאֲנִי קוֹפֵץ!"
     },
     "crash": {
       "file": "crash.mp3",
-      "hash": "9a25ee3f21",
+      "hash": "3b623a4eb7",
       "text": "[excited] שַׂעֲרוֹת סָבְתָא!"
     },
     "oops": {
       "file": "oops.mp3",
-      "hash": "e97d16b639",
+      "hash": "64d9b5d183",
       "text": "[embarrassed] אופס!"
     },
     "where": {
       "file": "where.mp3",
-      "hash": "09f896a9e1",
-      "text": "[whispers][mischievous] תִּמְצְאִי אוֹתִי, וּתְדַגְדְּגִי אוֹתִי!"
+      "hash": "a7db92d1b3",
+      "text": "[whispers][mischievous] תמצאי אותי… ותדגדגי אותי!"
     },
     "kuku": {
       "file": "kuku.mp3",
-      "hash": "632d3dcd4c",
+      "hash": "24172d6e32",
       "text": "[mischievous] קוּקוּ!"
     },
     "notme": {
       "file": "notme.mp3",
-      "hash": "765bf39f75",
+      "hash": "f825186018",
       "text": "[laughing] לֹא אֲנִי!"
     },
     "gift": {
       "file": "gift.mp3",
-      "hash": "59556bc16b",
+      "hash": "2fb3aed517",
       "text": "[excited] מַתָּנָה! תִּפְתְּחִי, תִּפְתְּחִי!"
     },
     "want": {
       "file": "want.mp3",
-      "hash": "f1ea2170c6",
+      "hash": "15fd579d13",
       "text": "[hungry] בָּא לִי"
     },
     "wantbelly": {
       "file": "wantbelly.mp3",
-      "hash": "ca6ca9254d",
+      "hash": "4a6183582b",
       "text": "כְּבָר יֵשׁ לִי קְצָת בַּבֶּטֶן. בָּא לִי שֶׁיִּהְיוּ"
     },
     "toomuch": {
       "file": "toomuch.mp3",
-      "hash": "518ce2037a",
+      "hash": "ca4466c657",
       "text": "[groaning] אָכַלְתִּי יוֹתֵר מִדַּי! תִּלְחֲצִי לִי עַל הַבֶּטֶן, שֶׁיִּשָּׁאֲרוּ"
     },
     "toomuch2": {
       "file": "toomuch2.mp3",
-      "hash": "71fd390d49",
+      "hash": "ab7405720b",
       "text": "[panicking] אוֹי, זֶה יוֹתֵר מִדַּי!"
     },
     "more": {
       "file": "more.mp3",
-      "hash": "84cabcbbb0",
+      "hash": "6a8f0b32d1",
       "text": "[pouting] עוֹד קְצָת!"
     },
     "find": {
       "file": "find.mp3",
-      "hash": "bfdf135d41",
+      "hash": "666b9786f0",
       "text": "אֵיפֹה הַמִּסְפָּר"
     },
     "howmany": {
       "file": "howmany.mp3",
-      "hash": "056dd7a7fc",
+      "hash": "a82002b498",
       "text": "[curious] כַּמָּה יֵשׁ פֹּה?"
     },
     "after": {
       "file": "after.mp3",
-      "hash": "3613ff6b1f",
+      "hash": "aaf6e252d6",
       "text": "[curious] מִי בָּא אַחֲרֵי"
     },
     "between": {
       "file": "between.mp3",
-      "hash": "ce722f5012",
+      "hash": "bc716fb519",
       "text": "[curious] מִי בָּרַח בָּאֶמְצַע?"
     },
     "plus": {
       "file": "plus.mp3",
-      "hash": "dcb7e9d9f8",
+      "hash": "8af5b4e908",
       "text": "וְעוֹד"
     },
     "minus": {
       "file": "minus.mp3",
-      "hash": "f57f4b98d5",
+      "hash": "7c238af1e2",
       "text": "פָּחוֹת"
     },
     "howmuch": {
       "file": "howmuch.mp3",
-      "hash": "950a80d454",
+      "hash": "61e5b73314",
       "text": "[curious] כַּמָּה זֶה?"
     },
     "n1": {
       "file": "n1.mp3",
-      "hash": "6b4ad2c05c",
+      "hash": "23129a36e8",
       "text": "אַחַת!"
     },
     "n2": {
       "file": "n2.mp3",
-      "hash": "750753ec6a",
+      "hash": "927e97d01f",
       "text": "שְׁתַּיִם!"
     },
     "n3": {
       "file": "n3.mp3",
-      "hash": "e51c97f474",
+      "hash": "d16afbaa66",
       "text": "שָׁלוֹשׁ!"
     },
     "n4": {
       "file": "n4.mp3",
-      "hash": "1f6ecfa268",
+      "hash": "389f60b530",
       "text": "אַרְבַּע!"
     },
     "n5": {
       "file": "n5.mp3",
-      "hash": "b0bfb9849c",
+      "hash": "8be0f0b57f",
       "text": "חָמֵשׁ!"
     },
     "n6": {
       "file": "n6.mp3",
-      "hash": "2566ad172c",
+      "hash": "d754a9bbf4",
       "text": "שֵׁשׁ!"
     },
     "n7": {
       "file": "n7.mp3",
-      "hash": "9120cdd072",
+      "hash": "6a2c0eafb5",
       "text": "שֶׁבַע!"
     },
     "n8": {
       "file": "n8.mp3",
-      "hash": "7e3746a39b",
+      "hash": "0808ad59bb",
       "text": "שְׁמוֹנֶה!"
     },
     "n9": {
       "file": "n9.mp3",
-      "hash": "c2854c5773",
+      "hash": "85a24a9a63",
       "text": "תֵּשַׁע!"
     },
     "n10": {
       "file": "n10.mp3",
-      "hash": "48453fad25",
-      "text": "עֶשֶׂר!"
+      "hash": "9f7d08c00d",
+      "text": "עֶסֶר!"
     },
     "n11": {
       "file": "n11.mp3",
-      "hash": "2405bcb908",
+      "hash": "cfb1e6b137",
       "text": "אַחַת עֶשְׂרֵה!"
     },
     "n12": {
       "file": "n12.mp3",
-      "hash": "a606f2de0d",
+      "hash": "f6b694d129",
       "text": "שְׁתֵּים עֶשְׂרֵה!"
     },
     "n13": {
       "file": "n13.mp3",
-      "hash": "590faf317e",
+      "hash": "082c739fc6",
       "text": "שְׁלוֹשׁ עֶשְׂרֵה!"
     },
     "n14": {
       "file": "n14.mp3",
-      "hash": "849fd701d6",
+      "hash": "17002cb171",
       "text": "אַרְבַּע עֶשְׂרֵה!"
     },
     "n15": {
       "file": "n15.mp3",
-      "hash": "f77a6b129f",
+      "hash": "2a92bd773a",
       "text": "חֲמֵשׁ עֶשְׂרֵה!"
     },
     "n16": {
       "file": "n16.mp3",
-      "hash": "54fe858446",
+      "hash": "7fefca24db",
       "text": "שֵׁשׁ עֶשְׂרֵה!"
     },
     "n17": {
       "file": "n17.mp3",
-      "hash": "fe438a10e7",
-      "text": "שְׁבַע עֶשְׂרֵה!"
+      "hash": "7577cb3b47",
+      "text": "שֶׁבַע־עֶסְרֵה!"
     },
     "n18": {
       "file": "n18.mp3",
-      "hash": "47104cd997",
+      "hash": "14c1a0aa3f",
       "text": "שְׁמוֹנֶה עֶשְׂרֵה!"
     },
     "n19": {
       "file": "n19.mp3",
-      "hash": "a179903643",
-      "text": "תְּשַׁע עֶשְׂרֵה!"
+      "hash": "6104edfada",
+      "text": "תְּשַׁע־עֶסְרֵה!"
     },
     "n20": {
       "file": "n20.mp3",
-      "hash": "2a3b207e0e",
-      "text": "עֶשְׂרִים!"
+      "hash": "59aabd4759",
+      "text": "[excited] עשרים!"
     }
   },
   "provider": "elevenlabs",

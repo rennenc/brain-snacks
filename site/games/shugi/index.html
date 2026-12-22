@@ -110,7 +110,7 @@ body.ask #track{opacity:0}
 </nav>
 <button id="card" hidden></button>
 <div id="track" hidden><b></b><img alt=""></div>
-<div id="meter" hidden><img src="art/e_gift.webp" alt=""><i></i><i></i><i></i></div>
+<div id="meter" hidden><img src="art/e_gift.webp" alt=""><i></i><i></i><i></i><i></i><i></i></div>
 <button id="pook" hidden>פּוּק!</button>
 <div class="sr" id="live" aria-live="polite"></div>
 
@@ -121,7 +121,7 @@ body.ask #track{opacity:0}
 <div class="panel" id="album" hidden><div class="box"><h2>אלבום השטויות</h2><div class="grid" id="albumGrid"></div><button class="big" data-close>יאללה!</button></div></div>
 <div class="panel" id="settings" hidden><div class="box"><h2>הגדרות להורים</h2><div class="set">
   <label>מספרים במשחק<select id="sNum"><option value="slow">בהדרגה (מומלץ)</option><option value="now">כבר מההתחלה</option><option value="off">בלי מספרים</option></select></label>
-  <small>במצב ההדרגתי, שני הסיבובים הראשונים בכל משחק הם שטויות בלבד. אחר כך נכנסות בקשות עם מספרים, קצת בכל סיבוב.</small>
+  <small>במצב ההדרגתי, הסיבוב הראשון בכל משחק הוא שטויות בלבד. אחר כך נוסף עוד תרגיל בכל סיבוב, עד ארבעה.</small>
   <label>רמת המספרים<select id="sLvl"></select></label>
   <small>הרמה עולה ויורדת לבד לפי ההצלחה.</small>
   <label>קול<input type="checkbox" id="sVoice"></label><label>צלילים<input type="checkbox" id="sSfx"></label></div>
@@ -293,9 +293,9 @@ function mega(s,colors,done){ s.gag=null; s.busy=true; s.tintHold=false; s.setFa
   wait(()=>{ s.busy=false; done&&done(); },3); }
 
 /* ================= numbers, slipped in slowly ================= */
-const allowed=(game,n)=>{ // how many of the n beats in this round ask for a number; never all of them
-  const r=save.rounds[game]; if(save.numbers==='off') return 0; if(save.numbers==='now') return n-1; return r<2?0:Math.min(n-1,r<4?1:2); };
-function learned(good){ if(good){ save.slips=0; if(++save.streak>=4&&save.lvl<9){ save.lvl++; save.streak=0; } } else{ save.streak=0; if(++save.slips>=3){ save.slips=0; if(save.lvl>1) save.lvl--; } } persist(); }
+// how many numbers this round asks for: none in the first round of each place, then one more every round, up to 4
+const allowed=game=>save.numbers==='off'?0:save.numbers==='now'?4:Math.min(4,save.rounds[game]);
+function learned(good){ if(good){ save.slips=0; if(++save.streak>=3&&save.lvl<9){ save.lvl++; save.streak=0; } } else{ save.streak=0; if(++save.slips>=3){ save.slips=0; if(save.lvl>1) save.lvl--; } } persist(); }
 const dots=(a,b=0,x=0)=>`<span class="dots" aria-hidden="true">${'<i></i>'.repeat(a)}${'<i class="b"></i>'.repeat(b)}${'<i class="x"></i>'.repeat(x)}</span>`;
 const pics=(f,n)=>`<span class="grp">${`<img src="art/e_${f}.webp" alt="">`.repeat(n)}</span>`;
 const nv=n=>'n'+n; let lastAns=-1;
@@ -343,7 +343,7 @@ class Kitchen extends Scene{
   constructor(){ super(); this.s=new Shugi('sit'); this.beat=0; this.fly=[]; this.hold=null; this.slots=[]; this.belly=[]; this.want=null; this.layout(); this.startRound(); }
   layout(){ this.sz=clamp(Math.min(W/6.7,H*.17),46,104); this.ty=H-this.sz*.72-6; const s=this.s; s.x=W/2; s.y=this.ty-this.sz*.62; s.h=clamp(Math.min(s.y-Math.max(H*.2,112),W*.86),120,640); this.slots.forEach((q,i)=>this.place(q,i)); }
   place(q,i){ q.x=W/2+(i-2.5)*Math.min(this.sz*1.13,W/6.2); q.y=this.ty; }
-  startRound(){ this.beat=0; this.numBeats=new Set(shuf([1,2]).slice(0,allowed('kitchen',3))); if(save.numbers==='now') this.numBeats=new Set([1,2]); meter(0); this.next(); }
+  startRound(){ this.beat=0; const n=allowed('kitchen'); this.beats=Math.max(3,n+1); this.numBeats=new Set(shuf([1,2,3,4].slice(0,this.beats-1)).slice(0,n)); meter(0,this.beats); this.next(); }
   next(){ const s=this.s; s.infT=0; this.belly=[]; this.ready=false; this.tries=0; s.base='n'; s.setFace('n',.1); this.want=this.numBeats.has(this.beat)?this.order():null; $('#pook').hidden=!this.want; $('#pook').classList.remove('go');
     this.fill(); if(this.want){ const w=this.want; showCard(w.t,w.q,w.s); this.swell(); } else{ hideCard(); if(this.beat===0) say('hungry'); } }
   order(){ const L=save.lvl, f=pick(['strawberry','cookie','banana','cupcake','donut']); let f2=pick(['strawberry','cookie','banana','cupcake','donut'].filter(x=>x!==f)), n,k,a,b;
@@ -390,7 +390,7 @@ class Kitchen extends Scene{
     else this.over(); }
   over(){ const s=this.s,w=this.want; if(s.busy) return; this.tries++; if(this.tries===1) learned(false); say('toomuch2'); const cols=this.colors();   // too many: the funny one
     gag(s,cols,{amount:1.35,dur:2.2,end:'full',spin:false,after:.75,onEnd:()=>{ const f=this.belly[0]; while(this.belly.length>w.n){ this.belly.pop(); const [x,y]=s.mouth; part(x,y,'',{e:f,s:44,v:rnd(300,600),a:rnd(-2.6,-.5),g:900,life:1.6}); } this.swell(); this.bump=1; word(`נִשְׁאֲרוּ ${w.n}. עַכְשָׁיו פּוּק!`,W/2,H*.2,null,{life:2.4}); } }); }
-  finish(){ const s=this.s; s.jit=0; s.base='n'; this.done=true; mega(s,this.colors(),()=>{ this.done=false; this.beat++; meter(this.beat); if(this.beat>=3) endRound('kitchen'); else this.next(); }); }
+  finish(){ const s=this.s; s.jit=0; s.base='n'; this.done=true; mega(s,this.colors(),()=>{ this.done=false; this.beat++; meter(this.beat); if(this.beat>=this.beats) endRound('kitchen'); else this.next(); }); }
   tap(x,y){ const s=this.s; if(s.floaty){ s.gag&&(s.gag.t=s.gag.dur); return; } if(s.busy) return; s.poke(-5);
     if(this.want){ if(this.belly.length&&s.onBelly(x,y)){ const f=this.belly.pop(), [mx,my]=s.mouth; s.setFace('wide',.4); sfx.toot(1.8,.14); part(mx,my,'',{e:f,s:44,v:rnd(260,420),a:rnd(-2.4,-.7),g:900,life:1.4}); bubble(mx,my,PLAIN[f]); this.swell(); this.bump=1; if(this.belly.length) say(nv(this.belly.length)); } else{ s.setFace('laugh',.7); sfx.giggle(); } return; }
     if(this.ready){ hush(); this.finish(); return; }
@@ -426,7 +426,7 @@ function rr(x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r)
 class Fair extends Scene{
   constructor(){ super(); this.s=new Shugi('run'); this.layout(); this.startRound(); }
   layout(){ this.u=clamp(Math.min(H/700,W/620),.5,1.4); const s=this.s; s.h=235*this.u; s.x=W*(W>H?.26:.3); s.y=H*.84; if(this.gate) this.placeGate(); }
-  startRound(){ const n=allowed('fair',3); this.len=save.numbers==='now'?34:38; this.t=0; this.off=0; this.things=[]; this.vy=0; this.jumps=0; this.sp=1; this.next=1.2; this.gates=n===0?[]:n===1?[.5]:[.35,.7]; this.over=false; this.gate=null; this.ate=[]; const s=this.s; s.lift=0; s.rot=0; s.infT=0; s.base='n'; track(0,'ferris'); this.hint=true; say('jump'); wait(()=>{ if(this.hint) word('לוֹחְצִים וְקוֹפְצִים!',W/2,H*.35,null,{life:2.6}); },.4); }
+  startRound(){ const n=allowed('fair'); this.len=34+n*3; this.t=0; this.off=0; this.things=[]; this.vy=0; this.jumps=0; this.sp=1; this.next=1.2; this.gates=[[],[.5],[.35,.7],[.25,.5,.75],[.18,.38,.58,.78]][n]; this.over=false; this.gate=null; this.ate=[]; const s=this.s; s.lift=0; s.rot=0; s.infT=0; s.base='n'; track(0,'ferris'); this.hint=true; say('jump'); wait(()=>{ if(this.hint) word('לוֹחְצִים וְקוֹפְצִים!',W/2,H*.35,null,{life:2.6}); },.4); }
   get ground(){ return this.s.lift<=0; }
   jump(){ const s=this.s; if(this.gate||this.over) return; this.hint=false; if(s.float>0){ this.vy=430*this.u; sfx.toot(2,.1); part(...s.belly,'',{e:'puff',s:40,v:80,g:40}); return; }
     if(this.slip>0) return; if(this.jumps<2){ this.vy=(this.jumps?760:880)*this.u; if(this.jumps){ sfx.toot(1.6,.2); part(...s.belly,'',{e:'puff',s:55,v:100,a:Math.PI/2,g:0}); s.whip=1; } else sfx.hop(); this.jumps++; s.poke(4); } }
@@ -484,7 +484,7 @@ class Fair extends Scene{
 class Bags extends Scene{
   constructor(){ super(); this.b=[0,1,2,3].map(i=>{ const s=new Shugi('peek'); return {i,s,off:1,to:1,who:null,t:0,sh:0}; }); this.layout(); this.startRound(); }
   layout(){ const row=W>H*1.25, cols=row?4:2, rows=row?1:2, top=Math.max(84,H*(row?.2:.15)), bw=Math.min(W/cols*.94,(H-top-14)/rows*.82), bh=bw*1.221; this.bw=bw; this.b.forEach((b,i)=>{ b.x=W/2+((i%cols)-(cols-1)/2)*Math.min(W/cols,bw*1.12)-bw/2; b.y=row?(H-bh)*.72:top+Math.floor(i/cols)*((H-top-10)/rows)+((H-top-10)/rows-bh)/2; b.s.h=bw*.601; }); }
-  startRound(){ this.laugh=0; this.need=12; this.next=.9; this.wave=0; this.pops=0; this.nums=allowed('bag',3); this.every=this.nums===0?0:this.nums===1?5:3; this.q=null; this.end=false; track(0,'womanhat'); $('#track').classList.add('laugh'); say('where'); wait(()=>word('אֵיפֹה שׁוּגִי? תְּדַגְדְּגִי אוֹתוֹ!',W/2,H*.12+40,clamp(W*.05,22,42),{life:2.4}),.3); }
+  startRound(){ this.laugh=0; this.need=12; this.next=.9; this.wave=0; this.pops=0; this.nums=allowed('bag'); this.every=[0,5,3,2,2][this.nums]; this.q=null; this.end=false; track(0,'womanhat'); $('#track').classList.add('laugh'); say('where'); wait(()=>word('אֵיפֹה שׁוּגִי? תְּדַגְדְּגִי אוֹתוֹ!',W/2,H*.12+40,clamp(W*.05,22,42),{life:2.4}),.3); }
   pop(b,who='shugi',stay=1.7){ b.who=who; b.to=0; b.t=stay; b.hit=false; b.n=null; b.s.setFace('n',.1); b.s.infT=0; sfx.pop(.8); }
   hide(b){ b.to=1; b.t=0; }
   update(dt){ for(const b of this.b){ const s=b.s; s.update(dt); gagUpdate(s,dt); b.off=lerp(b.off,b.to,1-Math.exp(-dt*(b.to?9:13))); b.sh=Math.max(0,b.sh-dt*2); if(b.to===0&&!s.gag&&!this.q&&(b.t-=dt)<0&&!this.end) this.hide(b); this.pos(b); }
@@ -511,7 +511,7 @@ class Bags extends Scene{
       g.restore(); } } }
 
 /* ================= flow ================= */
-const meter=n=>{ $$('#meter i').forEach((e,i)=>e.classList.toggle('on',i<n)); };
+const meter=(n,of)=>$$('#meter i').forEach((e,i)=>{ e.classList.toggle('on',i<n); if(of) e.hidden=i>=of; });
 const track=(p,icon)=>{ $('#track b').style.width=`calc(${clamp(p,0,1)*100}% - 6px)`; if(icon) $('#track img').src=`art/e_${icon==='womanhat'?'gift':icon}.webp`; };
 function go(m){ hush(); mode=m; bubbles=[]; parts=[]; words=[]; splats=[]; shake=0; if(flourA>0){ flourA=0; fg.clearRect(0,0,W,H); } hideCard(); $('#pook').hidden=true; const h=m==='home';
   $('.home').hidden=!h; $('#title').hidden=!h; $('#worlds').hidden=!h; $('#hatsBtn').hidden=!h; $('#albumBtn').hidden=!h; $('#gear').hidden=!h; $('#back').hidden=h; $('#meter').hidden=m!=='kitchen'; $('#track').hidden=!(m==='fair'||m==='bag'); $('#track').classList.remove('laugh');
