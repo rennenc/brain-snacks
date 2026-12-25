@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אוהל שווה שוקיים</title>
+<meta name="description" content="משולש שווה שוקיים ומשולש שווה צלעות. פותחים וסוגרים אוהל ורואים איך הזוויות משתנות יחד.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../../shared/archimedes/kit.css">
+<style>
+:root{--sky:light-dark(#ffd59a,#2c1d46);--sea:light-dark(#b8752a,#4b2c14);--deep:light-dark(#8c5518,#321c0b);--foam:light-dark(#f5d79a,#8f6a35)}
+input[type=range]{width:100%;max-width:440px;display:block;margin:auto;accent-color:var(--hot);border:0;background:none;height:44px}
+.fine{direction:ltr}#hd{font-size:26px;font-weight:700;min-width:90px;text-align:center;align-self:center}
+</style>
+</head>
+<body class="topic">
+<a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+<header><div class="wrap"><div class="txt"><h1>אוהל שווה שוקיים</h1><p>משולש שווה שוקיים ומשולש שווה צלעות. פותחים וסוגרים אוהל ורואים איך הזוויות משתנות יחד.</p></div><div id="pic"></div></div></header>
+<svg class="waves" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0V26H0z" fill="var(--sea)"/></svg>
+<main class="wrap">
+<section class="card" id="lab">
+<h2>מקימים אוהל</h2>
+<p>שני מוטות האוהל שווים תמיד. חשבו קודם מה צריכה להיות זווית הראש, כוונו אותה, ורק אז בדקו.</p>
+<ul class="goals" id="goals"></ul>
+<p class="msg" id="msg" aria-live="polite"></p>
+<svg class="board" id="bd" viewBox="0 0 400 230" role="img" aria-label="אוהל שווה שוקיים"></svg>
+<input type="range" id="rg" min="10" max="170" step="2" value="50" aria-label="זווית הראש">
+<div class="tools fine"><button class="ghost" id="dn" aria-label="להקטין את זווית הראש">−</button><span id="hd"></span><button class="ghost" id="up" aria-label="להגדיל את זווית הראש">+</button></div>
+<div class="tools"><button class="big" id="ck">בדיקה</button></div>
+</section>
+<section class="card" id="rules"></section>
+<section class="card quiz" id="quiz"></section>
+<nav class="next" id="next"></nav>
+</main>
+<script type="module">
+import {topicPage,goals,say} from '../../shared/archimedes/kit.js';
+
+topicPage('iso');
+const $=id=>document.getElementById(id),msg=(html,c)=>say($('msg'),html,c);
+const GO=[['זוויות בסיס של 70°',40],['זווית ראש ישרה',90],['זוויות בסיס של 35°',110],['אוהל שווה צלעות',60],['זווית ראש כפולה מזווית בסיס',90],['זווית בסיס כפולה מזווית ראש',36]];
+const g=goals($('goals'),'iso',GO.map(x=>x[0]));let win=false;
+function draw(open){const h=+$('rg').value,b=(180-h)/2,t=h/2*Math.PI/180,l=Math.min(185,190/Math.sin(t)),x=l*Math.sin(t),y=l*Math.cos(t),top=205-y,arc=(cx,cy,r,s,e)=>{const f=d=>[cx+r*Math.cos(d*Math.PI/180),cy-r*Math.sin(d*Math.PI/180)].map(n=>n.toFixed(1)).join(' ');return `<path d="M${cx} ${cy}L${f(s)}A${r} ${r} 0 0 0 ${f(e)}Z" fill="`};
+ $('hd').textContent=h+'°';
+ $('bd').innerHTML=`<path d="M0 205H400" stroke="var(--line)" stroke-width="4"/><polygon points="${200-x},205 ${200+x},205 200,${top}" class="shape"/>`+arc(200-x,205,30,0,b)+'#ff8d6e"/>'+arc(200+x,205,30,180-b,180)+'#ff8d6e"/>'+arc(200,top,26,270-h/2,270+h/2)+`#ffc93c"/><path d="M200 ${top}V205" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/><path d="M${200-x} 205L200 ${top}L${200+x} 205" fill="none" stroke="var(--hot)" stroke-width="6" stroke-linejoin="round"/>`+(open?`<text x="${Math.max(24,200-x+4)}" y="220">${b}°</text><text x="${Math.min(376,200+x-4)}" y="220">${b}°</text>`:'')}
+const ask=()=>msg('האתגר: '+GO[g.i][0]+'. איזו זווית ראש צריך?');
+const ch=d=>{if(win)return;$('rg').value=+$('rg').value+d;draw()};
+$('rg').oninput=()=>draw();$('dn').onclick=()=>ch(-2);$('up').onclick=()=>ch(2);
+$('ck').onclick=()=>{if(win){if(g.done)g.again();win=false;$('rg').disabled=false;$('rg').value=50;$('ck').textContent='בדיקה';ask();draw();return}
+ const h=+$('rg').value,b=(180-h)/2;draw(1);const c=`זווית הראש ${h}°, וכל זווית בסיס <bdi class="m">(180 − ${h}) : 2 = ${b}</bdi> מעלות.`;
+ if(h===GO[g.i][1]){win=true;$('rg').disabled=true;g.hit();$('ck').textContent=g.done?'שוב מההתחלה':'לאתגר הבא';msg('האוהל עומד! '+c+(h===60?' כל הזוויות שוות, ולכן גם כל הצלעות.':''),'g')}else msg('עוד לא. '+c,'b')};
+ask();draw();
+</script>
+</body>
+</html>

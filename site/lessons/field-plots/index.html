@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חלקות השדה</title>
+<meta name="description" content="שטח והיקף של מלבן, ריבוע, משולש וצורות מורכבות. מגדרים שדות לפי הזמנה.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../../shared/archimedes/kit.css">
+<style>
+:root{--sky:light-dark(#ffe39a,#2b2a4a);--sea:light-dark(#4d8b3a,#1c3a1c);--deep:light-dark(#386a29,#122812);--foam:light-dark(#bfe08f,#527c43)}
+.meter{display:flex;justify-content:center;gap:28px;font-size:20px;font-weight:700;margin-bottom:8px}.meter b{font-size:30px}
+.tri{border-top:3px solid var(--soft);margin-top:22px;padding-top:20px}.tri h3{font-size:22px;margin-bottom:6px}
+input[type=range]{width:100%;max-width:440px;display:block;margin:auto;accent-color:var(--hot);border:0;background:none;height:44px}
+</style>
+</head>
+<body class="topic">
+<a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+<header><div class="wrap"><div class="txt"><h1>חלקות השדה</h1><p>שטח והיקף של מלבן, ריבוע, משולש וצורות מורכבות. מגדרים שדות לפי הזמנה.</p></div><div id="pic"></div></div></header>
+<svg class="waves" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0V26H0z" fill="var(--sea)"/></svg>
+<main class="wrap">
+<section class="card" id="lab">
+<h2>מגדלים שדה לפי הזמנה</h2>
+<p>הקישו על משבצות או גררו עליהן כדי לזרוע. השטח הוא מספר המשבצות, וההיקף הוא אורך הגדר מסביב. השדה חייב להיות מחובר.</p>
+<ul class="goals" id="goals"></ul>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="meter"><span>שטח <b id="ar">0</b></span><span>היקף <b id="pe">0</b></span></div>
+<svg class="board" id="bd" viewBox="0 0 400 400" tabindex="0" role="application" aria-label="שדה של 8 על 8 משבצות. חצים להזזה, רווח לזריעה"></svg>
+<div class="tools"><button class="ghost" id="clear">ניקוי השדה</button><button class="big" id="nx" hidden>להזמנה הבאה</button></div>
+<div class="tri"><h3>ומה עם משולש?</h3><p>הזיזו את הקודקוד לאורך הקו. הבסיס 10 והגובה 8 לא משתנים, ולכן גם השטח לא: <bdi class="m">10 · 8 : 2 = 40</bdi>. בדקו גם כשהגובה יוצא מחוץ למשולש.</p>
+<svg class="board" id="tr" viewBox="0 0 400 240" role="img" aria-label="משולש שהקודקוד שלו זז במקביל לבסיס"></svg><input type="range" id="ap" min="20" max="380" value="150" aria-label="מיקום הקודקוד"></div>
+</section>
+<section class="card" id="rules"></section>
+<section class="card quiz" id="quiz"></section>
+<nav class="next" id="next"></nav>
+</main>
+<script type="module">
+import {topicPage,goals,say} from '../../shared/archimedes/kit.js';
+
+topicPage('are');
+const $=id=>document.getElementById(id),msg=(html,c)=>say($('msg'),html,c);
+const GO=[[12,14,'<bdi class="m">3 · 4 = 12</bdi>, והגדר <bdi class="m">2·3 + 2·4 = 14</bdi>.'],[12,16,'אותו שטח, גדר ארוכה יותר! למשל 2 על 6.'],[9,12,'ריבוע: מכל המלבנים עם שטח 9, לו הגדר הקצרה ביותר.'],[8,12,'אם מורידים פינה מריבוע 3 על 3, השטח קטן וההיקף נשאר 12!'],[5,12,'הפעם הצורה צרה: שטח קטן עם גדר ארוכה.'],[8,18,'שורה ארוכה, או כל נחש שלא נוגע בעצמו.']];
+const g=goals($('goals'),'are',GO.map(([a,p])=>`שטח ${a}, היקף ${p}`));let f=new Set(),paint=null,win=false,cur=[3,3],kb=false;
+const nb=(x,y)=>[[x+1,y],[x-1,y],[x,y+1],[x,y-1]].map(q=>q.join());
+function draw(){let s='',per=0;for(let x=0;x<8;x++)for(let y=0;y<8;y++){const on=f.has(x+','+y);s+=`<rect x="${x*50+1}" y="${y*50+1}" width="48" height="48" rx="5" fill="${on?'#6fb84a':'var(--soft)'}"/>`;if(on)s+=`<path d="M${x*50+25} ${y*50+38}V${y*50+14}m0 10l-9-7m9 7l9-7" stroke="#ffe08a" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+ for(const k of f){const [x,y]=k.split(',').map(Number),X=x*50,Yy=y*50,e=[[X+50,Yy,X+50,Yy+50],[X,Yy,X,Yy+50],[X,Yy+50,X+50,Yy+50],[X,Yy,X+50,Yy]];nb(x,y).forEach((n,i)=>{if(!f.has(n)){per++;const [a,b,c,d]=e[i].map(v=>Math.max(3,Math.min(397,v)));s+=`<path d="M${a} ${b}L${c} ${d}" stroke="#8a4b22" stroke-width="6" stroke-linecap="round"/>`}})}
+ if(kb)s+=`<rect x="${cur[0]*50+4}" y="${cur[1]*50+4}" width="42" height="42" rx="5" fill="none" stroke="var(--hot)" stroke-width="4"/>`;
+ $('bd').innerHTML=s;$('ar').textContent=f.size;$('pe').textContent=per;return per}
+const joined=()=>{const st=[[...f][0]],seen=new Set(st);while(st.length){const [x,y]=st.pop().split(',').map(Number);for(const n of nb(x,y))if(f.has(n)&&!seen.has(n)){seen.add(n);st.push(n)}}return seen.size===f.size};
+function check(){const per=draw(),go=GO[g.i];if(win||!go||f.size!==go[0]||per!==go[1])return;if(!joined()){msg('המספרים נכונים, אבל השדה מחולק לחלקים נפרדים. חברו אותו.','b');return}
+ win=true;g.hit();msg('ההזמנה מוכנה! '+go[2],'g');$('nx').hidden=false;$('nx').textContent=g.done?'שוב מההתחלה':'להזמנה הבאה'}
+const ask=()=>msg(`ההזמנה: שדה בשטח ${GO[g.i][0]} ובהיקף ${GO[g.i][1]}.`);
+const at=e=>{const b=$('bd').getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top].map(v=>Math.max(0,Math.min(7,Math.floor(v/b.width*8))))};
+const put=k=>{if(win)return;if(paint)f.add(k);else f.delete(k);check()};
+$('bd').addEventListener('pointerdown',e=>{e.preventDefault();kb=false;const k=at(e).join();paint=!f.has(k);$('bd').setPointerCapture(e.pointerId);put(k)});
+$('bd').addEventListener('pointermove',e=>{if(paint!==null)put(at(e).join())});
+for(const x of ['pointerup','pointercancel'])$('bd').addEventListener(x,()=>paint=null);
+$('bd').addEventListener('keydown',e=>{const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d&&e.key!==' ')return;e.preventDefault();kb=true;if(d){cur=cur.map((v,i)=>Math.max(0,Math.min(7,v+d[i])));draw()}else{paint=!f.has(cur.join());put(cur.join());paint=null}});
+$('clear').onclick=()=>{if(!win){f.clear();draw()}};
+$('nx').onclick=()=>{if(g.done)g.again();win=false;f.clear();$('nx').hidden=true;ask();draw()};
+ask();draw();
+// the apex slides along a line parallel to the base: the area never changes
+const apex=()=>{const x=+$('ap').value;$('tr').innerHTML=`<path d="M10 40H390" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/><polygon points="100,200 300,200 ${x},40" class="shape"/><path d="M${x} 40V200${x<100?'H100':x>300?'H300':''}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${x}" cy="40" r="9" fill="var(--hot)"/><text x="${x>350?x-16:x+16}" y="125">8</text><text x="200" y="222">10</text>`};
+$('ap').oninput=apex;apex();
+</script>
+</body>
+</html>

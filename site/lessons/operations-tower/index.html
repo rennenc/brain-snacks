@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מגדל הפעולות</title>
+<meta name="description" content="חזקות, שורשים וסדר פעולות חשבון. בונים מקדש, אבן אחר אבן, ורק בסדר הנכון.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../../shared/archimedes/kit.css">
+<style>
+:root{--sky:light-dark(#ffcf8f,#3a2350);--sea:light-dark(#a8442c,#4a1d1c);--deep:light-dark(#7d2d1b,#30100f);--foam:light-dark(#f3b48c,#8a4434)}
+.ex{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(23px,6.200vw,34px);font-weight:700}
+.ex>div{background:var(--soft);border-radius:10px;padding:6px 18px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;min-height:58px}
+.ex .old{opacity:.6;font-size:.72em;min-height:40px}
+.ex button{background:var(--sun);color:#10292f;min-width:46px;padding:0 8px;margin:0 3px;box-shadow:0 3px 0 #0004}
+.ex .old b,.ex .hot{color:var(--hot)}
+</style>
+</head>
+<body class="topic">
+<a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+<header><div class="wrap"><div class="txt"><h1>מגדל הפעולות</h1><p>חזקות, שורשים וסדר פעולות חשבון. בונים מקדש, אבן אחר אבן, ורק בסדר הנכון.</p></div><div id="pic"></div></div></header>
+<svg class="waves" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0V26H0z" fill="var(--sea)"/></svg>
+<main class="wrap">
+<section class="card" id="lab">
+<h2>מה פותרים קודם?</h2>
+<p>הקישו על סימן הפעולה שאפשר לפתור עכשיו, ואז בחרו את התוצאה. כל צעד נכון מוסיף שורה לפתרון.</p>
+<ul class="goals" id="goals"></ul>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="ex" id="ex"></div><div class="tools" id="tools"></div>
+</section>
+<section class="card" id="rules"></section>
+<section class="card quiz" id="quiz"></section>
+<nav class="next" id="next"></nav>
+</main>
+<script type="module">
+import {topicPage,goals,say} from '../../shared/archimedes/kit.js';
+import {R,mix} from '../../shared/archimedes/topics.js';
+topicPage('num');
+const $=id=>document.getElementById(id),msg=(html,c)=>say($('msg'),html,c);
+const n=v=>({v}),o=(op,a,b)=>({op,a,b}),plus=(a,b)=>o('+',a,b),minus=(a,b)=>o('−',a,b),times=(a,b)=>o('·',a,b),div=(a,b)=>o(':',a,b),sq=a=>o('²',a),root=a=>o('√',a);
+const LEVELS=[
+ ()=>plus(n(R(2,12)),times(n(R(2,9)),n(R(2,9)))),
+ ()=>{const b=R(1,6);return times(minus(n(b+R(2,6)),n(b)),n(R(2,9)))},
+ ()=>{const k=R(3,9);return minus(times(root(n(k*k)),n(R(2,6))),n(R(1,5)))},
+ ()=>{const d=R(2,5),q=R(2,8);return plus(div(n(d*q),n(d)),sq(n(R(2,7))))},
+ ()=>{const d=R(1,5);return plus(n(R(2,9)),times(n(R(2,5)),sq(minus(n(d+R(2,4)),n(d)))))},
+ ()=>{const c=R(2,5),a=R(1,c),k=R(4,10);return minus(plus(root(n(k*k)),div(n(c*R(2,6)*2),n(c))),sq(n(R(1,2))))}];
+const NAMES={'+':'חיבור','−':'חיסור','·':'כפל',':':'חילוק','²':'העלאה בריבוע','√':'שורש'},P={'+':1,'−':1,'·':2,':':2,'²':3,'√':3};
+const calc=t=>({'+':(a,b)=>a+b,'−':(a,b)=>a-b,'·':(a,b)=>a*b,':':(a,b)=>a/b,'²':a=>a*a,'√':a=>Math.sqrt(a)})[t.op](t.a.v,t.b?.v);
+const ready=t=>t.op&&!t.a.op&&!t.b?.op;
+const first=t=>!t.op?null:ready(t)?t:first(t.a)||first(t.b||n(0));
+let tree,lines,pend,ops;
+const g=goals($('goals'),'num',LEVELS.map((_,i)=>'אבן '+(i+1)));
+const html=(t,live)=>{if(!t.op)return `<span>${t.v}</span>`;
+ const s=live?`<button data-n="${ops.push(t)-1}" aria-label="${NAMES[t.op]}">${t.op}</button>`:`<b>${t.op}</b>`,w=(c,r)=>{const h=html(c,live);return c.op&&(P[c.op]<P[t.op]||r&&P[c.op]===P[t.op])?`<span>(</span>${h}<span>)</span>`:h};
+ return t.op==='√'?s+w(t.a):t.op==='²'?w(t.a)+s:w(t.a)+s+w(t.b,1)};
+function draw(){ops=[];$('ex').innerHTML=lines.map(l=>`<div class="old">${l}</div>`).join('')+`<div>${html(tree,!pend)}</div>`;
+ if(pend){const v=calc(pend),near=mix([v+1,v+2,v+10,Math.abs(v-1),pend.op==='²'?pend.a.v*2:v+3]).filter(x=>x!==v);$('tools').innerHTML=mix([v,...[...new Set(near)].slice(0,2)]).map(x=>`<button class="big" data-v="${x}">${x}</button>`).join('')}
+ else $('tools').innerHTML=!tree.op?`<button class="big" data-new>${g.done?'בונים עוד מקדש':'לתרגיל הבא'}</button>`:''}
+function start(){tree=LEVELS[g.i]();lines=[];pend=null;msg('מאיפה מתחילים?');draw()}
+$('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=ops[b.dataset.n];
+ if(ready(t)){pend=t;msg(`נכון, עכשיו ${NAMES[t.op]}. כמה יוצא <bdi class="m">${t.op==='√'?'√'+t.a.v:t.op==='²'?t.a.v+'²':t.a.v+' '+t.op+' '+t.b.v}</bdi>?`,'g');draw()}
+ else msg(`עוד לא. כדי לעשות ${NAMES[t.op]} צריך קודם לדעת מה יש בשני הצדדים. חפשו ${first(tree)&&P[first(tree).op]<P[t.op]?'את הסוגריים':'פעולה שקודמת לה: '+NAMES[first(t).op]}.`,'b')};
+$('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('new' in b.dataset){if(g.done)g.again();start();return}
+ const v=calc(pend);if(+b.dataset.v!==v){b.disabled=true;b.style.opacity=.4;msg(pend.op==='²'?`בריבוע פירושו כפול עצמו: <bdi class="m">${pend.a.v} · ${pend.a.v}</bdi>`:'לא בדיוק. נסו שוב.','b');return}
+ lines.push(html(tree));delete pend.op;pend.v=v;pend=null;
+ if(!tree.op){g.hit();msg(g.done?'אאוריקה! המקדש עומד. כל האבנים הונחו בסדר הנכון.':'האבן במקומה!','g')}else msg('יפה. מה הפעולה הבאה?','g');draw()};
+start();
+</script>
+</body>
+</html>

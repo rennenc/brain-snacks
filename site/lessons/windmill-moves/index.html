@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>טחנת התנועות</title>
+<meta name="description" content="הזזה, שיקוף וסיבוב. מובילים את הצורה אל הצל שלה בכמה שפחות פעולות.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../../shared/archimedes/kit.css">
+<style>
+:root{--sky:light-dark(#bfe6ff,#17264d);--sea:light-dark(#2f7d5b,#12382b);--deep:light-dark(#205c42,#0b271e);--foam:light-dark(#a9dcb4,#3f7d60)}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.pad button{background:var(--soft);font-weight:700;padding:8px 4px;line-height:1.200}
+.pad .o{background:var(--sun);color:#10292f}
+</style>
+</head>
+<body class="topic">
+<a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+<header><div class="wrap"><div class="txt"><h1>טחנת התנועות</h1><p>הזזה, שיקוף וסיבוב. מובילים את הצורה אל הצל שלה בכמה שפחות פעולות.</p></div><div id="pic"></div></div></header>
+<svg class="waves" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0V26H0z" fill="var(--sea)"/></svg>
+<main class="wrap">
+<section class="card" id="lab">
+<h2>מגיעים אל הצל</h2>
+<p>הביאו את הצורה הכחולה בדיוק על הצל האדום. השיקוף הוא ביחס לקווים המקווקווים, והסיבוב הוא סביב הנקודה O. כמה הזזות ברצף נחשבות לפעולה אחת.</p>
+<ul class="goals" id="goals"></ul>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="bd"></div>
+<div class="pad" id="pad"><button data-m="r">ימינה →</button><button data-m="l">שמאלה ←</button><button data-m="u">למעלה ↑</button><button data-m="d">למטה ↓</button><button class="o" data-m="v">שיקוף בקו העומד</button><button class="o" data-m="h">שיקוף בקו השוכב</button><button class="o" data-m="c">סיבוב 90° עם השעון</button><button class="o" data-m="w">סיבוב 90° נגד השעון</button></div>
+<div class="tools"><button class="ghost" id="undo">ביטול פעולה</button><button class="ghost" id="again">התחלה מחדש</button><button class="big" id="nx" hidden>לשלב הבא</button></div>
+</section>
+<section class="card" id="rules"></section>
+<section class="card quiz" id="quiz"></section>
+<nav class="next" id="next"></nav>
+</main>
+<script type="module">
+import {topicPage,goals,say} from '../../shared/archimedes/kit.js';
+import {G,Y,grid} from '../../shared/archimedes/topics.js';
+topicPage('tra');
+const $=id=>document.getElementById(id),msg=(html,c)=>say($('msg'),html,c);
+const L=[[1,5],[4,5],[4,6],[2,6],[2,9],[1,9]];
+const MV={r:([x,y])=>[x+1,y],l:([x,y])=>[x-1,y],u:([x,y])=>[x,y+1],d:([x,y])=>[x,y-1],v:([x,y])=>[10-x,y],h:([x,y])=>[x,10-y],c:([x,y])=>[y,10-x],w:([x,y])=>[10-y,x]};
+const kind=m=>'rlud'.includes(m)?'t':m;
+const LV=[['rrrrdddd',1],['v',1],['h',1],['cc',2],['crd',2],['vll',2],['hcu',3]];
+const g=goals($('goals'),'tra',LV.map((_,i)=>'שלב '+(i+1)));
+const run=(p,s)=>[...s].reduce((q,m)=>q.map(MV[m]),p),key=p=>p.map(q=>q.join()).sort().join(' ');
+let s,win;
+const count=()=>[...s].filter((m,i)=>!(i&&kind(m)==='t'&&kind(s[i-1])==='t')).length;
+const poly=(p,c)=>`<polygon points="${p.map(([x,y])=>G(x)+','+Y(y)).join(' ')}" ${c}/>`;
+function draw(){const [t]=LV[Math.min(g.i-(win?1:0),LV.length-1)],a=run(L,s);
+ $('bd').innerHTML=grid(`<path d="M200 14V386M14 200H386" stroke="var(--line)" stroke-width="4" stroke-dasharray="9 7"/>`+poly(run(L,t),'fill="var(--hot)" fill-opacity=".22" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5"')+poly(a,'class="shape" fill-opacity=".85"')+`<circle cx="${G(a[0][0])}" cy="${Y(a[0][1])}" r="6" fill="var(--line)"/><circle cx="200" cy="200" r="7" fill="var(--ink)"/><text x="215" y="185">O</text>`)}
+function start(){s='';win=false;$('nx').hidden=true;msg(`אפשר להגיע ב${LV[g.i][1]===1?'פעולה אחת':'־'+LV[g.i][1]+' פעולות'}. תכננו לפני שלוחצים.`);draw()}
+$('pad').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m||win)return;const q=run(L,s+m);
+ if(q.flat().some(n=>n<0||n>10)){msg('הפעולה הזאת מוציאה את הצורה מהלוח.','b');return}
+ s+=m;const c=count(),par=LV[g.i][1];
+ if(key(q)===key(run(L,LV[g.i][0]))){win=true;g.hit();$('nx').hidden=false;$('nx').textContent=g.done?'שוב מההתחלה':'לשלב הבא';msg(c<=par?`אאוריקה! ${c===1?'פעולה אחת':c+' פעולות'}.`:`הגעתם ב־${c} פעולות. אפשר גם ב־${par}. רוצים לנסות שוב?`,'g')}
+ else msg(`${c===1?'פעולה אחת':c+' פעולות'} עד עכשיו.`);draw()};
+$('undo').onclick=()=>{if(win||!s)return;s=s.slice(0,-1);msg(s?`${count()===1?'פעולה אחת':count()+' פעולות'} עד עכשיו.`:'חזרנו להתחלה.');draw()};
+$('again').onclick=()=>{if(!win)start()};
+$('nx').onclick=()=>{if(g.done)g.again();start()};
+start();
+</script>
+</body>
+</html>

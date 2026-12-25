@@ -441,6 +441,177 @@
       "uses_microphone": false,
       "docs": "docs/lessons/parts-of-speech.md",
       "summary": "Grade 7 Hebrew grammar practice: colour every word of a sentence by its part of speech, take a 10-question quiz with an explanation for each answer, and read a review sheet. A perfect 10/10 unlocks a secret game, Word Rain."
+    },
+    {
+      "id": "math-voyage",
+      "kind": "lesson",
+      "title": "ההפלגה של ארכימדס",
+      "title_en": "Archimedes' Voyage",
+      "path": "lessons/math-voyage/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "grade 7 maths test preparation",
+        "mixed practice exam"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/math-voyage.md",
+      "summary": "A sea map that leads to seven grade 7 maths lessons, with a review sheet and a 14-question practice test that says which topics to revisit."
+    },
+    {
+      "id": "operations-tower",
+      "kind": "lesson",
+      "title": "מגדל הפעולות",
+      "title_en": "Operations Tower",
+      "path": "lessons/operations-tower/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "powers and square roots",
+        "order of operations"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/math-voyage.md",
+      "summary": "Tap the operation that can be solved next and collapse the expression step by step."
+    },
+    {
+      "id": "variable-machine",
+      "kind": "lesson",
+      "title": "מכונת המשתנים",
+      "title_en": "The Variable Machine",
+      "path": "lessons/variable-machine/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "substitution",
+        "algebraic expressions",
+        "collecting like terms"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/math-voyage.md",
+      "summary": "Feed numbers into a machine and work out the hidden expression ax + b."
+    },
+    {
+      "id": "angle-mountain",
+      "kind": "lesson",
+      "title": "הר הזוויות",
+      "title_en": "Angle Mountain",
+      "path": "lessons/angle-mountain/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "angle sum of a triangle",
+        "angle sum of a quadrilateral"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/math-voyage.md",
+      "summary": "Drag the corners of a triangle or quadrilateral and watch the angles always add up to 180° or 360°."
+    },
+    {
+      "id": "twin-lighthouses",
+      "kind": "lesson",
+      "title": "מגדלורים תאומים",
+      "title_en": "Twin Lighthouses",
+      "path": "lessons/twin-lighthouses/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "congruent shapes",
+        "corresponding sides and angles"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/math-voyage.md",
+      "summary": "Find the congruent pairs among rotated and flipped shapes; each pair moves to cover its twin."
+    },
+    {
+      "id": "windmill-moves",
+      "kind": "lesson",
+      "title": "טחנת התנועות",
+      "title_en": "Windmill Moves",
+      "path": "lessons/windmill-moves/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "translation",
+        "reflection",
+        "rotation"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/math-voyage.md",
+      "summary": "Move a shape onto its shadow with translations, reflections and rotations, in as few operations as possible."
+    },
+    {
+      "id": "field-plots",
+      "kind": "lesson",
+      "title": "חלקות השדה",
+      "title_en": "Field Plots",
+      "path": "lessons/field-plots/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "area and perimeter",
+        "area of a triangle",
+        "composite shapes"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/math-voyage.md",
+      "summary": "Paint a field with a given area and perimeter, and slide a triangle’s apex to see its area stay the same."
+    },
+    {
+      "id": "isosceles-tent",
+      "kind": "lesson",
+      "title": "אוהל שווה שוקיים",
+      "title_en": "The Isosceles Tent",
+      "path": "lessons/isosceles-tent/",
+      "ages": [
+        12,
+        13
+      ],
+      "languages": [
+        "he"
+      ],
+      "skills": [
+        "isosceles triangles",
+        "equilateral triangles"
+      ],
+      "uses_microphone": false,
+      "docs": "docs/lessons/math-voyage.md",
+      "summary": "Work out and set the apex angle of a tent to get the base angles asked for."
     }
   ]
 }

@@ -32,6 +32,14 @@ tracking.
 | 🧪 Lesson | [מעבדת הצליל · The Sound Lab](https://brainsnacks.pages.dev/lessons/sound-lab/) | 9–13 | עברית | Waves, frequency, inverse proportion, musical ratios, speed of sound | [docs](docs/lessons/sound-lab.md) |
 | 🧪 Lesson | [כמה ארוכה שנה? · How Long Is a Year?](https://brainsnacks.pages.dev/lessons/calendars/) | 10–14 | עברית | The solar year vs. the lunar month; leap years in the Gregorian, Hebrew and Islamic calendars, calculated by hand | [docs](docs/lessons/calendars.md) |
 | 🧪 Lesson | [תרגול חלקי דיבור · Parts of Speech Practice](https://brainsnacks.pages.dev/lessons/parts-of-speech/) | 12–13 | עברית | Hebrew grammar for grade 7: the six parts of speech, definiteness, agreement, benoni forms; a perfect quiz unlocks a secret game | [docs](docs/lessons/parts-of-speech.md) |
+| 🧪 Lesson | [ההפלגה של ארכימדס · Archimedes' Voyage](https://brainsnacks.pages.dev/lessons/math-voyage/) | 12–13 | עברית | A sea map that leads to seven grade 7 maths lessons, with a review sheet and a 14-question practice test that says which topics to revisit. | [docs](docs/lessons/math-voyage.md) |
+| 🧪 Lesson | [מגדל הפעולות · Operations Tower](https://brainsnacks.pages.dev/lessons/operations-tower/) | 12–13 | עברית | Tap the operation that can be solved next and collapse the expression step by step. | [docs](docs/lessons/math-voyage.md) |
+| 🧪 Lesson | [מכונת המשתנים · The Variable Machine](https://brainsnacks.pages.dev/lessons/variable-machine/) | 12–13 | עברית | Feed numbers into a machine and work out the hidden expression ax + b. | [docs](docs/lessons/math-voyage.md) |
+| 🧪 Lesson | [הר הזוויות · Angle Mountain](https://brainsnacks.pages.dev/lessons/angle-mountain/) | 12–13 | עברית | Drag the corners of a triangle or quadrilateral and watch the angles always add up to 180° or 360°. | [docs](docs/lessons/math-voyage.md) |
+| 🧪 Lesson | [מגדלורים תאומים · Twin Lighthouses](https://brainsnacks.pages.dev/lessons/twin-lighthouses/) | 12–13 | עברית | Find the congruent pairs among rotated and flipped shapes; each pair moves to cover its twin. | [docs](docs/lessons/math-voyage.md) |
+| 🧪 Lesson | [טחנת התנועות · Windmill Moves](https://brainsnacks.pages.dev/lessons/windmill-moves/) | 12–13 | עברית | Move a shape onto its shadow with translations, reflections and rotations, in as few operations as possible. | [docs](docs/lessons/math-voyage.md) |
+| 🧪 Lesson | [חלקות השדה · Field Plots](https://brainsnacks.pages.dev/lessons/field-plots/) | 12–13 | עברית | Paint a field with a given area and perimeter, and slide a triangle’s apex to see its area stay the same. | [docs](docs/lessons/math-voyage.md) |
+| 🧪 Lesson | [אוהל שווה שוקיים · The Isosceles Tent](https://brainsnacks.pages.dev/lessons/isosceles-tent/) | 12–13 | עברית | Work out and set the apex angle of a tent to get the base angles asked for. | [docs](docs/lessons/math-voyage.md) |
 
 The same list, machine-readable, is in [`site/catalog.json`](site/catalog.json) (ages,
 languages, skills, microphone use). Keep it in step with the catalogue page.
@@ -78,6 +86,15 @@ site/                                   published as-is to Cloudflare Pages (no 
   lessons/sound-lab/index.html          The Sound Lab
   lessons/calendars/index.html          How Long Is a Year?
   lessons/parts-of-speech/index.html    Parts of Speech Practice
+  lessons/math-voyage/index.html        Archimedes' Voyage
+  lessons/operations-tower/index.html   Operations Tower
+  lessons/variable-machine/index.html   The Variable Machine
+  lessons/angle-mountain/index.html     Angle Mountain
+  lessons/twin-lighthouses/index.html   Twin Lighthouses
+  lessons/windmill-moves/index.html     Windmill Moves
+  lessons/field-plots/index.html        Field Plots
+  lessons/isosceles-tent/index.html     The Isosceles Tent
+  shared/archimedes/                    what Archimedes' Voyage and its seven lessons share: question bank, quiz, art, styles
   favicon.svg, favicon.ico, …           the Brain Snacks icon
   _redirects                            keeps old addresses working
 docs/
@@ -92,7 +109,8 @@ wrangler.toml                           Cloudflare Pages project settings
 ```
 
 Each game and lesson is a single static page in its own folder: plain HTML, CSS and
-JavaScript, no framework and no build. They never share state, so one can't break another.
+JavaScript, no framework and no build. They never share state, so one can't break another; the one
+exception is Archimedes' Voyage and its seven lessons, which save their stars together.
 Shared code (fonts, sounds, a speech helper) can move into `site/shared/` once two items
 need it.
 

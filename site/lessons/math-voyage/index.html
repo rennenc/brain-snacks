@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ההפלגה של ארכימדס</title>
+<meta name="description" content="הכנה למבחן במתמטיקה לכיתה ז׳: שבעה איים, שבעה נושאים, ובסוף מבחן ניסיון. חזקות וסדר פעולות, ביטויים אלגבריים, זוויות, חפיפה, הזזה שיקוף וסיבוב, שטח והיקף, משולשים מיוחדים.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../../shared/archimedes/kit.css">
+<style>
+.exam{background:var(--sea);padding-block:34px}.exam .wrap{max-width:860px}.isle{display:block}
+</style>
+</head>
+<body>
+<a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+<header><div class="wrap"><div class="txt"><h1>ההפלגה של ארכימדס</h1><p>מתכוננים למבחן במתמטיקה של כיתה ז׳. בכל אי מחכים ניסוי, דף סודות ותרגול. בסוף: מבצר מבחן הניסיון.</p><p class="score" id="score"></p></div><div id="tub"></div></div></header>
+<svg class="waves" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0V26H0z" fill="var(--sea)"/></svg>
+<div class="map" id="map"></div>
+<div class="exam"><div class="wrap"><section class="card quiz" id="exam"></section></div></div>
+<div class="secrets"><div class="wrap"><h2>דף הסודות לערב שלפני המבחן</h2><p>כל הכללים במקום אחד. נסו להסביר כל כלל בקול לפני שקוראים אותו.</p><div class="cols" id="cols"></div>
+<div class="foot"><span>העמודים הם לפי ״בכיוון הנכון עם ארכימדס״ לכיתה ז׳, כרך א׳. השאלות נכתבו במיוחד לכאן ואינן לקוחות מהספר.</span><button class="ghost" id="reset">התחלה מחדש</button></div></div></div>
+<script type="module">
+import {topics} from '../../shared/archimedes/topics.js';
+import {tub,isle,stars} from '../../shared/archimedes/art.js';
+import {S,quiz,pages,rules,reset} from '../../shared/archimedes/kit.js';
+const $=id=>document.getElementById(id),nodes=[...topics,{id:'exam',n:'מבצר מבחן הניסיון',d:[87,75],m:[50,91]}];
+const route=k=>'M'+nodes.map(t=>t[k].join(' ')).join('L');
+function draw(){
+ const next=nodes.find(t=>t.id!=='exam'&&!S.stars[t.id])?.id||'exam';
+ $('score').textContent=`${Object.values(S.stars).reduce((a,b)=>a+b,0)} מתוך ${topics.length*3} כוכבים`;
+ $('map').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${[['d','dt'],['m','ph']].map(([k,c])=>`<path class="${c}" d="${route(k)}" fill="none" stroke="var(--foam)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`+
+ nodes.map(t=>`<a class="isle" href="${t.id==='exam'?'#exam':`../${t.path}/`}" style="--x:${t.d[0]}%;--y:${t.d[1]}%;--a:${t.m[0]}%;--b:${t.m[1]}%">${t.id===next?'<span class="flag">התחנה הבאה</span>':''}${isle(t.id)}<b>${t.n}</b>${t.id==='exam'?`<span>${S.best==null?topics.length*2+' שאלות מכל האיים':'הציון הכי טוב: '+S.best}</span>`:stars(S.stars[t.id]||0)+(S.lab[t.id]?' <span>ניסוי ✓</span>':'')}</a>`).join('')}
+$('tub').innerHTML=tub;
+$('cols').innerHTML=topics.map(t=>`<section><h3>${t.n}</h3><span class="pg">${pages(t)}</span>${rules(t)}</section>`).join('');
+quiz($('exam'),'exam',draw);draw();
+let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='בטוח? הקישו שוב למחיקה';return}reset();location.reload()};
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script>
+</body>
+</html>

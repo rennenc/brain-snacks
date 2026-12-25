@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מגדלורים תאומים</title>
+<meta name="description" content="צורות חופפות. מי התאום של מי, גם אחרי סיבוב והיפוך?">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="../../shared/archimedes/kit.css">
+<style>
+:root{--sky:light-dark(#a9dcf0,#101a3c);--sea:light-dark(#23507d,#0d2340);--deep:light-dark(#183a5e,#081730);--foam:light-dark(#8cc4e4,#3d6f9c)}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.deck button{background:var(--soft);padding:4px;border:3px solid transparent}.deck button[aria-pressed=true]{border-color:var(--hot)}.deck button.ok{opacity:.35}
+.deck svg,.stage svg{display:block;width:100%}.stage{width:190px;margin:14px auto 0}
+@media(max-width:480px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stage g{transition:transform 1s}
+</style>
+</head>
+<body class="topic">
+<a class="home" href="../../">→ כל המשחקים והשיעורים</a>
+<header><div class="wrap"><div class="txt"><h1>מגדלורים תאומים</h1><p>צורות חופפות. מי התאום של מי, גם אחרי סיבוב והיפוך?</p></div><div id="pic"></div></div></header>
+<svg class="waves" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0q25-20 50 0t50 0V26H0z" fill="var(--sea)"/></svg>
+<main class="wrap">
+<section class="card" id="lab">
+<h2>מוצאים את הזוגות</h2>
+<p>הקישו על שתי צורות שלדעתכם חופפות, והן ינסו לכסות זו את זו. שימו לב: יש גם צורות בלי תאום, ולכולן אותו שטח!</p>
+<ul class="goals" id="goals"></ul>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="deck" id="deck"></div><div class="stage" id="stage" aria-hidden="true"></div><div class="tools" id="tools"></div>
+</section>
+<section class="card" id="rules"></section>
+<section class="card quiz" id="quiz"></section>
+<nav class="next" id="next"></nav>
+</main>
+<script type="module">
+import {topicPage,goals,say} from '../../shared/archimedes/kit.js';
+import {R,mix} from '../../shared/archimedes/topics.js';
+const pick=a=>a[R(0,a.length-1)];
+topicPage('con');
+const $=id=>document.getElementById(id),msg=(html,c)=>say($('msg'),html,c);
+const P={L:'0,0 0,1 0,2 0,3 1,3',N:'0,0 0,1 1,1 1,2 1,3',P:'0,0 1,0 0,1 1,1 0,2',U:'0,0 2,0 0,1 1,1 2,1',W:'0,0 0,1 1,1 1,2 2,2',Y:'0,0 0,1 0,2 0,3 1,1',F:'1,0 2,0 0,1 1,1 1,2',Z:'0,0 1,0 1,1 1,2 2,2',T:'0,0 1,0 2,0 1,1 1,2',V:'0,0 0,1 0,2 1,2 2,2'};
+const ROUNDS=[[2,2],[3,2],[4,1],[4,3]],g=goals($('goals'),'con',ROUNDS.map((_,i)=>'מפרץ '+(i+1)));
+let cards,sel,found,busy;
+const tf=c=>`translate(50px,50px) rotate(${c.r*90}deg) scaleX(${c.f})`;
+const cells=(k,fill)=>{const c=P[k].split(' ').map(s=>s.split(',').map(Number)),w=Math.max(...c.map(q=>q[0]))+1,h=Math.max(...c.map(q=>q[1]))+1;return c.map(([x,y])=>`<rect x="${(x-w/2)*20}" y="${(y-h/2)*20}" width="20" height="20" ${fill}/>`).join('')};
+const pic=(c,fill='class="shape"')=>`<g style="transform:${tf(c)}">${cells(c.k,fill)}</g>`;
+function start(){const [a,b]=ROUNDS[g.i],ks=mix(Object.keys(P)),o=k=>({k,r:R(0,3),f:pick([1,-1])});cards=[];
+ ks.slice(0,a).forEach(k=>{const x=o(k);let y;do y=o(k);while(y.r===x.r&&y.f===x.f);cards.push(x,y)});ks.slice(a,a+b).forEach(k=>cards.push(o(k)));cards=mix(cards);sel=[];found=0;busy=false;
+ $('stage').innerHTML='';$('tools').innerHTML='';msg(`יש כאן ${a} זוגות. ${b===1?'צורה אחת היא':b+' צורות הן'} בלי תאום.`);draw()}
+function draw(){$('deck').innerHTML=cards.map((c,i)=>`<button data-i="${i}" aria-label="צורה ${i+1}" aria-pressed="${sel.includes(i)}" class="${c.ok?'ok':''}" ${c.ok?'disabled':''}><svg viewBox="0 0 100 100">${pic(c)}</svg></button>`).join('')}
+$('deck').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const i=+b.dataset.i;sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];draw();if(sel.length<2)return;
+ busy=true;const [x,y]=sel.map(j=>cards[j]),same=x.k===y.k;
+ $('stage').innerHTML=`<svg viewBox="0 0 100 100">${pic(x)}<g id="mv" style="transform:${tf(y)}">${cells(y.k,'fill="var(--hot)" fill-opacity=".55" stroke="var(--hot)" stroke-width="2"')}</g></svg>`;$('stage').getBoundingClientRect();
+ $('mv').style.transform=tf(same?x:{...y,r:x.r,f:x.f});
+ setTimeout(()=>{busy=false;sel=[];
+  if(same){x.ok=y.ok=1;found++;const fin=found===ROUNDS[g.i][0];const how=x.f===y.f?'הספיק סיבוב':'היה צריך להפוך';if(fin){g.hit();$('tools').innerHTML=`<button class="big" id="nx">${g.done?'שוב מההתחלה':'למפרץ הבא'}</button>`;$('nx').onclick=()=>{if(g.done)g.again();start()}}
+   msg(`חופפות! ${how}, והן כיסו זו את זו בדיוק.${fin?' כל התאומים נמצאו.':''}`,'g')}
+  else msg('לא חופפות. לשתיהן שטח של 5 משבצות, אבל הן לא מכסות זו את זו. שטח שווה עוד לא אומר חפיפה.','b');draw()},1150)};
+start();
+</script>
+</body>
+</html>
